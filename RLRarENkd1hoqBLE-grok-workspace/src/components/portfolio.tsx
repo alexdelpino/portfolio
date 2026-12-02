@@ -281,10 +281,10 @@ function Cover({ id }: { id: string }) {
       <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
         <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>Project Coordinator / Lead Lighting Artist</span>
-          <span>Journal</span>
+          <span>View Project</span>
         </div>
         <div>
-          <p className="font-display text-6xl leading-none sm:text-7xl">Breakdown</p>
+          <p className="font-display text-6xl leading-none sm:text-7xl">Afloat</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
         <div className="space-y-2">
@@ -299,14 +299,21 @@ function Cover({ id }: { id: string }) {
 
   if (id === "valsNocturn") {
     return (
-      <div className="absolute inset-0 grid grid-cols-2">
-        <div className="flex flex-col justify-between bg-ink p-5 text-surface">
-          <span className="text-xs tracking-widest uppercase">02</span>
-          <span className="font-display text-3xl leading-none sm:text-4xl">valsNocturn</span>
+    return (
+      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
+        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+          <span>Lighting & Environment</span>
+          <span>View Project</span>
         </div>
-        <div className="flex flex-col justify-between bg-pill p-5 text-pill-ink">
-          <span className="text-xs tracking-widest uppercase">Private</span>
-          <span className="font-display text-lg leading-snug">One decision per screen.</span>
+        <div>
+          <p className="font-display text-6xl leading-none sm:text-7xl">El Vals Nocturn</p>
+          <div className="mt-4 h-3 w-24 bg-pill" />
+        </div>
+        <div className="space-y-2">
+          <div className="h-px bg-line" />
+          <div className="h-px bg-line" />
+          <div className="h-px bg-ink" />
+          <div className="h-px bg-line" />
         </div>
       </div>
     );
