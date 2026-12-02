@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Mara Ellison — Portfolio",
+      "hasCanvas": false,
+      "bodyTextLen": 4630,
+      "bodyTextHash": "23488499faf20823c4312ab71fb7ca3344dd3d08da4555d3a537c8b421ea4a36",
+      "bodyTextPrefix": "Skip to content Mara Ellison Work About Skills Contact OPEN 2026",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Mara Ellison — Portfolio",
+      "hasCanvas": false,
+      "bodyTextLen": 3845,
+      "bodyTextHash": "2eade6416f8b43d19dfd15199744cbc3d8a885537d994497b7bd64969f213ef9",
+      "bodyTextPrefix": "Skip to content Mara Ellison OPEN 2026 Work About Skills Contact",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
