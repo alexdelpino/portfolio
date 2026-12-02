@@ -24,27 +24,27 @@ const projects: Project[] = [
     client: "laSalle",
     role: "Project Coordinator / Lead Lighting Artist",
     blurb:
-      "3D animated short developed as the final project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
+      "3D animated shortfilm developed as the final degree project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
   },
   {
     id: "valsNocturn",
     title: "El Vals Nocturn",
-    category: "Product",
-    year: "2025",
+    category: "Projects",
+    year: "January 2025 - June 2025",
     client: "laSalle",
     role: "Lighting & Environment",
     blurb:
       "3D animation shortfilm project focused on environment building and cinematic lighting. Developed the lighting for environments and scenes, working on the visual composition and atmosphere of the final shots.",
   },
   {
-    id: "almanac",
-    title: "Field Almanac",
-    category: "Editorial",
-    year: "2024",
+    id: "destiFinal",
+    title: "El Destí Final",
+    category: "Projects",
+    year: "September 2024 - January 2025",
     client: "Field Walking",
-    role: "Editorial design",
+    role: "3D Generalist / VFX",
     blurb:
-      "A seasonal guide for a walking collective. Maps, essays, and a type system that still reads after a week in a pocket.",
+      "3D/VFX project where I worked across scene assembly, lighting and compositing. Responsible for bringing the different elements together and developing the final painterly look of the scenes.",
   },
   {
     id: "sable",
