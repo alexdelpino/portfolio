@@ -18,7 +18,7 @@ type Project = {
 const projects: Project[] = [
   {
     id: "afloat",
-    title: "Project Coordinator / Lead Lighting Artist",
+    title: "",
     category: "Projects",
     year: "September 2025 - Present",
     client: "la Salle",
@@ -28,7 +28,7 @@ const projects: Project[] = [
   },
   {
     id: "valsNocturn",
-    title: "Lighting & Environment",
+    title: "",
     category: "Projects",
     year: "January 2025 - June 2025",
     client: "la Salle",
@@ -38,7 +38,7 @@ const projects: Project[] = [
   },
   {
     id: "destiFinal",
-    title: "3D Generalist / VFX",
+    title: "",
     category: "Projects",
     year: "September 2024 - January 2025",
     client: "la Salle",
@@ -48,7 +48,7 @@ const projects: Project[] = [
   },
   {
     id: "bipBob",
-    title: "VFX / FX",
+    title: "",
     category: "Projects",
     year: "May 2024 - June 2024",
     client: "la Salle",
