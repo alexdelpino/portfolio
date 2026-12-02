@@ -21,20 +21,20 @@ const projects: Project[] = [
     title: "Afloat",
     category: "Projects",
     year: "September 2025 - Present",
-    client: "afloat",
+    client: "laSalle",
     role: "Project Coordinator / Lead Lighting Artist",
     blurb:
-      "Overwhelmed by grief after the loss of her best friend, a young woman is submerged into a figurative ocean of depression, where she must draw strength from a cherished memory to break free and find peace.",
+      "3D animated short developed as the final project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
   },
   {
-    id: "harbor",
-    title: "Harbor",
+    id: "valsNocturn",
+    title: "El Vals Nocturn",
     category: "Product",
     year: "2025",
-    client: "Harbor Bank",
-    role: "Product design",
+    client: "laSalle",
+    role: "Lighting & Environment",
     blurb:
-      "Private banking reduced to one decision per screen. Numbers set for trust, with none of the dashboard shouting.",
+      "3D animation shortfilm project focused on environment building and cinematic lighting. Developed the lighting for environments and scenes, working on the visual composition and atmosphere of the final shots.",
   },
   {
     id: "almanac",
