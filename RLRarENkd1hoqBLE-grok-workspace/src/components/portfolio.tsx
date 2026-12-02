@@ -19,9 +19,9 @@ const projects: Project[] = [
   {
     id: "afloat",
     title: "",
-    category: "Projects",
+    category: "",
     year: "September 2025 - Present",
-    client: "la Salle",
+    client: "",
     role: "AFLOAT SHORTFILM FINAL DEGREE PROJECT",
     blurb:
       "3D animated shortfilm developed as the final degree project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
