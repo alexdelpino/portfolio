@@ -59,7 +59,7 @@ const projects: Project[] = [
   {
     id: "market",
     title: "North Market",
-    category: "Product",
+    category: "Lighting & Compositing",
     year: "2023",
     client: "North Market",
     role: "Product design",
@@ -69,7 +69,7 @@ const projects: Project[] = [
   {
     id: "radio",
     title: "Quiet Radio",
-    category: "Experiment",
+    category: "Lighting & Compositing",
     year: "2023",
     client: "Studio piece",
     role: "Concept",
@@ -78,7 +78,7 @@ const projects: Project[] = [
   },
 ];
 
-const filters: Filter[] = ["All", "Product", "Editorial", "Identity", "Experiment"];
+const filters: Filter[] = ["All", "Projects", "Lighting & Compositing", "Modeling", "Texturing"];
 
 const nav = [
   { href: "#work", label: "Work" },
