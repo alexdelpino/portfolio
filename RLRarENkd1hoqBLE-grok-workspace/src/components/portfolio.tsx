@@ -22,7 +22,7 @@ const projects: Project[] = [
     category: "Projects",
     year: "September 2025 - Present",
     client: "la Salle",
-    role: "Project Coordinator / Lead Lighting Artist",
+    role: "AFLOAT SHORTFILM FINAL DEGREE PROJECT",
     blurb:
       "3D animated shortfilm developed as the final degree project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
   },
@@ -32,7 +32,7 @@ const projects: Project[] = [
     category: "Projects",
     year: "January 2025 - June 2025",
     client: "la Salle",
-    role: "Lighting & Environment",
+    role: "EL VALS NOCTURN SHORTFILM",
     blurb:
       "3D animation shortfilm project focused on environment building and cinematic lighting. Developed the lighting for environments and scenes, working on the visual composition and atmosphere of the final shots.",
   },
@@ -42,7 +42,7 @@ const projects: Project[] = [
     category: "Projects",
     year: "September 2024 - January 2025",
     client: "la Salle",
-    role: "3D Generalist / VFX",
+    role: "EL DESTÍ FINAL TEASER",
     blurb:
       "3D/VFX project where I worked across scene assembly, lighting and compositing. Responsible for bringing the different elements together and developing the final painterly look of the scenes.",
   },
@@ -52,7 +52,7 @@ const projects: Project[] = [
     category: "Projects",
     year: "May 2024 - June 2024",
     client: "la Salle",
-    role: "VFX / FX",
+    role: "BIP BOB SPLASH TEASER",
     blurb:
       "VFX project focused on liquid simulations for a cocktail bar environment. Worked on blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
   },
@@ -284,7 +284,7 @@ function Cover({ id }: { id: string }) {
           <span>Journal</span>
         </div>
         <div>
-          <p className="font-display text-6xl leading-none sm:text-7xl">12</p>
+          <p className="font-display text-6xl leading-none sm:text-7xl">Breakdown</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
         <div className="space-y-2">
@@ -301,8 +301,8 @@ function Cover({ id }: { id: string }) {
     return (
       <div className="absolute inset-0 grid grid-cols-2">
         <div className="flex flex-col justify-between bg-ink p-5 text-surface">
-          <span className="text-xs tracking-widest uppercase">01</span>
-          <span className="font-display text-3xl leading-none sm:text-4xl">Harbor</span>
+          <span className="text-xs tracking-widest uppercase">02</span>
+          <span className="font-display text-3xl leading-none sm:text-4xl">valsNocturn</span>
         </div>
         <div className="flex flex-col justify-between bg-pill p-5 text-pill-ink">
           <span className="text-xs tracking-widest uppercase">Private</span>
