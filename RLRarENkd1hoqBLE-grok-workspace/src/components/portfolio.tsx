@@ -1,0 +1,856 @@
+import { useState, type FormEvent } from "react";
+
+const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
+
+type Category = "Product" | "Editorial" | "Identity" | "Experiment";
+type Filter = "All" | Category;
+
+type Project = {
+  id: string;
+  title: string;
+  category: Category;
+  year: string;
+  client: string;
+  role: string;
+  blurb: string;
+};
+
+const projects: Project[] = [
+  {
+    id: "lumen",
+    title: "Lumen Journal",
+    category: "Editorial",
+    year: "2025",
+    client: "Lumen",
+    role: "Art direction",
+    blurb:
+      "A quarterly on slow technology. New issue grid, a text pairing that can survive long essays, and a reader that paginates like paper.",
+  },
+  {
+    id: "harbor",
+    title: "Harbor",
+    category: "Product",
+    year: "2025",
+    client: "Harbor Bank",
+    role: "Product design",
+    blurb:
+      "Private banking reduced to one decision per screen. Numbers set for trust, with none of the dashboard shouting.",
+  },
+  {
+    id: "almanac",
+    title: "Field Almanac",
+    category: "Editorial",
+    year: "2024",
+    client: "Field Walking",
+    role: "Editorial design",
+    blurb:
+      "A seasonal guide for a walking collective. Maps, essays, and a type system that still reads after a week in a pocket.",
+  },
+  {
+    id: "sable",
+    title: "Sable Ceramics",
+    category: "Identity",
+    year: "2024",
+    client: "Sable",
+    role: "Identity",
+    blurb:
+      "A wordmark, packing, and a shop that treats each vessel like a cover story rather than a product tile.",
+  },
+  {
+    id: "market",
+    title: "North Market",
+    category: "Product",
+    year: "2023",
+    client: "North Market",
+    role: "Product design",
+    blurb:
+      "A neighborhood grocery, re-shelved. Lists, substitutions, and a checkout that does not raise its voice.",
+  },
+  {
+    id: "radio",
+    title: "Quiet Radio",
+    category: "Experiment",
+    year: "2023",
+    client: "Studio piece",
+    role: "Concept",
+    blurb:
+      "An overnight station with no host. A prototype for listening without a feed, a queue, or a recommendation.",
+  },
+];
+
+const filters: Filter[] = ["All", "Product", "Editorial", "Identity", "Experiment"];
+
+const nav = [
+  { href: "#work", label: "Work" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#contact", label: "Contact" },
+];
+
+const skillGroups: { title: string; items: { name: string; note: string }[] }[] = [
+  {
+    title: "Design",
+    items: [
+      { name: "Editorial systems", note: "Issues, grids, sequence" },
+      { name: "Interface design", note: "Flows that stay quiet" },
+      { name: "Art direction", note: "Covers and campaigns" },
+      { name: "Identity", note: "Marks, packing, voice" },
+    ],
+  },
+  {
+    title: "Engineering",
+    items: [
+      { name: "React", note: "Interfaces, not pictures" },
+      { name: "TypeScript", note: "Contracts you can read" },
+      { name: "HTML & CSS", note: "The actual material" },
+      { name: "Accessibility", note: "Order, contrast, keys" },
+    ],
+  },
+  {
+    title: "Practice",
+    items: [
+      { name: "Writing", note: "Narrative and case studies" },
+      { name: "Workshops", note: "Half-day critiques" },
+      { name: "Design systems", note: "Tokens, not wallpaper" },
+      { name: "Prototyping", note: "Clickable, in the browser" },
+    ],
+  },
+];
+
+const intents = ["Product", "Editorial", "Identity", "Not sure yet"] as const;
+type Intent = (typeof intents)[number];
+
+function SiteTitle({
+  lines,
+  as,
+  size = "section",
+}: {
+  lines: [string, string, string];
+  as: "h1" | "h2";
+  size?: "hero" | "section" | "footer";
+}) {
+  const Tag = as;
+  const scale =
+    size === "hero"
+      ? "text-5xl sm:text-7xl lg:text-8xl"
+      : size === "footer"
+        ? "text-4xl sm:text-6xl"
+        : "text-4xl sm:text-5xl";
+
+  return (
+    <Tag className={`${scale} font-medium leading-none text-ink`}>
+      <span className="block">{lines[0]}</span>
+      <span className="my-1 block sm:my-2">
+        <span className="inline-block bg-pill px-2 py-1 text-pill-ink italic leading-none sm:px-3">
+          {lines[1]}
+        </span>
+      </span>
+      <span className="block">{lines[2]}</span>
+    </Tag>
+  );
+}
+
+function Header() {
+  return (
+    <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-md">
+      <div className={`${wrap} flex flex-col md:h-16 md:flex-row md:items-center md:justify-between`}>
+        <div className="flex items-center justify-between py-3 md:py-0">
+          <a href="#top" className="font-display text-xl font-medium tracking-tight">
+            Alex del Pino Sempere
+          </a>
+          <span className="border border-line px-2 py-1 text-xs tracking-widest text-muted uppercase md:hidden">
+            2026 / 2027
+          </span>
+        </div>
+        <nav aria-label="Page" className="grid grid-cols-4 border-t border-line md:flex md:items-center md:gap-1 md:border-0">
+          {nav.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="min-h-11 py-3 text-center text-sm text-ink transition-colors duration-200 hover:text-accent md:px-3"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <p className="hidden text-xs tracking-widest text-muted uppercase md:block">2026 / 2027</p>
+      </div>
+      <div className="h-0.5 bg-pill" aria-hidden="true" />
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className={`${wrap} pt-12 pb-16 sm:pt-16 sm:pb-24`}>
+      <p className="rise text-xs tracking-widest text-muted uppercase">Portfolio — 3D Artist — 3D Vfx, Lighting & Compositing</p>
+      <div className="mt-6 grid items-end gap-10 lg:grid-cols-12">
+        <div className="rise rise-2 lg:col-span-8">
+          <SiteTitle as="h1" size="hero" lines={["Alex", "del Pino", "Sempere."]} />
+        </div>
+        <ol className="rise rise-3 grid grid-cols-2 gap-x-6 gap-y-3 lg:col-span-4 lg:grid-cols-1">
+          {nav.map((item, index) => (
+            <li key={item.href}>
+              <a href={item.href} className="group flex items-baseline gap-3 text-sm hover:text-accent">
+                <span className="w-6 font-display text-base tabular-nums text-muted">0{index + 1}</span>
+                <span className="border-b border-transparent transition-colors duration-200 group-hover:border-accent">
+                  {item.label}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="rise rise-4 mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-12">
+        <p className="max-w-xl text-lg leading-relaxed text-muted md:col-span-7">
+          3D Animation & VFX student at La Salle BCN, developing as a VFX Generalist with a strong 
+          interest in Lighting and Compositing. I have hands-on experience building and lighting 3D 
+          scenes, creating FX simulations, and developing stylized looks through compositing. I currently 
+          work with Maya, Blender, Houdini, Solaris/USD and Nuke.I’m interested in exploring different areas 
+          of VFX while continuing to develop my skills in Lighting, Compositing and FX, combining technical 
+          problem-solving with a strong visual and artistic approach.
+        </p>
+      
+      <dl className="grid grid-cols-3 gap-4 md:col-span-5">
+          {/* 1. SHOWREEL (YouTube) */}
+          <div>
+              <dt className="text-xs tracking-widest text-muted uppercase">Showreel</dt>
+              <dd className="mt-1 font-display text-lg tabular-nums">
+                  <a 
+                      href="https://www.youtube.com/watch?v=El22b4yI3Ik" 
+                      target="_blank" // Esto hace que se abra en una pestaña nueva
+                      rel="noopener noreferrer" // Buena práctica de seguridad
+                      className="text-accent hover:underline cursor-pointer" // Clase para darle color de enlace
+                  >
+                      Showreel 2026
+                  </a>
+              </dd>
+          </div>
+
+          {/* 2. LINKEDIN */}
+          <div>
+              <dt className="text-xs tracking-widest text-muted uppercase">Linkedin</dt>
+              <dd className="mt-1 font-display text-lg tabular-nums">
+                  <a 
+                      href="https://www.linkedin.com/in/aldepix/" // ¡Aquí va tu URL completa!
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline cursor-pointer"
+                  >
+                      LinkedIn Profile
+                  </a>
+              </dd>
+          </div>
+
+          {/* 3. ARTSTATION */}
+          <div>
+              <dt className="text-xs tracking-widest text-muted uppercase">Artstation</dt>
+              <dd className="mt-1 font-display text-lg tabular-nums">
+                  <a 
+                      href="https://aldepix.artstation.com/" // ¡Aquí va tu URL completa!
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline cursor-pointer"
+                  >
+                      Artstation Portfolio
+                  </a>
+              </dd>
+          </div>
+      </dl>
+
+      </div>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a
+          href="#work"
+          className="inline-flex min-h-11 items-center bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
+        >
+          See my work
+        </a>
+        <a
+          href="#contact"
+          className="inline-flex min-h-11 items-center border border-ink px-5 text-sm transition-colors duration-200 hover:bg-ink hover:text-surface active:scale-[0.96]"
+        >
+          Contact me
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Cover({ id }: { id: string }) {
+  if (id === "lumen") {
+    return (
+      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
+        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+          <span>Vol. 12</span>
+          <span>Journal</span>
+        </div>
+        <div>
+          <p className="font-display text-6xl leading-none sm:text-7xl">12</p>
+          <div className="mt-4 h-3 w-24 bg-pill" />
+        </div>
+        <div className="space-y-2">
+          <div className="h-px bg-line" />
+          <div className="h-px bg-line" />
+          <div className="h-px bg-ink" />
+          <div className="h-px bg-line" />
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "harbor") {
+    return (
+      <div className="absolute inset-0 grid grid-cols-2">
+        <div className="flex flex-col justify-between bg-ink p-5 text-surface">
+          <span className="text-xs tracking-widest uppercase">01</span>
+          <span className="font-display text-3xl leading-none sm:text-4xl">Harbor</span>
+        </div>
+        <div className="flex flex-col justify-between bg-pill p-5 text-pill-ink">
+          <span className="text-xs tracking-widest uppercase">Private</span>
+          <span className="font-display text-lg leading-snug">One decision per screen.</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "almanac") {
+    return (
+      <div className="absolute inset-0 flex flex-col justify-between bg-bg-deep p-5 sm:p-6">
+        <div className="flex justify-between text-xs tracking-widest text-muted uppercase">
+          <span>Season 04</span>
+          <span>Walk</span>
+        </div>
+        <p className="font-display text-5xl leading-none sm:text-6xl">
+          Spring
+          <span className="mt-2 block text-2xl italic text-accent sm:text-3xl">field notes</span>
+        </p>
+        <div className="grid grid-cols-3 gap-3 text-xs text-muted">
+          <span>Maps</span>
+          <span>Essays</span>
+          <span>Routes</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "sable") {
+    return (
+      <div className="absolute inset-0 grid place-items-center bg-bg-deep">
+        <div className="flex size-2/3 items-center justify-center border border-ink">
+          <div className="flex size-2/3 items-center justify-center border border-line bg-surface">
+            <div className="size-1/2 bg-pill" />
+          </div>
+        </div>
+        <span className="absolute bottom-4 left-5 text-xs tracking-widest text-muted uppercase">Sable</span>
+      </div>
+    );
+  }
+
+  if (id === "market") {
+    return (
+      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
+        <div className="flex justify-between text-xs tracking-widest text-muted uppercase">
+          <span>Receipt</span>
+          <span>No. 218</span>
+        </div>
+        <ul className="space-y-3 font-display text-xl sm:text-2xl">
+          <li className="flex justify-between gap-4 border-b border-line pb-2">
+            <span>Rye</span>
+            <span className="tabular-nums">3.40</span>
+          </li>
+          <li className="flex justify-between gap-4 border-b border-line pb-2">
+            <span>Citrus</span>
+            <span className="tabular-nums">1.80</span>
+          </li>
+          <li className="flex justify-between gap-4">
+            <span>Notes</span>
+            <span className="tabular-nums">0.00</span>
+          </li>
+        </ul>
+        <p className="text-xs tracking-widest text-muted uppercase">North Market</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="absolute inset-0 flex flex-col justify-between bg-ink p-5 text-surface sm:p-6">
+      <div className="flex justify-between text-xs tracking-widest text-pill uppercase">
+        <span>88.4</span>
+        <span>Overnight</span>
+      </div>
+      <div className="flex h-28 items-end gap-2 sm:h-36">
+        <span className="w-3 bg-pill h-8" />
+        <span className="h-16 w-3 bg-surface" />
+        <span className="h-10 w-3 bg-pill" />
+        <span className="h-24 w-3 bg-surface" />
+        <span className="h-14 w-3 bg-pill" />
+        <span className="h-20 w-3 bg-surface" />
+        <span className="h-6 w-3 bg-pill" />
+        <span className="h-16 w-3 bg-surface" />
+        <span className="h-12 w-3 bg-pill" />
+        <span className="h-8 w-3 bg-surface" />
+      </div>
+      <p className="font-display text-2xl">Quiet Radio</p>
+    </div>
+  );
+}
+
+function Work() {
+  const [filter, setFilter] = useState<Filter>("All");
+  const [pinned, setPinned] = useState<string | null>(null);
+  const visible = projects.filter((project) => filter === "All" || project.category === filter);
+
+  return (
+    <section id="work" className="border-t border-line py-16 sm:py-24">
+      <div className={wrap}>
+        <div className="grid items-end gap-8 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <p className="text-xs tracking-widest text-muted uppercase">01 — Work</p>
+            <div className="mt-4">
+              <SiteTitle as="h2" lines={["Selected", "work", "since 2023."]} />
+            </div>
+          </div>
+          <p className="text-sm leading-relaxed text-muted md:col-span-5">
+            Six recent pieces. Rest on a card and a short note rises into the cover. Filter by the kind of work.
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div role="toolbar" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+            {filters.map((item) => {
+              const count =
+                item === "All" ? projects.length : projects.filter((project) => project.category === item).length;
+              const active = filter === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setFilter(item);
+                    setPinned(null);
+                  }}
+                  className={`inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors duration-200 active:scale-[0.96] ${
+                    active
+                      ? "border-pill bg-pill text-pill-ink"
+                      : "border-line bg-transparent text-ink hover:border-ink"
+                  }`}
+                >
+                  {item}
+                  <span className="tabular-nums opacity-70">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-sm text-muted tabular-nums" aria-live="polite">
+            {visible.length} {visible.length === 1 ? "piece" : "pieces"}
+          </p>
+        </div>
+
+        <ul key={filter} className="rise mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
+          {visible.map((project, index) => {
+            const featured = filter === "All" && index === 0;
+            const open = pinned === project.id;
+            return (
+              <li key={project.id} className={featured ? "md:col-span-2" : undefined}>
+                <article className="group" data-open={open ? "true" : "false"}>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setPinned(open ? null : project.id)}
+                    className="w-full text-left"
+                  >
+                    <div
+                      className={`relative overflow-hidden ${
+                        featured ? "aspect-[4/5] md:aspect-[2/1]" : "aspect-[4/5]"
+                      }`}
+                    >
+                      <Cover id={project.id} />
+                      <span className="pointer-events-none absolute top-4 right-4 hidden bg-surface px-2 py-1 text-xs tracking-widest text-ink uppercase transition-opacity duration-200 group-hover:opacity-0 group-focus-within:opacity-0 md:inline">
+                        Note
+                      </span>
+                      <p
+                        aria-hidden="true"
+                        className="reveal-note pointer-events-none absolute inset-x-0 bottom-0 hidden bg-ink p-5 text-sm leading-relaxed text-surface transition-transform duration-200 ease-out md:block"
+                      >
+                        <span className="mb-2 block text-xs tracking-widest text-pill uppercase">
+                          {project.role}
+                        </span>
+                        {project.blurb}
+                      </p>
+                    </div>
+                    <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <h3 className="font-display text-2xl font-medium sm:text-3xl">{project.title}</h3>
+                      <span className="text-sm text-muted tabular-nums">{project.year}</span>
+                    </div>
+                    <p className="mt-1 text-sm text-muted">
+                      {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-muted md:sr-only">{project.blurb}</p>
+                  </button>
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="bg-bg-deep py-16 sm:py-24">
+      <div className={wrap}>
+        <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
+        <div className="mt-4">
+          <SiteTitle as="h2" lines={["A practice", "between", "pages."]} />
+        </div>
+        <div className="mt-10 grid gap-10 lg:grid-cols-12">
+          <div className="flex aspect-[4/5] flex-col justify-between bg-ink p-6 text-surface sm:p-8 lg:col-span-5">
+            <p className="text-xs tracking-widest text-pill uppercase">Portrait, set in type</p>
+            <p className="font-display text-7xl leading-none sm:text-8xl">M.E.</p>
+            <p className="max-w-xs text-sm leading-relaxed text-surface/80">
+              No stock photograph. The work is the picture, and the picture is usually a page.
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <blockquote className="font-display text-2xl leading-snug font-medium sm:text-3xl">
+              Hierarchy first. Then the quiet details that make a screen feel inevitable.
+            </blockquote>
+            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
+              <p>
+                Mara Ellison is an independent designer working between product and editorial. Before
+                the studio, she art-directed a small culture magazine and designed at two fintechs she
+                refuses to romanticize.
+              </p>
+              <p>
+                She cares about type, sequence, and the moment a screen stops explaining itself. Clients
+                tend to arrive with too many modules and leave with a clearer order of reading.
+              </p>
+              <p>Based in Lisbon. Collaborates remotely, mostly in European hours.</p>
+            </div>
+            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
+              <div>
+                <dt className="text-xs tracking-widest text-muted uppercase">Decade</dt>
+                <dd className="mt-1 font-display text-xl">2016—26</dd>
+              </div>
+              <div>
+                <dt className="text-xs tracking-widest text-muted uppercase">Place</dt>
+                <dd className="mt-1 font-display text-xl">Lisbon</dd>
+              </div>
+              <div>
+                <dt className="text-xs tracking-widest text-muted uppercase">Mode</dt>
+                <dd className="mt-1 font-display text-xl">Remote</dd>
+              </div>
+            </dl>
+            <ol className="mt-8 space-y-0">
+              {[
+                ["2016", "Left a magazine, kept the grid."],
+                ["2019", "Moved into product, kept the type."],
+                ["2022", "Opened an independent practice."],
+                ["2026", "Still setting pages, now for software."],
+              ].map(([year, line]) => (
+                <li key={year} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-line py-3 text-sm">
+                  <span className="tabular-nums text-muted">{year}</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="py-16 sm:py-24">
+      <div className={wrap}>
+        <p className="text-xs tracking-widest text-muted uppercase">03 — Skills</p>
+        <div className="mt-4 grid items-end gap-8 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <SiteTitle as="h2" lines={["What I", "actually", "use."]} />
+          </div>
+          <p className="text-sm leading-relaxed text-muted md:col-span-5">
+            Not a meter of proficiency. A short shelf of the tools and habits that show up in the work.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-12 md:grid-cols-3">
+          {skillGroups.map((group) => (
+            <div key={group.title}>
+              <h3 className="border-b border-ink pb-3 font-display text-xl font-medium">{group.title}</h3>
+              <ul>
+                {group.items.map((item, index) => (
+                  <li key={item.name} className="border-b border-line py-3">
+                    <div className="flex items-baseline gap-3">
+                      <span className="w-6 shrink-0 text-xs text-muted tabular-nums">0{index + 1}</span>
+                      <span>{item.name}</span>
+                    </div>
+                    <p className="mt-1 pl-9 text-xs leading-relaxed text-muted">{item.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+type Errors = Partial<Record<"name" | "email" | "message", string>>;
+
+function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [intent, setIntent] = useState<Intent>("Product");
+  const [errors, setErrors] = useState<Errors>({});
+  const [sent, setSent] = useState<{ name: string; intent: Intent } | null>(null);
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const next: Errors = {};
+    if (name.trim().length < 2) next.name = "Please add your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) next.email = "That email looks incomplete.";
+    if (message.trim().length < 12) next.message = "A few more words — what do you need?";
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+    setSent({ name: name.trim(), intent });
+  }
+
+  return (
+    <section id="contact" className="bg-bg-deep py-16 sm:py-24">
+      <div className={wrap}>
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-xs tracking-widest text-muted uppercase">04 — Contact</p>
+            <div className="mt-4">
+              <SiteTitle as="h2" lines={["Start", "something", "this spring."]} />
+            </div>
+            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
+              A short note is enough: what it is, when you need it, and whether it is a product, a
+              publication, or a name that still feels unfinished.
+            </p>
+            <dl className="mt-8 space-y-4 text-sm">
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+                <dt className="text-muted">Studio</dt>
+                <dd>Lisbon, remote</dd>
+              </div>
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+                <dt className="text-muted">Hours</dt>
+                <dd>Tue–Fri, 10–18 WET</dd>
+              </div>
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+                <dt className="text-muted">Reply</dt>
+                <dd>Within three working days</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="border border-line bg-surface p-5 sm:p-8 lg:col-span-7">
+            {sent ? (
+              <div role="status" className="flex min-h-80 flex-col justify-between">
+                <div>
+                  <p className="text-xs tracking-widest text-muted uppercase">Received on this page</p>
+                  <h3 className="mt-4 font-display text-4xl leading-none font-medium">Noted, {sent.name}.</h3>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+                    This preview keeps your {sent.intent.toLowerCase()} note in the browser only. Nothing
+                    is sent to a server. Write again if you want to reshape it.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSent(null);
+                    setMessage("");
+                  }}
+                  className="mt-8 inline-flex min-h-11 items-center self-start bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
+                >
+                  Write another
+                </button>
+              </div>
+            ) : (
+              <form noValidate onSubmit={onSubmit} className="space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <label className="block text-sm">
+                    <span>Name</span>
+                    <input
+                      name="name"
+                      autoComplete="name"
+                      value={name}
+                      onChange={(event) => {
+                        setName(event.target.value);
+                        setErrors((prev) => ({ ...prev, name: undefined }));
+                      }}
+                      aria-invalid={errors.name ? true : undefined}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink"
+                    />
+                    {errors.name ? (
+                      <span id="name-error" role="alert" className="mt-2 block text-sm text-accent">
+                        {errors.name}
+                      </span>
+                    ) : null}
+                  </label>
+                  <label className="block text-sm">
+                    <span>Email</span>
+                    <input
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      inputMode="email"
+                      value={email}
+                      onChange={(event) => {
+                        setEmail(event.target.value);
+                        setErrors((prev) => ({ ...prev, email: undefined }));
+                      }}
+                      aria-invalid={errors.email ? true : undefined}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink"
+                    />
+                    {errors.email ? (
+                      <span id="email-error" role="alert" className="mt-2 block text-sm text-accent">
+                        {errors.email}
+                      </span>
+                    ) : null}
+                  </label>
+                </div>
+
+                <fieldset>
+                  <legend className="text-sm">The work is about</legend>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {intents.map((item) => {
+                      const active = intent === item;
+                      return (
+                        <label
+                          key={item}
+                          className={`inline-flex min-h-11 cursor-pointer items-center border px-3 text-sm transition-colors duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent ${
+                            active ? "border-pill bg-pill text-pill-ink" : "border-line hover:border-ink"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="intent"
+                            value={item}
+                            checked={active}
+                            onChange={() => setIntent(item)}
+                            className="sr-only"
+                          />
+                          {item}
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                <label className="block text-sm">
+                  <span>Note</span>
+                  <textarea
+                    name="message"
+                    rows={6}
+                    value={message}
+                    onChange={(event) => {
+                      setMessage(event.target.value);
+                      setErrors((prev) => ({ ...prev, message: undefined }));
+                    }}
+                    aria-invalid={errors.message ? true : undefined}
+                    aria-describedby={errors.message ? "message-error" : undefined}
+                    className="mt-2 w-full resize-y border border-line bg-bg px-3 py-3 text-ink"
+                  />
+                  {errors.message ? (
+                    <span id="message-error" role="alert" className="mt-2 block text-sm text-accent">
+                      {errors.message}
+                    </span>
+                  ) : null}
+                </label>
+
+                <button
+                  type="submit"
+                  className="inline-flex min-h-11 items-center bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
+                >
+                  Send the note
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-line">
+      <div className={`${wrap} py-16 sm:py-20`}>
+        <SiteTitle as="h2" size="footer" lines={["Still", "open", "for spring."]} />
+        <div className="mt-12 grid gap-10 sm:grid-cols-3">
+          <div>
+            <h3 className="text-xs tracking-widest text-muted uppercase">Index</h3>
+            <ul className="mt-4 space-y-2">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} className="text-sm hover:text-accent">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-xs tracking-widest text-muted uppercase">Studio</h3>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li>Mara Ellison</li>
+              <li>Lisbon, working remotely</li>
+              <li>Tue–Fri, 10–18 WET</li>
+              <li>Booking spring 2026</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-xs tracking-widest text-muted uppercase">Colophon</h3>
+            <ul className="mt-4 space-y-2 text-sm text-muted">
+              <li>Type — Fraunces & Outfit</li>
+              <li>Ground — greige, no. 04</li>
+              <li>Mark — squared light blue</li>
+              <li>A single scrolling page</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div className="bg-ink text-surface">
+        <div className={`${wrap} flex flex-col gap-3 py-4 text-sm sm:flex-row sm:items-center sm:justify-between`}>
+          <p>© 2026 Mara Ellison. All rights reserved.</p>
+          <a href="#top" className="inline-flex min-h-11 items-center hover:text-pill sm:min-h-0">
+            Back to top
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function Portfolio() {
+  return (
+    <div id="top" className="min-h-screen bg-bg text-ink">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-pill focus:px-3 focus:py-2 focus:text-pill-ink"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <main id="content">
+        <Hero />
+        <Work />
+        <About />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
