@@ -21,7 +21,7 @@ const projects: Project[] = [
     title: "Afloat",
     category: "Projects",
     year: "September 2025 - Present",
-    client: "laSalle",
+    client: "la Salle",
     role: "Project Coordinator / Lead Lighting Artist",
     blurb:
       "3D animated shortfilm developed as the final degree project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
@@ -31,7 +31,7 @@ const projects: Project[] = [
     title: "El Vals Nocturn",
     category: "Projects",
     year: "January 2025 - June 2025",
-    client: "laSalle",
+    client: "la Salle",
     role: "Lighting & Environment",
     blurb:
       "3D animation shortfilm project focused on environment building and cinematic lighting. Developed the lighting for environments and scenes, working on the visual composition and atmosphere of the final shots.",
@@ -41,20 +41,20 @@ const projects: Project[] = [
     title: "El Destí Final",
     category: "Projects",
     year: "September 2024 - January 2025",
-    client: "Field Walking",
+    client: "la Salle",
     role: "3D Generalist / VFX",
     blurb:
       "3D/VFX project where I worked across scene assembly, lighting and compositing. Responsible for bringing the different elements together and developing the final painterly look of the scenes.",
   },
   {
-    id: "sable",
-    title: "Sable Ceramics",
-    category: "Identity",
-    year: "2024",
-    client: "Sable",
-    role: "Identity",
+    id: "bipBob",
+    title: "Bip Bob Splash",
+    category: "Projects",
+    year: "May 2024 - June 2024",
+    client: "la Salle",
+    role: "VFX / FX",
     blurb:
-      "A wordmark, packing, and a shop that treats each vessel like a cover story rather than a product tile.",
+      "VFX project focused on liquid simulations for a cocktail bar environment. Worked on blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
   },
   {
     id: "market",
@@ -297,7 +297,7 @@ function Cover({ id }: { id: string }) {
     );
   }
 
-  if (id === "harbor") {
+  if (id === "valsNocturn") {
     return (
       <div className="absolute inset-0 grid grid-cols-2">
         <div className="flex flex-col justify-between bg-ink p-5 text-surface">
@@ -312,7 +312,7 @@ function Cover({ id }: { id: string }) {
     );
   }
 
-  if (id === "almanac") {
+  if (id === "destiFinal") {
     return (
       <div className="absolute inset-0 flex flex-col justify-between bg-bg-deep p-5 sm:p-6">
         <div className="flex justify-between text-xs tracking-widest text-muted uppercase">
@@ -332,7 +332,7 @@ function Cover({ id }: { id: string }) {
     );
   }
 
-  if (id === "sable") {
+  if (id === "bipBob") {
     return (
       <div className="absolute inset-0 grid place-items-center bg-bg-deep">
         <div className="flex size-2/3 items-center justify-center border border-ink">
