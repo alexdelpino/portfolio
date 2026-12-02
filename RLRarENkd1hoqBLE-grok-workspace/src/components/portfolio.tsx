@@ -320,19 +320,20 @@ function Cover({ id }: { id: string }) {
 
   if (id === "destiFinal") {
     return (
-      <div className="absolute inset-0 flex flex-col justify-between bg-bg-deep p-5 sm:p-6">
-        <div className="flex justify-between text-xs tracking-widest text-muted uppercase">
-          <span>Season 04</span>
-          <span>Walk</span>
+      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
+        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+          <span>3D Generalist / VFX</span>
+          <span>View Project</span>
         </div>
-        <p className="font-display text-5xl leading-none sm:text-6xl">
-          Spring
-          <span className="mt-2 block text-2xl italic text-accent sm:text-3xl">field notes</span>
-        </p>
-        <div className="grid grid-cols-3 gap-3 text-xs text-muted">
-          <span>Maps</span>
-          <span>Essays</span>
-          <span>Routes</span>
+        <div>
+          <p className="font-display text-6xl leading-none sm:text-7xl">El Destí Final</p>
+          <div className="mt-4 h-3 w-24 bg-pill" />
+        </div>
+        <div className="space-y-2">
+          <div className="h-px bg-line" />
+          <div className="h-px bg-line" />
+          <div className="h-px bg-ink" />
+          <div className="h-px bg-line" />
         </div>
       </div>
     );
@@ -340,17 +341,24 @@ function Cover({ id }: { id: string }) {
 
   if (id === "bipBob") {
     return (
-      <div className="absolute inset-0 grid place-items-center bg-bg-deep">
-        <div className="flex size-2/3 items-center justify-center border border-ink">
-          <div className="flex size-2/3 items-center justify-center border border-line bg-surface">
-            <div className="size-1/2 bg-pill" />
-          </div>
+      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
+        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+          <span>VFX / FX</span>
+          <span>View Project</span>
         </div>
-        <span className="absolute bottom-4 left-5 text-xs tracking-widest text-muted uppercase">Sable</span>
+        <div>
+          <p className="font-display text-6xl leading-none sm:text-7xl">Bip Bob Splash</p>
+          <div className="mt-4 h-3 w-24 bg-pill" />
+        </div>
+        <div className="space-y-2">
+          <div className="h-px bg-line" />
+          <div className="h-px bg-line" />
+          <div className="h-px bg-ink" />
+          <div className="h-px bg-line" />
+        </div>
       </div>
     );
   }
-
   if (id === "market") {
     return (
       <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
