@@ -222,7 +222,7 @@ function Hero() {
                       rel="noopener noreferrer" // Buena práctica de seguridad
                       className="text-accent hover:underline cursor-pointer" // Clase para darle color de enlace
                   >
-                      2026 Breakdown
+                      Watch
                   </a>
               </dd>
           </div>
@@ -237,7 +237,7 @@ function Hero() {
                       rel="noopener noreferrer"
                       className="text-accent hover:underline cursor-pointer"
                   >
-                      /in/aldepix
+                      Connect
                   </a>
               </dd>
           </div>
@@ -252,7 +252,7 @@ function Hero() {
                       rel="noopener noreferrer"
                       className="text-accent hover:underline cursor-pointer"
                   >
-                      View Gallery
+                      Gallery
                   </a>
               </dd>
           </div>
