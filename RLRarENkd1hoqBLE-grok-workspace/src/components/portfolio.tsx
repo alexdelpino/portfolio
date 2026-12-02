@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 
 const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 
-type Category = "Product" | "Editorial" | "Identity" | "Experiment";
+type Category = "Projects" | "Lighting & Compositing" | "Modeling" | "Texturing";
 type Filter = "All" | Category;
 
 type Project = {
@@ -17,14 +17,14 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: "lumen",
-    title: "Lumen Journal",
-    category: "Editorial",
+    id: "afloat",
+    title: "Afloat",
+    category: "Projects",
     year: "September 2025 - Present",
-    client: "Lumen",
+    client: "afloat",
     role: "Project Coordinator / Lead Lighting Artist",
     blurb:
-      "A quarterly on slow technology. New issue grid, a text pairing that can survive long essays, and a reader that paginates like paper.",
+      "Overwhelmed by grief after the loss of her best friend, a young woman is submerged into a figurative ocean of depression, where she must draw strength from a cherished memory to break free and find peace.",
   },
   {
     id: "harbor",
