@@ -19,7 +19,7 @@ const projects: Project[] = [
   {
     id: "afloat",
     title: "",
-    category: "",
+    category: "Projects",
     year: "September 2025 - Present",
     client: "",
     role: "AFLOAT SHORTFILM FINAL DEGREE PROJECT",
