@@ -222,7 +222,8 @@ function Hero() {
                       rel="noopener noreferrer" // Buena práctica de seguridad
                       className="text-accent hover:underline cursor-pointer" // Clase para darle color de enlace
                   >
-                      Showreel 2026
+                      Showreel 
+                      2026
                   </a>
               </dd>
           </div>
