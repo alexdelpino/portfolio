@@ -20,9 +20,9 @@ const projects: Project[] = [
     id: "lumen",
     title: "Lumen Journal",
     category: "Editorial",
-    year: "2025",
+    year: "September 2025 - Present",
     client: "Lumen",
-    role: "Art direction",
+    role: "Project Coordinator / Lead Lighting Artist",
     blurb:
       "A quarterly on slow technology. New issue grid, a text pairing that can survive long essays, and a reader that paginates like paper.",
   },
@@ -409,11 +409,11 @@ function Work() {
           <div className="md:col-span-7">
             <p className="text-xs tracking-widest text-muted uppercase">01 — Work</p>
             <div className="mt-4">
-              <SiteTitle as="h2" lines={["Selected", "work", "since 2023."]} />
+              <SiteTitle as="h2" lines={["Selected", "work", "since 2024."]} />
             </div>
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Six recent pieces. Rest on a card and a short note rises into the cover. Filter by the kind of work.
+            A selection of my 6 latest pieces. Hover over a card to reveal details.
           </p>
         </div>
 
@@ -805,7 +805,7 @@ function Footer() {
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Studio</h3>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>Mara Ellison</li>
+              <li>Alex del Pino</li>
               <li>Lisbon, working remotely</li>
               <li>Tue–Fri, 10–18 WET</li>
               <li>Booking spring 2026</li>
@@ -824,7 +824,7 @@ function Footer() {
       </div>
       <div className="bg-ink text-surface">
         <div className={`${wrap} flex flex-col gap-3 py-4 text-sm sm:flex-row sm:items-center sm:justify-between`}>
-          <p>© 2026 Mara Ellison. All rights reserved.</p>
+          <p>© 2026 Alex del Pino. All rights reserved.</p>
           <a href="#top" className="inline-flex min-h-11 items-center hover:text-pill sm:min-h-0">
             Back to top
           </a>
