@@ -203,12 +203,10 @@ function Hero() {
       </div>
       <div className="rise rise-4 mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-12">
         <p className="max-w-xl text-lg leading-relaxed text-muted md:col-span-7">
-          3D Animation & VFX student at La Salle BCN, developing as a VFX Generalist with a strong 
-          interest in Lighting and Compositing. I have hands-on experience building and lighting 3D 
-          scenes, creating FX simulations, and developing stylized looks through compositing. I currently 
-          work with Maya, Blender, Houdini, Solaris/USD and Nuke.I’m interested in exploring different areas 
-          of VFX while continuing to develop my skills in Lighting, Compositing and FX, combining technical 
-          problem-solving with a strong visual and artistic approach.
+          3D Animation & VFX Generalist specializing in VFX, Lighting and Compositing. Experienced 
+          in building and lighting 3D scenes, creating FX simulations, and developing stylized looks 
+          through compositing. Skilled in Maya, Blender, Houdini, Solaris/USD and Nuke, with a strong 
+          focus on lighting, compositing and visual development.
         </p>
       
       <dl className="grid grid-cols-3 gap-4 md:col-span-5">
