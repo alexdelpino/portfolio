@@ -279,11 +279,11 @@ function Hero() {
 }
 
 function Cover({ id }: { id: string }) {
-  if (id === "lumen") {
+  if (id === "afloat") {
     return (
       <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
         <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
-          <span>Vol. 12</span>
+          <span>Project Coordinator / Lead Lighting Artist</span>
           <span>Journal</span>
         </div>
         <div>
