@@ -186,7 +186,7 @@ function Hero() {
       <p className="rise text-xs tracking-widest text-muted uppercase">Portfolio — 3D Artist — 3D Vfx, Lighting & Compositing</p>
       <div className="mt-6 grid items-end gap-10 lg:grid-cols-12">
         <div className="rise rise-2 lg:col-span-8">
-          <SiteTitle as="h1" size="hero" lines={["Alex", "del Pino", "Sempere."]} />
+          <SiteTitle as="h1" size="hero" lines={["Pepe", "del Pino", "Sempere."]} />
         </div>
         <ol className="rise rise-3 grid grid-cols-2 gap-x-6 gap-y-3 lg:col-span-4 lg:grid-cols-1">
           {nav.map((item, index) => (
