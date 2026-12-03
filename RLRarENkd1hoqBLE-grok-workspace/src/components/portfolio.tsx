@@ -2,9 +2,9 @@ import {
   useState,
   useEffect,
   useRef,
+  useCallback,
   type FormEvent,
   type ReactNode,
-  type WheelEvent,
   type MouseEvent,
 } from "react";
 
@@ -174,58 +174,7 @@ const intents = ["Lighting / Comp", "3D Generalist", "VFX / FX", "Collaboration"
 type Intent = (typeof intents)[number];
 
 /**
- * 1. Grid greige/beige molt subtil i interactiva amb el ratolí
- */
-function InteractiveGrid() {
-  const [mouse, setMouse] = useState({ x: -1000, y: -1000 });
-
-  useEffect(() => {
-    const handleMove = (e: globalThis.MouseEvent) => {
-      setMouse({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", handleMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, []);
-
-  return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      {/* Grid base molt tènue sobre el fons greige */}
-      <div
-        className="absolute inset-0 opacity-[0.045]"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, #141413 1px, transparent 1px),
-            linear-gradient(to bottom, #141413 1px, transparent 1px)
-          `,
-          backgroundSize: "56px 56px",
-        }}
-      />
-      {/* Capa reactiva al cursor que il·lumina subtilment la quadrícula al voltant del ratolí */}
-      <div
-        className="absolute inset-0 opacity-[0.14] transition-opacity duration-300"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, #141413 1px, transparent 1px),
-            linear-gradient(to bottom, #141413 1px, transparent 1px)
-          `,
-          backgroundSize: "56px 56px",
-          maskImage: `radial-gradient(280px circle at ${mouse.x}px ${mouse.y}px, black 0%, transparent 100%)`,
-          WebkitMaskImage: `radial-gradient(280px circle at ${mouse.x}px ${mouse.y}px, black 0%, transparent 100%)`,
-        }}
-      />
-      {/* Halo càlid/beige quasi imperceptible que segueix el cursor */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `radial-gradient(420px circle at ${mouse.x}px ${mouse.y}px, rgba(255, 252, 245, 0.22), transparent 75%)`,
-        }}
-      />
-    </div>
-  );
-}
-
-/**
- * 2. Animació d'aparició suau en fer scroll
+ * Animació d'aparició suau en fer scroll
  */
 function RevealOnScroll({
   children,
@@ -330,7 +279,7 @@ function SiteTitle({
 
 function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-bg/85 backdrop-blur-md">
+    <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className={`${wrap} flex flex-col md:h-16 md:flex-row md:items-center md:justify-between`}>
         <div className="flex items-center justify-between py-3 md:py-0">
           <a
@@ -366,12 +315,12 @@ function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
 
 function Hero() {
   return (
-    <section className={`${wrap} relative z-10 pt-12 pb-16 sm:pt-16 sm:pb-24`}>
+    <section className={`${wrap} pt-12 pb-16 sm:pt-16 sm:pb-24`}>
       <div className="rise flex flex-wrap items-center justify-between gap-4">
         <p className="text-xs tracking-widest text-muted uppercase">
           Portfolio — 3D Artist — 3D VFX, Lighting & Compositing
         </p>
-        <span className="inline-flex items-center gap-2.5 border border-line bg-surface/90 px-3.5 py-1.5 text-xs tracking-widest text-ink uppercase shadow-2xs backdrop-blur-xs">
+        <span className="inline-flex items-center gap-2.5 border border-line bg-surface px-3.5 py-1.5 text-xs tracking-widest text-ink uppercase shadow-2xs">
           <span className="relative flex h-2 w-2" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pill opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-pill" />
@@ -497,7 +446,7 @@ function Hero() {
         </a>
         <a
           href="#contact"
-          className="inline-flex min-h-11 items-center border border-ink bg-bg/60 px-5 text-sm backdrop-blur-xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-ink hover:text-surface hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
+          className="inline-flex min-h-11 items-center border border-ink px-5 text-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-ink hover:text-surface hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
         >
           Contact me
         </a>
@@ -566,30 +515,68 @@ function Cover({ id }: { id: string }) {
 }
 
 /**
- * 3. Secció Work amb carrusel horitzontal controlat per roda del ratolí, arrossegament o fletxes
+ * Secció Work amb carrusel automàtic (cada 4s), pausa en hover, arrossegament suau i punts de navegació
  */
 function Work({ onSelectProject }: { onSelectProject: (project: Project) => void }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+
+  const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const dragState = useRef({ startX: 0, scrollLeft: 0, moved: false });
 
   const visible = projects.filter((project) => filter === "All" || project.category === filter);
 
-  // Converteix l'scroll vertical de la roda en desplaçament horitzontal quan el ratolí és sobre el carrusel
-  function handleWheel(e: WheelEvent<HTMLDivElement>) {
-    const el = trackRef.current;
-    if (!el) return;
-    if (el.scrollWidth <= el.clientWidth) return;
+  const scrollToCard = useCallback((index: number) => {
+    const track = trackRef.current;
+    const card = cardRefs.current[index];
+    if (!track || !card) return;
 
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      const atStart = el.scrollLeft <= 1 && e.deltaY < 0;
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && e.deltaY > 0;
-      if (!atStart && !atEnd) {
-        e.preventDefault();
-        el.scrollLeft += e.deltaY * 1.15;
+    const targetLeft = card.offsetLeft - track.offsetLeft;
+    track.scrollTo({ left: targetLeft, behavior: "smooth" });
+    setActiveIndex(index);
+  }, []);
+
+  // Autoplay cada 4 segons quan el cursor no és sobre el carrusel
+  useEffect(() => {
+    if (isPaused || isDragging || visible.length <= 1) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % visible.length;
+        const track = trackRef.current;
+        const card = cardRefs.current[next];
+        if (track && card) {
+          track.scrollTo({
+            left: card.offsetLeft - track.offsetLeft,
+            behavior: "smooth",
+          });
+        }
+        return next;
+      });
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused, isDragging, visible.length]);
+
+  // Actualitza l'índex actiu si l'usuari fa scroll lateral o arrossega manualment
+  function handleTrackScroll() {
+    const track = trackRef.current;
+    if (!track) return;
+
+    let closestIndex = 0;
+    let minDistance = Infinity;
+    cardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const dist = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIndex = idx;
       }
-    }
+    });
+    setActiveIndex(closestIndex);
   }
 
   function handleMouseDown(e: MouseEvent<HTMLDivElement>) {
@@ -607,30 +594,39 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
     if (!isDragging || !trackRef.current) return;
     e.preventDefault();
     const x = e.pageX - trackRef.current.offsetLeft;
-    const walk = (x - dragState.current.startX) * 1.4;
+    const walk = (x - dragState.current.startX) * 1.35;
     if (Math.abs(walk) > 6) dragState.current.moved = true;
     trackRef.current.scrollLeft = dragState.current.scrollLeft - walk;
   }
 
-  function handleMouseUpOrLeave() {
+  function handleMouseUp() {
     setIsDragging(false);
   }
 
-  function scrollByStep(direction: -1 | 1) {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: direction * 460, behavior: "smooth" });
+  function stepCarousel(direction: -1 | 1) {
+    if (visible.length === 0) return;
+    const next = (activeIndex + direction + visible.length) % visible.length;
+    scrollToCard(next);
   }
 
   function handleFilterChange(item: Filter) {
     setFilter(item);
+    setActiveIndex(0);
     if (trackRef.current) {
       trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
     }
   }
 
   return (
-    <section id="work" className="relative z-10 border-t border-line py-16 sm:py-24">
+    <section
+      id="work"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => {
+        setIsPaused(false);
+        setIsDragging(false);
+      }}
+      className="border-t border-line py-16 sm:py-24"
+    >
       <RevealOnScroll className={wrap}>
         <div className="grid items-end gap-8 md:grid-cols-12">
           <div className="md:col-span-7">
@@ -640,7 +636,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             </div>
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Scroll with your mouse wheel or drag horizontally to browse the reel pieces. Click any card to open its full breakdown.
+            Auto-advancing showcase. Hover to pause and inspect details, drag sideways, or click any card to open its full breakdown.
           </p>
         </div>
 
@@ -659,7 +655,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                   className={`inline-flex min-h-11 cursor-pointer items-center gap-2 border px-3.5 text-sm transition-all duration-200 ease-out active:scale-[0.96] ${
                     active
                       ? "border-pill bg-pill text-pill-ink shadow-2xs"
-                      : "border-line bg-bg/60 text-ink backdrop-blur-xs hover:-translate-y-0.5 hover:border-ink"
+                      : "border-line bg-transparent text-ink hover:-translate-y-0.5 hover:border-ink"
                   }`}
                 >
                   {item}
@@ -671,22 +667,23 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
 
           <div className="flex items-center justify-between gap-4 lg:justify-end">
             <p className="text-sm text-muted tabular-nums" aria-live="polite">
-              {visible.length} {visible.length === 1 ? "piece" : "pieces"}
+              {String(Math.min(activeIndex + 1, visible.length)).padStart(2, "0")} /{" "}
+              {String(visible.length).padStart(2, "0")}
             </p>
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => scrollByStep(-1)}
-                aria-label="Previous projects"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg/70 text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
+                onClick={() => stepCarousel(-1)}
+                aria-label="Previous project"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
               >
                 ←
               </button>
               <button
                 type="button"
-                onClick={() => scrollByStep(1)}
-                aria-label="Next projects"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg/70 text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
+                onClick={() => stepCarousel(1)}
+                aria-label="Next project"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
               >
                 →
               </button>
@@ -695,80 +692,116 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         </div>
       </RevealOnScroll>
 
-      {/* Pista horitzontal d'ample complet alineada amb el contenidor principal */}
+      {/* Pista horitzontal amb snap suau */}
       <div
         ref={trackRef}
-        onWheel={handleWheel}
+        onScroll={handleTrackScroll}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUpOrLeave}
-        onMouseLeave={handleMouseUpOrLeave}
+        onMouseUp={handleMouseUp}
         style={{ scrollbarWidth: "none" }}
-        className={`mt-10 flex gap-6 overflow-x-auto px-5 pb-4 select-none sm:px-8 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] [&::-webkit-scrollbar]:hidden ${
-          isDragging ? "cursor-grabbing" : "cursor-grab"
+        className={`mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 select-none sm:px-8 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] [&::-webkit-scrollbar]:hidden ${
+          isDragging ? "cursor-grabbing snap-none" : "cursor-grab"
         }`}
       >
-        {visible.map((project, index) => (
-          <article
-            key={project.id}
-            className="group w-[82vw] max-w-[26rem] shrink-0 sm:w-[23rem] md:w-[25rem]"
-          >
-            <div
-              role="button"
-              tabIndex={0}
-              onClick={() => {
-                if (!dragState.current.moved) {
-                  onSelectProject(project);
-                }
+        {visible.map((project, index) => {
+          const isCurrent = index === activeIndex;
+          return (
+            <article
+              key={project.id}
+              ref={(el) => {
+                cardRefs.current[index] = el;
               }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  onSelectProject(project);
-                }
-              }}
-              className="w-full text-left"
+              className={`group w-[82vw] max-w-[26rem] shrink-0 snap-start transition-opacity duration-500 sm:w-[23rem] md:w-[25rem] ${
+                isCurrent ? "opacity-100" : "opacity-85 hover:opacity-100"
+              }`}
             >
-              <div className="relative aspect-[4/4.3] overflow-hidden border border-line bg-ink transition-shadow duration-300 group-hover:shadow-md">
-                <Cover id={project.id} />
-
-                <button
-                  type="button"
-                  onClick={(event) => {
-                    event.stopPropagation();
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  if (!dragState.current.moved) {
                     onSelectProject(project);
-                  }}
-                  className="group/btn absolute top-4 right-4 z-20 hidden cursor-pointer items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-medium tracking-widest text-ink uppercase opacity-0 shadow-sm transition-all duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100 hover:scale-105 hover:bg-pill hover:text-pill-ink active:scale-[0.97] md:inline-flex"
-                >
-                  <span>View Project</span>
-                  <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
-                    →
-                  </span>
-                </button>
-
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    onSelectProject(project);
+                  }
+                }}
+                className="w-full text-left"
+              >
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden translate-y-full bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-300 ease-out group-hover:translate-y-0 md:block"
+                  className={`relative aspect-[4/4.3] overflow-hidden border transition-all duration-300 group-hover:shadow-md ${
+                    isCurrent ? "border-ink shadow-sm" : "border-line"
+                  }`}
                 >
-                  <span className="mb-1.5 block text-[11px] tracking-widest text-pill uppercase">
-                    {project.role}
-                  </span>
-                  <p className="line-clamp-4">{project.blurb}</p>
-                </div>
-              </div>
+                  <Cover id={project.id} />
 
-              <div className="mt-4 flex items-baseline justify-between gap-3">
-                <h3 className="font-display text-2xl font-medium transition-colors duration-200 group-hover:text-accent">
-                  {project.title}
-                </h3>
-                <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onSelectProject(project);
+                    }}
+                    className="group/btn absolute top-4 right-4 z-20 hidden cursor-pointer items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-medium tracking-widest text-ink uppercase opacity-0 shadow-sm transition-all duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100 hover:scale-105 hover:bg-pill hover:text-pill-ink active:scale-[0.97] md:inline-flex"
+                  >
+                    <span>View Project</span>
+                    <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
+                      →
+                    </span>
+                  </button>
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden translate-y-full bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-300 ease-out group-hover:translate-y-0 md:block"
+                  >
+                    <span className="mb-1.5 block text-[11px] tracking-widest text-pill uppercase">
+                      {project.role}
+                    </span>
+                    <p className="line-clamp-4">{project.blurb}</p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-baseline justify-between gap-3">
+                  <h3 className="font-display text-2xl font-medium transition-colors duration-200 group-hover:text-accent">
+                    {project.title}
+                  </h3>
+                  <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
+                </div>
+                <p className="mt-1 text-xs tracking-wide text-muted">
+                  {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
+                </p>
               </div>
-              <p className="mt-1 text-xs tracking-wide text-muted">
-                {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
-              </p>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Barra d'indicadors de progrés / punts clicables */}
+      <div className={`${wrap} mt-6 flex items-center justify-between`}>
+        <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
+          {visible.map((project, index) => {
+            const active = index === activeIndex;
+            return (
+              <button
+                key={project.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`Show ${project.title}`}
+                onClick={() => scrollToCard(index)}
+                className={`h-2 cursor-pointer transition-all duration-300 ${
+                  active ? "w-10 bg-pill" : "w-2 bg-line hover:bg-muted"
+                }`}
+              />
+            );
+          })}
+        </div>
+        <span className="text-xs tracking-widest text-muted uppercase">
+          {isPaused ? "Paused" : "Auto"}
+        </span>
       </div>
     </section>
   );
@@ -787,12 +820,12 @@ function ProjectDetail({
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <section className="rise relative z-10 py-12 sm:py-20">
+    <section className="rise py-12 sm:py-20">
       <div className={wrap}>
         <button
           type="button"
           onClick={onBack}
-          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 border border-ink bg-bg/70 px-4 text-sm backdrop-blur-xs transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
+          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 border border-ink px-4 text-sm transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
         >
           <span className="transition-transform duration-200 group-hover:-translate-x-1">←</span>
           <span>Back to Work</span>
@@ -889,7 +922,7 @@ function ProjectDetail({
 
 function About() {
   return (
-    <section id="about" className="relative z-10 bg-bg-deep/85 py-16 backdrop-blur-[1px] sm:py-24">
+    <section id="about" className="bg-bg-deep py-16 sm:py-24">
       <RevealOnScroll className={wrap}>
         <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
         <div className="mt-4">
@@ -968,7 +1001,7 @@ function About() {
 
 function Skills() {
   return (
-    <section id="skills" className="relative z-10 py-16 sm:py-24">
+    <section id="skills" className="py-16 sm:py-24">
       <RevealOnScroll className={wrap}>
         <p className="text-xs tracking-widest text-muted uppercase">03 — Skills</p>
         <div className="mt-4 grid items-end gap-8 md:grid-cols-12">
@@ -1043,7 +1076,7 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="relative z-10 bg-bg-deep/85 py-16 backdrop-blur-[1px] sm:py-24">
+    <section id="contact" className="bg-bg-deep py-16 sm:py-24">
       <RevealOnScroll className={wrap}>
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -1246,7 +1279,7 @@ function Contact() {
 
 function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
-    <footer className="relative z-10 border-t border-line">
+    <footer className="border-t border-line">
       <RevealOnScroll className={`${wrap} py-16 sm:py-20`}>
         <SiteTitle as="h2" size="footer" lines={["Open for", "new", "projects."]} />
         <div className="mt-12 grid gap-10 sm:grid-cols-3">
@@ -1336,8 +1369,7 @@ export function Portfolio() {
   }
 
   return (
-    <div id="top" className="relative min-h-screen bg-bg text-ink">
-      <InteractiveGrid />
+    <div id="top" className="min-h-screen bg-bg text-ink">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-pill focus:px-3 focus:py-2 focus:text-pill-ink"
@@ -1345,7 +1377,7 @@ export function Portfolio() {
         Skip to content
       </a>
       <Header onNavigateHome={() => setSelectedProject(null)} />
-      <main id="content" className="relative z-10">
+      <main id="content">
         {selectedProject ? (
           <ProjectDetail
             project={selectedProject}
