@@ -278,16 +278,23 @@ function Hero() {
 function Cover({ id }: { id: string }) {
   if (id === "afloat") {
     return (
-      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
-        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
+        <img
+          src="/images/afloat.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+        />
+        <div className="absolute inset-0 bg-surface/75" />
+
+        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>Project Coordinator / Lead Lighting Artist</span>
           <span>View Project</span>
         </div>
-        <div>
+        <div className="relative z-10">
           <p className="font-display text-6xl leading-none sm:text-7xl">Afloat</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="space-y-2">
+        <div className="relative z-10 space-y-2">
           <div className="h-px bg-line" />
           <div className="h-px bg-line" />
           <div className="h-px bg-ink" />
@@ -299,16 +306,23 @@ function Cover({ id }: { id: string }) {
 
   if (id === "valsNocturn") {
     return (
-      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
-        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
+        <img
+          src="/images/valsNocturn.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+        />
+        <div className="absolute inset-0 bg-surface/75" />
+
+        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>Lighting & Environment</span>
           <span>View Project</span>
         </div>
-        <div>
+        <div className="relative z-10">
           <p className="font-display text-6xl leading-none sm:text-7xl">El Vals Nocturn</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="space-y-2">
+        <div className="relative z-10 space-y-2">
           <div className="h-px bg-line" />
           <div className="h-px bg-line" />
           <div className="h-px bg-ink" />
@@ -320,16 +334,23 @@ function Cover({ id }: { id: string }) {
 
   if (id === "destiFinal") {
     return (
-      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
-        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
+        <img
+          src="/images/destiFinal.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+        />
+        <div className="absolute inset-0 bg-surface/75" />
+
+        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>3D Generalist / VFX</span>
           <span>View Project</span>
         </div>
-        <div>
+        <div className="relative z-10">
           <p className="font-display text-6xl leading-none sm:text-7xl">El Destí Final</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="space-y-2">
+        <div className="relative z-10 space-y-2">
           <div className="h-px bg-line" />
           <div className="h-px bg-line" />
           <div className="h-px bg-ink" />
@@ -341,16 +362,23 @@ function Cover({ id }: { id: string }) {
 
   if (id === "bipBob") {
     return (
-      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
-        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
+        <img
+          src="/images/bipBob.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+        />
+        <div className="absolute inset-0 bg-surface/75" />
+
+        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>VFX / FX</span>
           <span>View Project</span>
         </div>
-        <div>
+        <div className="relative z-10">
           <p className="font-display text-6xl leading-none sm:text-7xl">Bip Bob Splash</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="space-y-2">
+        <div className="relative z-10 space-y-2">
           <div className="h-px bg-line" />
           <div className="h-px bg-line" />
           <div className="h-px bg-ink" />
@@ -359,18 +387,26 @@ function Cover({ id }: { id: string }) {
       </div>
     );
   }
+
   if (id === "atic") {
     return (
-      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
-        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
+        <img
+          src="/images/atic.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+        />
+        <div className="absolute inset-0 bg-surface/75" />
+
+        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>SET DRESSING / CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
           <span>View Project</span>
         </div>
-        <div>
+        <div className="relative z-10">
           <p className="font-display text-6xl leading-none sm:text-7xl">Atic Interior Lighting</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="space-y-2">
+        <div className="relative z-10 space-y-2">
           <div className="h-px bg-line" />
           <div className="h-px bg-line" />
           <div className="h-px bg-ink" />
@@ -382,16 +418,23 @@ function Cover({ id }: { id: string }) {
 
   if (id === "matchMovie") {
     return (
-      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
-        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
+        <img
+          src="/images/matchMovie.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+        />
+        <div className="absolute inset-0 bg-surface/75" />
+
+        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
           <span>View Project</span>
         </div>
-        <div>
+        <div className="relative z-10">
           <p className="font-display text-6xl leading-none sm:text-7xl">Lighting Match Movie</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="space-y-2">
+        <div className="relative z-10 space-y-2">
           <div className="h-px bg-line" />
           <div className="h-px bg-line" />
           <div className="h-px bg-ink" />
@@ -400,6 +443,8 @@ function Cover({ id }: { id: string }) {
       </div>
     );
   }
+
+  return null;
 }
 
 function Work() {
