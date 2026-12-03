@@ -280,7 +280,7 @@ function Cover({ id }: { id: string }) {
     return (
       <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
         <img
-          src="/images/afloat.jpg"
+          src="/images/afloat.png"
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
         />
@@ -303,7 +303,7 @@ function Cover({ id }: { id: string }) {
     return (
       <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
         <img
-          src="/images/valsNocturn.jpg"
+          src="/images/valsNocturn.png"
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
         />
@@ -326,7 +326,7 @@ function Cover({ id }: { id: string }) {
     return (
       <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
         <img
-          src="/images/destiFinal.jpg"
+          src="/images/destiFinal.png"
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
         />
@@ -349,7 +349,7 @@ function Cover({ id }: { id: string }) {
     return (
       <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
         <img
-          src="/images/bipBob.jpg"
+          src="/images/bipBobSplash.png"
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
         />
@@ -395,7 +395,7 @@ function Cover({ id }: { id: string }) {
     return (
       <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
         <img
-          src="/images/matchMovie.jpg"
+          src="/images/lightingMatchMovie.png"
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
         />
