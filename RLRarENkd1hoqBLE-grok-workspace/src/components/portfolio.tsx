@@ -514,14 +514,14 @@ function Cover({ project, isActive }: { project: Project; isActive: boolean }) {
         src={project.image}
         alt=""
         draggable={false}
-        className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
+        className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
           isActive
             ? "scale-105 blur-none opacity-100"
             : "scale-100 blur-[3px] opacity-65 group-hover:opacity-85"
         }`}
       />
       <div
-        className={`absolute inset-0 transition-opacity duration-500 ${
+        className={`absolute inset-0 transition-opacity duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${
           isActive ? "bg-ink/25" : "bg-ink/55 group-hover:bg-ink/40"
         }`}
       />
@@ -531,14 +531,14 @@ function Cover({ project, isActive }: { project: Project; isActive: boolean }) {
       </div>
 
       <div
-        className={`relative z-10 transition-transform duration-500 ease-out ${
+        className={`relative z-10 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
           isActive ? "-translate-y-32 sm:-translate-y-36" : "translate-y-0"
         }`}
       >
         <p className="font-display text-3xl leading-none text-surface sm:text-4xl">{project.title}</p>
         <div
           style={{ backgroundColor: project.accentColor }}
-          className={`mt-3 h-1.5 transition-all duration-500 ease-out ${
+          className={`mt-3 h-1.5 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
             isActive ? "w-24 opacity-95" : "w-10 opacity-75"
           }`}
         />
@@ -748,17 +748,17 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
-              // Separem més el central del costat directe (±135%), però acostem els exteriors entre si (±148%)
+              // Separació precisa: aire entre central i costat (±135%), i acostament entre exteriors (±146%)
               const translatePercent =
                 offset === 0
                   ? 0
                   : offset > 0
                     ? offset === 1
                       ? 135
-                      : 148
+                      : 146
                     : offset === -1
                       ? -135
-                      : -148;
+                      : -146;
 
               const scale = isCenter ? 1 : isImmediateSide ? 0.82 : 0.68;
               const opacity = isCenter ? 1 : isImmediateSide ? 0.65 : isVisibleSlot ? 0.2 : 0;
@@ -780,7 +780,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     zIndex,
                     pointerEvents: isVisibleSlot ? "auto" : "none",
                   }}
-                  className={`group absolute top-1/2 left-1/2 origin-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`group absolute top-1/2 left-1/2 origin-center transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                     isCenter
                       ? "w-[88vw] max-w-[36rem] sm:w-[34rem] md:w-[38rem]"
                       : "w-[72vw] max-w-[20rem] sm:w-[18rem] md:w-[20rem]"
@@ -810,7 +810,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     className="w-full cursor-pointer text-left"
                   >
                     <div
-                      className={`relative overflow-hidden border bg-ink transition-all duration-700 ${
+                      className={`relative overflow-hidden border bg-ink transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                         isCenter
                           ? "aspect-[4/3] border-ink shadow-2xl"
                           : "aspect-[3/4] border-line shadow-md group-hover:border-ink"
@@ -819,19 +819,19 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                       <Cover project={project} isActive={isCenter} />
 
                       {!isCenter && isImmediateSide ? (
-                        <span className="absolute top-4 right-4 z-25 bg-ink/80 px-2.5 py-1 text-[11px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
+                        <span className="absolute top-4 right-4 z-25 bg-ink/80 px-2.5 py-1 text-[11px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:opacity-100">
                           {offset < 0 ? "← Focus" : "Focus →"}
                         </span>
                       ) : null}
 
                       {isCenter ? (
-                        <div className="pointer-events-none absolute top-[48%] left-5 z-25 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6">
+                        <div className="pointer-events-none absolute top-[48%] left-5 z-25 translate-y-2 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6">
                           <span
                             style={{
                               backgroundColor: project.accentColor,
                               borderColor: project.accentColor,
                             }}
-                            className="inline-flex items-center gap-2 border px-3.5 py-1.5 text-xs font-medium tracking-widest text-ink uppercase shadow-lg transition-transform duration-200 group-hover:scale-105"
+                            className="inline-flex items-center gap-2 border px-3.5 py-1.5 text-xs font-medium tracking-widest text-ink uppercase shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
                           >
                             <span>View Project</span>
                             <span>→</span>
@@ -840,7 +840,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                       ) : null}
 
                       <div
-                        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out sm:p-5 ${
+                        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] sm:p-5 ${
                           isCenter ? "translate-y-0" : "translate-y-full"
                         }`}
                       >
@@ -855,7 +855,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     </div>
 
                     <div
-                      className={`mt-4 transition-opacity duration-500 ${
+                      className={`mt-4 transition-opacity duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                         isCenter ? "opacity-100" : "opacity-65 group-hover:opacity-95"
                       }`}
                     >
