@@ -694,7 +694,7 @@ function About() {
               alt="Alex del Pino Sempere"
               className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/80 via-ink/30 to-transparent p-5 text-xs tracking-widest text-surface/90 uppercase">
+            <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-ink/80 via-ink/30 to-transparent p-5 text-xs tracking-widest text-surface/90 uppercase">
               <span>Alex del Pino</span>
               <span className="text-pill">3D & VFX</span>
             </div>
