@@ -233,24 +233,55 @@ function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
 function Hero() {
   return (
     <section className={`${wrap} pt-12 pb-16 sm:pt-16 sm:pb-24`}>
-      <p className="rise text-xs tracking-widest text-muted uppercase">Portfolio — 3D Artist — 3D Vfx, Lighting & Compositing</p>
-      <div className="mt-6 grid items-end gap-10 lg:grid-cols-12">
-        <div className="rise rise-2 lg:col-span-8">
+      <div className="rise flex flex-wrap items-center justify-between gap-4">
+        <p className="text-xs tracking-widest text-muted uppercase">
+          Portfolio — 3D Artist — 3D VFX, Lighting & Compositing
+        </p>
+        <span className="inline-flex items-center gap-2 border border-line bg-surface px-3 py-1 text-xs tracking-widest text-ink uppercase">
+          <span className="h-2 w-2 rounded-full bg-pill" aria-hidden="true" />
+          Barcelona · Available for work
+        </span>
+      </div>
+
+      <div className="mt-8 grid items-center gap-10 lg:grid-cols-12">
+        <div className="rise rise-2 lg:col-span-7">
           <SiteTitle as="h1" size="hero" lines={["Alex", "del Pino", "Sempere."]} />
         </div>
-        <ol className="rise rise-3 grid grid-cols-2 gap-x-6 gap-y-3 lg:col-span-4 lg:grid-cols-1">
-          {nav.map((item, index) => (
-            <li key={item.href}>
-              <a href={item.href} className="group flex items-baseline gap-3 text-sm hover:text-accent">
-                <span className="w-6 font-display text-base tabular-nums text-muted">0{index + 1}</span>
-                <span className="border-b border-transparent transition-colors duration-200 group-hover:border-accent">
-                  {item.label}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
+
+        {/* Visual Showreel Card a la dreta per donar presència visual al Hero */}
+        <div className="rise rise-3 lg:col-span-5">
+          <a
+            href="https://www.youtube.com/watch?v=El22b4yI3Ik"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block aspect-[16/10] overflow-hidden border border-line bg-ink"
+          >
+            <img
+              src="/images/afloat.png"
+              alt="3D Lighting & Compositing Showreel Preview"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10" />
+
+            <div className="absolute top-4 right-4 left-4 flex items-center justify-between text-xs tracking-widest text-surface/90 uppercase">
+              <span className="bg-ink/70 px-2.5 py-1 backdrop-blur-xs">Showreel 2026</span>
+              <span className="bg-pill px-2.5 py-1 text-pill-ink transition-transform duration-200 group-hover:scale-105">
+                ▶ Watch Reel
+              </span>
+            </div>
+
+            <div className="absolute right-4 bottom-4 left-4">
+              <p className="font-display text-xl leading-tight text-surface">
+                Lighting, LookDev & VFX Reel
+              </p>
+              <p className="mt-1 text-xs tracking-wider text-surface/75 uppercase">
+                Maya · Houdini / Solaris · Nuke · Blender
+              </p>
+            </div>
+          </a>
+        </div>
       </div>
+
       <div className="rise rise-4 mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-12">
         <p className="max-w-xl text-lg leading-relaxed text-muted md:col-span-7">
           3D Animation & VFX Generalist specializing in VFX, Lighting and Compositing. Experienced 
@@ -258,17 +289,17 @@ function Hero() {
           through compositing. Skilled in Maya, Blender, Houdini, Solaris/USD and Nuke, with a strong 
           focus on lighting, compositing and visual development.
         </p>
-      
+
         <dl className="grid grid-cols-3 gap-4 md:col-span-5">
           {/* 1. SHOWREEL (YouTube) */}
           <div>
             <dt className="text-xs tracking-widest text-muted uppercase">Showreel</dt>
             <dd className="mt-1 font-display text-lg tabular-nums">
-              <a 
-                href="https://www.youtube.com/watch?v=El22b4yI3Ik" 
+              <a
+                href="https://www.youtube.com/watch?v=El22b4yI3Ik"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline cursor-pointer"
+                className="cursor-pointer text-accent hover:underline"
               >
                 Watch
               </a>
@@ -279,11 +310,11 @@ function Hero() {
           <div>
             <dt className="text-xs tracking-widest text-muted uppercase">Linkedin</dt>
             <dd className="mt-1 font-display text-lg tabular-nums">
-              <a 
+              <a
                 href="https://www.linkedin.com/in/aldepix/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline cursor-pointer"
+                className="cursor-pointer text-accent hover:underline"
               >
                 Connect
               </a>
@@ -294,11 +325,11 @@ function Hero() {
           <div>
             <dt className="text-xs tracking-widest text-muted uppercase">Artstation</dt>
             <dd className="mt-1 font-display text-lg tabular-nums">
-              <a 
+              <a
                 href="https://aldepix.artstation.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-accent hover:underline cursor-pointer"
+                className="cursor-pointer text-accent hover:underline"
               >
                 Gallery
               </a>
@@ -306,6 +337,7 @@ function Hero() {
           </div>
         </dl>
       </div>
+
       <div className="mt-8 flex flex-wrap gap-3">
         <a
           href="#work"
@@ -1025,7 +1057,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
               </li>
               <li>
                 <a href="https://aldepix.artstation.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-                  ArtStation — aldepix
+                  ArtStation — alexdelpino
                 </a>
               </li>
             </ul>
