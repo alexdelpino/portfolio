@@ -694,10 +694,13 @@ function About() {
               alt="Alex del Pino Sempere"
               className="h-full w-full object-cover object-center"
             />
-            <div className="absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-t from-ink/80 via-ink/30 to-transparent p-5 text-xs tracking-widest text-surface/90 uppercase">
+            {/* Text fosc a dalt */}
+            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-5 text-xs font-medium tracking-widest text-ink uppercase">
               <span>Alex del Pino</span>
-              <span className="text-pill">3D & VFX</span>
+              <span className="bg-pill px-2 py-0.5 text-pill-ink">3D & VFX</span>
             </div>
+            {/* Degradat fosc a baix */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />
           </div>
           <div className="lg:col-span-7">
             <blockquote className="font-display text-2xl leading-snug font-medium sm:text-3xl">
