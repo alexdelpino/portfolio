@@ -748,7 +748,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
-              // Separació precisa: aire entre central i costat (±135%), i acostament entre exteriors (±146%)
+              // Posicionament horitzontal i efecte d'escaleta vertical per als projectes secundaris
               const translatePercent =
                 offset === 0
                   ? 0
@@ -759,6 +759,18 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     : offset === -1
                       ? -135
                       : -146;
+
+              // Esglaonament vertical (escaleta): els adjacents baixen/pugen lleugerament i els exteriors encara més
+              const translateYOffset =
+                offset === 0
+                  ? "-50%"
+                  : offset === 1
+                    ? "calc(-50% + 2.5rem)"
+                    : offset === -1
+                      ? "calc(-50% - 2.5rem)"
+                      : offset > 1
+                        ? "calc(-50% + 5rem)"
+                        : "calc(-50% - 5rem)";
 
               const scale = isCenter ? 1 : isImmediateSide ? 0.82 : 0.68;
               const opacity = isCenter ? 1 : isImmediateSide ? 0.65 : isVisibleSlot ? 0.2 : 0;
@@ -775,7 +787,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     if (isCenter) setIsCenterHovered(false);
                   }}
                   style={{
-                    transform: `translate3d(calc(-50% + ${translatePercent}%), -50%, 0) scale(${scale})`,
+                    transform: `translate3d(calc(-50% + ${translatePercent}%), ${translateYOffset}, 0) scale(${scale})`,
                     opacity,
                     zIndex,
                     pointerEvents: isVisibleSlot ? "auto" : "none",
