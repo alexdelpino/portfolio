@@ -64,7 +64,7 @@ const projects: Project[] = [
     client: "la Salle",
     role: "ATIC INTERIOR LIGHTIGN",
     blurb:
-      "In this interior lighting and compositing exercise, I transformed an attic environment to recreate the atmosphere of the Coco scene where the protagonist is watching TV. The main goal was to balance the contrast between the purple light from the screen and the warmth of the candles, refining the integration, color, and final look to capture the visual language and mood of the original film.",
+      "Interior lighting and compositing exercise transforming an attic environment into a scene inspired by Coco. Balanced the contrast between purple TV screen light and warm candlelight, refining the color and atmosphere to match the film's visual mood.",
   },
   {
     id: "radio",
