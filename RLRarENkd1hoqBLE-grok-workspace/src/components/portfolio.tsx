@@ -400,6 +400,7 @@ function Cover({ id }: { id: string }) {
       </div>
     );
   }
+}
 
 function Work() {
   const [filter, setFilter] = useState<Filter>("All");
