@@ -147,32 +147,31 @@ const nav = [
   { href: "#contact", label: "Contact" },
 ];
 
-const skillGroups: { title: string; items: { name: string; note: string }[] }[] = [
+const skillCategories = [
   {
-    title: "Disciplines",
+    title: "Core Disciplines",
     items: [
-      { name: "Lighting & LookDev", note: "Colorscripts, mood, key/fill ratios, shading" },
-      { name: "Compositing", note: "Multi-pass integration, AOVs, color & atmosphere" },
-      { name: "VFX & Fluid Simulation", note: "Liquid FX, procedural effects, shot integration" },
-      { name: "Scene Assembly & Environment", note: "Layout, USD pipelines, render optimization" },
+      { name: "Lighting & LookDev", desc: "Colorscripts, mood, key/fill ratios, shading" },
+      { name: "Compositing", desc: "Multi-pass integration, AOVs, color & atmosphere" },
+      { name: "VFX & Fluid Simulation", desc: "Liquid FX, procedural effects, shot integration" },
+      { name: "Scene Assembly", desc: "Layout, USD pipelines, render optimization" },
     ],
   },
   {
-    title: "3D & Pipeline Software",
+    title: "Software & Pipeline",
     items: [
-      { name: "Maya & Blender", note: "Scene building, lighting rigs, fluid sims" },
-      { name: "Houdini & Solaris / USD", note: "Procedural FX, lookdev, USD stage assembly" },
-      { name: "Nuke", note: "Node-based compositing, relighting, grain & lens FX" },
-      { name: "Substance 3D Painter", note: "PBR texturing, surface detail, weathering" },
+      { name: "Maya & Blender", desc: "Scene building, lighting rigs, fluid sims" },
+      { name: "Houdini & Solaris / USD", desc: "Procedural FX, lookdev, USD stage assembly" },
+      { name: "Nuke", desc: "Node-based compositing, relighting, grain & lens FX" },
+      { name: "Substance 3D Painter", desc: "PBR texturing, surface detail, weathering" },
+      { name: "DaVinci & Adobe Suite", desc: "Color grading, editorial assembly, graphics" },
     ],
   },
   {
-    title: "Finishing & Languages",
+    title: "Languages & Communication",
     items: [
-      { name: "DaVinci Resolve", note: "Color grading, editorial assembly, finishing" },
-      { name: "Adobe Creative Suite", note: "Colorscripts, concept paintovers, graphics" },
-      { name: "Catalan & Spanish", note: "Native proficiency" },
-      { name: "English", note: "Intermediate — technical & production workflow" },
+      { name: "Catalan & Spanish", desc: "Native proficiency across production environments" },
+      { name: "English", desc: "Intermediate professional technical communication" },
     ],
   },
 ];
@@ -181,30 +180,26 @@ const milestones = [
   {
     year: "2020–22",
     label: "Technological Bachelor",
-    place: "Gresol International American School",
-    summary:
-      "Built a strong technical and visual foundation in mathematics, physics, and digital design prior to specializing in 3D production.",
+    place: "Gresol International",
+    summary: "Built technical and visual foundation in mathematics and digital design.",
   },
   {
     year: "2023",
-    label: "Animation & VFX Degree",
-    place: "La Salle Ramon Llull University",
-    summary:
-      "Started formal training in 3D pipelines, modeling, look development, and cinematography in Barcelona.",
+    label: "Animation & VFX",
+    place: "La Salle Barcelona",
+    summary: "Started formal training in 3D pipelines, modeling, and cinematography.",
   },
   {
     year: "2024–25",
     label: "FX, Lighting & Comp",
     place: "Shortfilms & Teasers",
-    summary:
-      "Worked across fluid simulations, scene assembly, environment lighting, and multi-pass Nuke compositing on El Destí Final and El Vals Nocturn.",
+    summary: "Worked on fluid simulations and environment lighting for teasers.",
   },
   {
     year: "2025–26",
-    label: "Lead Lighting & Coordinator",
-    place: "Afloat Final Degree Shortfilm",
-    summary:
-      "Leading the visual direction through colorscripts, Solaris/USD stage assembly, master lighting rigs, and final compositing templates.",
+    label: "Lead Lighting",
+    place: "Afloat Shortfilm",
+    summary: "Leading visual direction, Solaris/USD assembly, and master lighting rigs.",
   },
 ];
 
@@ -356,7 +351,7 @@ function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
 
 function Hero() {
   return (
-    <section className={`${wrap} pt-12 pb-16 sm:pt-16 sm:pb-24`}>
+    <section className={`${wrap} pt-10 pb-12 sm:pt-14 sm:pb-20`}>
       <div className="rise flex flex-wrap items-center justify-between gap-4">
         <p className="text-xs tracking-widest text-muted uppercase">
           Portfolio — 3D Artist — 3D VFX, Lighting & Compositing
@@ -409,88 +404,39 @@ function Hero() {
         </div>
       </div>
 
-      <div className="rise rise-4 mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-12">
-        <p className="max-w-xl text-lg leading-relaxed text-muted md:col-span-7">
+      <div className="rise rise-4 mt-8 grid gap-8 border-t border-line pt-6 md:grid-cols-12">
+        <p className="max-w-xl text-base sm:text-lg leading-relaxed text-muted md:col-span-7">
           3D Animation & VFX Generalist specializing in VFX, Lighting and Compositing. Experienced 
           in building and lighting 3D scenes, creating FX simulations, and developing stylized looks 
-          through compositing. Skilled in Maya, Blender, Houdini, Solaris/USD and Nuke, with a strong 
-          focus on lighting, compositing and visual development.
+          through compositing. Skilled in Maya, Blender, Houdini, Solaris/USD and Nuke.
         </p>
 
-        <dl className="grid grid-cols-3 gap-4 md:col-span-5">
-          <div>
-            <dt className="text-xs tracking-widest text-muted uppercase">Showreel</dt>
-            <dd className="mt-1 font-display text-lg tabular-nums">
-              <a
-                href="https://www.youtube.com/watch?v=El22b4yI3Ik"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 text-accent transition-colors duration-200 hover:text-ink"
-              >
-                <span className="border-b border-transparent transition-colors duration-200 group-hover:border-ink">
-                  Watch
-                </span>
-                <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  ↗
-                </span>
-              </a>
-            </dd>
-          </div>
-
-          <div>
-            <dt className="text-xs tracking-widest text-muted uppercase">Linkedin</dt>
-            <dd className="mt-1 font-display text-lg tabular-nums">
-              <a
-                href="https://www.linkedin.com/in/aldepix/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 text-accent transition-colors duration-200 hover:text-ink"
-              >
-                <span className="border-b border-transparent transition-colors duration-200 group-hover:border-ink">
-                  Connect
-                </span>
-                <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  ↗
-                </span>
-              </a>
-            </dd>
-          </div>
-
-          <div>
-            <dt className="text-xs tracking-widest text-muted uppercase">Artstation</dt>
-            <dd className="mt-1 font-display text-lg tabular-nums">
-              <a
-                href="https://aldepix.artstation.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 text-accent transition-colors duration-200 hover:text-ink"
-              >
-                <span className="border-b border-transparent transition-colors duration-200 group-hover:border-ink">
-                  Gallery
-                </span>
-                <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                  ↗
-                </span>
-              </a>
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a
-          href="#work"
-          className="group inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
-        >
-          <span>See my work</span>
-          <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>
-        </a>
-        <a
-          href="#contact"
-          className="inline-flex min-h-11 items-center border border-ink px-5 text-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-ink hover:text-surface hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
-        >
-          Contact me
-        </a>
+        <div className="flex flex-wrap items-center gap-3 md:col-span-5 md:justify-end">
+          <a
+            href="/cv.pdf"
+            download="Alex_del_Pino_CV.pdf"
+            className="group inline-flex min-h-11 items-center gap-2 border border-ink bg-surface px-5 text-sm font-medium text-ink transition-all duration-300 hover:bg-ink hover:text-surface shadow-2xs"
+          >
+            <span>Download CV</span>
+            <span className="text-xs transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/aldepix/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center border border-line px-4 text-sm text-muted hover:border-ink hover:text-ink transition-colors"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="https://aldepix.artstation.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center border border-line px-4 text-sm text-muted hover:border-ink hover:text-ink transition-colors"
+          >
+            ArtStation ↗
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -644,7 +590,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         setIsCenterHovered(false);
         dragStartX.current = null;
       }}
-      className="overflow-hidden border-t border-line py-12 sm:py-20"
+      className="overflow-hidden border-t border-line py-10 sm:py-16"
     >
       <RevealOnScroll className={wrap}>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -701,21 +647,21 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
       </RevealOnScroll>
 
       {total === 0 ? (
-        <div className={`${wrap} rise mt-10`}>
-          <div className="flex min-h-[22rem] flex-col items-center justify-center border border-line bg-bg-deep/70 p-8 text-center sm:p-12">
+        <div className={`${wrap} rise mt-8`}>
+          <div className="flex min-h-[18rem] flex-col items-center justify-center border border-line bg-bg-deep/70 p-6 text-center sm:p-10">
             <span className="inline-block bg-pill px-2.5 py-1 text-xs font-medium tracking-widest text-pill-ink uppercase">
               {filter}
             </span>
-            <h3 className="mt-5 font-display text-3xl font-medium text-ink sm:text-4xl">
+            <h3 className="mt-4 font-display text-2xl font-medium text-ink sm:text-3xl">
               Still work in progress.
             </h3>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-              New {filter.toLowerCase()} pieces and breakdowns are currently in production and will be added to the archive soon.
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-muted">
+              New {filter.toLowerCase()} pieces and breakdowns are currently in production.
             </p>
             <button
               type="button"
               onClick={() => handleFilterChange("All")}
-              className="group mt-7 inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
+              className="group mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
             >
               <span>View all pieces</span>
               <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
@@ -724,8 +670,8 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         </div>
       ) : (
         <>
-          {/* MÒBIL: Llista vertical de projectes */}
-          <div className={`${wrap} mt-8 flex flex-col gap-8 md:hidden`}>
+          {/* MÒBIL: Llista vertical de targetes */}
+          <div className={`${wrap} mt-6 flex flex-col gap-6 md:hidden`}>
             {visible.map((project, index) => (
               <article key={project.id} className="border border-line bg-surface p-4">
                 <div
@@ -776,7 +722,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             onMouseDown={handlePointerDown}
             onMouseMove={handlePointerMove}
             onMouseUp={handlePointerUp}
-            className="relative mt-12 hidden h-[38rem] w-full cursor-grab select-none md:block active:cursor-grabbing"
+            className="relative mt-10 hidden h-[36rem] w-full cursor-grab select-none md:block active:cursor-grabbing"
           >
             {visible.map((project, index) => {
               const offset = getCircularOffset(index, safeActiveIndex, total);
@@ -816,9 +762,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     pointerEvents: isVisibleSlot ? "auto" : "none",
                   }}
                   className={`group absolute top-1/2 left-1/2 origin-center transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                    isCenter
-                      ? "w-[38rem]"
-                      : "w-[20rem]"
+                    isCenter ? "w-[38rem]" : "w-[20rem]"
                   }`}
                 >
                   <div
@@ -910,7 +854,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             })}
           </div>
 
-          <div className={`${wrap} mt-12 hidden md:flex items-center justify-between`}>
+          <div className={`${wrap} mt-10 hidden md:flex items-center justify-between`}>
             <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
               {visible.map((project, index) => {
                 const active = index === safeActiveIndex;
@@ -957,7 +901,7 @@ function ProjectDetail({
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <section className="rise py-12 sm:py-20">
+    <section className="rise py-10 sm:py-16">
       <div className={wrap}>
         <button
           type="button"
@@ -968,34 +912,34 @@ function ProjectDetail({
           <span>Back to Work</span>
         </button>
 
-        <div className="mt-8 border-b border-line pb-8">
+        <div className="mt-6 border-b border-line pb-6">
           <p className="text-xs tracking-widest text-muted uppercase">
             {project.category} — {project.client} — {project.year}
           </p>
-          <h1 className="mt-4 font-display text-5xl leading-none font-medium sm:text-7xl">
+          <h1 className="mt-3 font-display text-4xl leading-none font-medium sm:text-6xl">
             {project.title}
           </h1>
-          <p className="mt-4 inline-block bg-pill px-2.5 py-1 text-xs font-medium tracking-widest text-pill-ink uppercase">
+          <p className="mt-3 inline-block bg-pill px-2.5 py-1 text-xs font-medium tracking-widest text-pill-ink uppercase">
             {project.role}
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden border border-line bg-ink shadow-sm">
+        <div className="mt-8 overflow-hidden border border-line bg-ink shadow-sm">
           {project.image ? (
             <img
               src={project.image}
               alt={project.title}
-              className="max-h-[75vh] w-full object-cover"
+              className="max-h-[70vh] w-full object-cover"
             />
           ) : (
             <MinimalPlaceholder label={project.title} />
           )}
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="text-xs tracking-widest text-muted uppercase">Overview & Software</h2>
-            <dl className="mt-4 space-y-4 border-t border-line pt-4 text-sm">
+            <dl className="mt-3 space-y-3 border-t border-line pt-3 text-sm">
               <div className="grid grid-cols-[6rem_1fr] gap-2">
                 <dt className="text-muted">Timeline</dt>
                 <dd>{project.year}</dd>
@@ -1009,7 +953,7 @@ function ProjectDetail({
                 <dd>{project.category}</dd>
               </div>
             </dl>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {project.tools.map((tool) => (
                 <span
                   key={tool}
@@ -1023,10 +967,10 @@ function ProjectDetail({
 
           <div className="lg:col-span-8">
             <h2 className="text-xs tracking-widest text-muted uppercase">Process & Breakdown</h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink">{project.blurb}</p>
-            <ul className="mt-8 space-y-4 border-t border-line pt-6">
+            <p className="mt-3 text-base sm:text-lg leading-relaxed text-ink">{project.blurb}</p>
+            <ul className="mt-6 space-y-3 border-t border-line pt-5">
               {project.details.map((detail, idx) => (
-                <li key={idx} className="grid grid-cols-[2rem_1fr] gap-3 text-base leading-relaxed text-muted">
+                <li key={idx} className="grid grid-cols-[2rem_1fr] gap-3 text-sm sm:text-base leading-relaxed text-muted">
                   <span className="font-display text-sm tabular-nums text-ink">0{idx + 1}</span>
                   <span>{detail}</span>
                 </li>
@@ -1035,7 +979,7 @@ function ProjectDetail({
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs tracking-widest text-muted uppercase">Next Project</p>
             <p className="mt-1 font-display text-2xl font-medium">{nextProject.title}</p>
@@ -1062,23 +1006,24 @@ function About() {
   const currentMilestone = milestones[activeStep];
 
   return (
-    <section id="about" className="bg-bg-deep py-12 sm:py-20">
+    <section id="about" className="bg-bg-deep py-10 sm:py-14">
       <RevealOnScroll className={wrap}>
-        <div className="grid items-end gap-6 md:grid-cols-12">
+        <div className="grid items-end gap-4 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
-            <div className="mt-3">
+            <div className="mt-2">
               <SiteTitle as="h2" lines={["Shaping light,", "atmosphere", "& mood."]} />
             </div>
           </div>
-          <blockquote className="border-l-2 border-pill pl-4 font-display text-xl leading-snug font-medium text-ink md:col-span-5 md:text-2xl">
+          <blockquote className="border-l-2 border-pill pl-4 font-display text-lg sm:text-xl leading-snug font-medium text-ink md:col-span-5">
             Light defines the story before a single word is spoken. Everything else is integration.
           </blockquote>
         </div>
 
-        <div className="mt-10 border border-line bg-surface">
+        {/* Targeta compactada per encabir-se en una sola pantalla d'ordinador */}
+        <div className="mt-6 border border-line bg-surface">
           <div className="grid lg:grid-cols-12">
-            <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-deep sm:aspect-[16/9] lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
+            <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-bg-deep lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
               <img
                 src="/images/me.png"
                 alt="Alex del Pino Sempere"
@@ -1086,8 +1031,8 @@ function About() {
               />
             </div>
 
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8 lg:p-10">
-              <div className="space-y-4 text-base leading-relaxed text-muted">
+            <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-8 lg:p-7">
+              <div className="space-y-2.5 text-sm sm:text-base leading-relaxed text-muted">
                 <p>
                   I&apos;m <strong className="font-medium text-ink">Alex del Pino Sempere</strong>, a
                   3D Animation & VFX Generalist based in Barcelona, finishing my degree at La Salle
@@ -1097,35 +1042,45 @@ function About() {
                 <p>
                   From building colorscripts and leading lighting direction on shortfilms like{" "}
                   <em className="text-ink">Afloat</em> to crafting fluid FX simulations and final
-                  Nuke composites, I enjoy taking raw 3D renders and shaping them into cohesive,
-                  atmospheric frames across Maya, Houdini/Solaris, Blender, and Nuke.
+                  Nuke composites across Maya, Houdini/Solaris, and Blender.
                 </p>
               </div>
 
-              <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
-                <div>
-                  <dt className="text-[11px] tracking-widest text-muted uppercase">Focus</dt>
-                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
-                    Lighting & Comp
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] tracking-widest text-muted uppercase">Base</dt>
-                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
-                    Barcelona
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] tracking-widest text-muted uppercase">Education</dt>
-                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
-                    La Salle
-                  </dd>
-                </div>
-              </dl>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
+                <dl className="grid grid-cols-3 gap-4">
+                  <div>
+                    <dt className="text-[10px] tracking-widest text-muted uppercase">Focus</dt>
+                    <dd className="mt-0.5 font-display text-sm sm:text-base font-medium text-ink">
+                      Lighting & Comp
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] tracking-widest text-muted uppercase">Base</dt>
+                    <dd className="mt-0.5 font-display text-sm sm:text-base font-medium text-ink">
+                      Barcelona
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-[10px] tracking-widest text-muted uppercase">Education</dt>
+                    <dd className="mt-0.5 font-display text-sm sm:text-base font-medium text-ink">
+                      La Salle
+                    </dd>
+                  </div>
+                </dl>
+
+                <a
+                  href="/cv.pdf"
+                  download="Alex_del_Pino_CV.pdf"
+                  className="inline-flex min-h-10 items-center gap-1.5 border border-ink bg-ink px-4 text-xs font-medium text-surface transition-all hover:bg-pill hover:text-pill-ink hover:border-pill"
+                >
+                  <span>Download CV</span>
+                  <span>↓</span>
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="border-t border-line bg-bg/50 p-6 sm:p-8 lg:px-10">
+          <div className="border-t border-line bg-bg/50 p-4 sm:p-6 lg:px-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs tracking-widest text-muted uppercase">
                 Interactive Timeline — Click any milestone
@@ -1135,20 +1090,20 @@ function About() {
               </span>
             </div>
 
-            <div className="relative mt-6">
+            <div className="relative mt-4">
               <div
-                className="absolute top-3.5 right-6 left-6 hidden h-px bg-line sm:block"
+                className="absolute top-3 right-6 left-6 hidden h-px bg-line sm:block"
                 aria-hidden="true"
               />
               <div
                 style={{
                   width: `${(activeStep / (milestones.length - 1)) * 100}%`,
                 }}
-                className="absolute top-3.5 left-6 hidden h-0.5 max-w-[calc(100%-3rem)] bg-pill transition-all duration-500 ease-out sm:block"
+                className="absolute top-3 left-6 hidden h-0.5 max-w-[calc(100%-3rem)] bg-pill transition-all duration-500 ease-out sm:block"
                 aria-hidden="true"
               />
 
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {milestones.map((item, idx) => {
                   const isActive = idx === activeStep;
                   const isPassed = idx <= activeStep;
@@ -1161,7 +1116,7 @@ function About() {
                       className="group relative z-10 flex cursor-pointer flex-col items-start text-left focus:outline-none"
                     >
                       <span
-                        className={`inline-flex items-center gap-2 border px-2.5 py-1 text-xs font-medium tabular-nums transition-all duration-300 ${
+                        className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-xs font-medium tabular-nums transition-all duration-300 ${
                           isActive
                             ? "border-pill bg-pill text-pill-ink shadow-2xs"
                             : isPassed
@@ -1177,13 +1132,13 @@ function About() {
                         {item.year}
                       </span>
                       <span
-                        className={`mt-2.5 font-display text-base font-medium transition-colors duration-200 ${
+                        className={`mt-2 font-display text-sm font-medium transition-colors duration-200 ${
                           isActive ? "text-ink" : "text-muted group-hover:text-ink"
                         }`}
                       >
                         {item.label}
                       </span>
-                      <span className="mt-0.5 text-xs text-muted">{item.place}</span>
+                      <span className="mt-0.5 text-[11px] text-muted">{item.place}</span>
                     </button>
                   );
                 })}
@@ -1192,13 +1147,13 @@ function About() {
 
             <div
               key={currentMilestone.year}
-              className="rise mt-6 flex flex-col justify-between gap-3 border-t border-line pt-5 sm:flex-row sm:items-center"
+              className="rise mt-4 flex flex-col justify-between gap-3 border-t border-line pt-4 sm:flex-row sm:items-center"
             >
               <div>
                 <p className="text-xs tracking-widest text-accent uppercase">
                   {currentMilestone.year} · {currentMilestone.place}
                 </p>
-                <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink sm:text-base">
+                <p className="mt-0.5 max-w-3xl text-xs sm:text-sm leading-relaxed text-ink">
                   {currentMilestone.summary}
                 </p>
               </div>
@@ -1209,7 +1164,7 @@ function About() {
                     setActiveStep((prev) => (prev - 1 + milestones.length) % milestones.length)
                   }
                   aria-label="Previous milestone"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
                 >
                   ←
                 </button>
@@ -1217,7 +1172,7 @@ function About() {
                   type="button"
                   onClick={() => setActiveStep((prev) => (prev + 1) % milestones.length)}
                   aria-label="Next milestone"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
                 >
                   →
                 </button>
@@ -1232,36 +1187,29 @@ function About() {
 
 function Skills() {
   return (
-    <section id="skills" className="py-16 sm:py-24">
+    <section id="skills" className="py-12 sm:py-20">
       <RevealOnScroll className={wrap}>
         <p className="text-xs tracking-widest text-muted uppercase">03 — Skills</p>
-        <div className="mt-4 grid items-end gap-8 md:grid-cols-12">
+        <div className="mt-3 grid items-end gap-6 md:grid-cols-12">
           <div className="md:col-span-7">
             <SiteTitle as="h2" lines={["Pipeline,", "software", "& craft."]} />
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Core disciplines, production software, and languages I work with across 3D animation, lighting, and VFX pipelines.
+            Core disciplines, production software, and languages organized cleanly across 3D animation and VFX pipelines.
           </p>
         </div>
-        <div className="mt-12 grid gap-12 md:grid-cols-3">
-          {skillGroups.map((group) => (
-            <div key={group.title}>
-              <h3 className="border-b border-ink pb-3 font-display text-xl font-medium">{group.title}</h3>
-              <ul>
+        <div className="mt-10 grid gap-8 lg:grid-cols-3">
+          {skillCategories.map((group) => (
+            <div key={group.title} className="border border-line bg-surface p-6 shadow-2xs">
+              <h3 className="border-b border-line pb-3 font-display text-lg font-medium text-ink">{group.title}</h3>
+              <ul className="mt-4 space-y-4">
                 {group.items.map((item, index) => (
-                  <li
-                    key={item.name}
-                    className="group border-b border-line py-3.5 transition-colors duration-200 hover:border-ink"
-                  >
-                    <div className="flex items-baseline gap-3">
-                      <span className="w-6 shrink-0 text-xs text-muted tabular-nums transition-colors duration-200 group-hover:text-accent">
-                        0{index + 1}
-                      </span>
-                      <span className="font-medium text-ink transition-transform duration-200 group-hover:translate-x-1">
-                        {item.name}
-                      </span>
+                  <li key={item.name} className="group">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-xs text-muted tabular-nums">0{index + 1}</span>
+                      <span className="font-medium text-ink">{item.name}</span>
                     </div>
-                    <p className="mt-1 pl-9 text-xs leading-relaxed text-muted">{item.note}</p>
+                    <p className="mt-1 pl-5 text-xs leading-relaxed text-muted">{item.desc}</p>
                   </li>
                 ))}
               </ul>
@@ -1307,23 +1255,23 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-bg-deep py-16 sm:py-24">
+    <section id="contact" className="bg-bg-deep py-12 sm:py-20">
       <RevealOnScroll className={wrap}>
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs tracking-widest text-muted uppercase">04 — Contact</p>
-            <div className="mt-4">
+            <div className="mt-3">
               <SiteTitle as="h2" lines={["Let's", "create", "together."]} />
             </div>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
+            <p className="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-muted">
               Available for lighting, compositing, and 3D/VFX generalist opportunities. Fill out the form to open a pre-addressed Gmail draft directly.
             </p>
-            <dl className="mt-8 space-y-4 text-sm">
-              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+            <dl className="mt-6 space-y-3 text-sm">
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-3">
                 <dt className="text-muted">Location</dt>
                 <dd>Barcelona, Spain (Remote / On-site)</dd>
               </div>
-              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-3">
                 <dt className="text-muted">Email</dt>
                 <dd>
                   <a
@@ -1336,7 +1284,7 @@ function Contact() {
                   </a>
                 </dd>
               </div>
-              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-3">
                 <dt className="text-muted">Profiles</dt>
                 <dd className="flex gap-4">
                   <a
@@ -1362,21 +1310,21 @@ function Contact() {
 
           <div className="border border-line bg-surface p-5 shadow-2xs sm:p-8 lg:col-span-7">
             {sent ? (
-              <div role="status" className="rise flex min-h-80 flex-col justify-between">
+              <div role="status" className="rise flex min-h-72 flex-col justify-between">
                 <div>
                   <p className="text-xs tracking-widest text-muted uppercase">Gmail Compose Opened</p>
-                  <h3 className="mt-4 font-display text-4xl leading-none font-medium">Ready to send, {sent.name}.</h3>
-                  <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+                  <h3 className="mt-3 font-display text-3xl sm:text-4xl leading-none font-medium">Ready to send, {sent.name}.</h3>
+                  <p className="mt-3 max-w-md text-xs sm:text-sm leading-relaxed text-muted">
                     A new Gmail tab has been opened with your {sent.intent.toLowerCase()} message pre-filled for{" "}
                     <span className="font-medium text-ink">aldepix.art@gmail.com</span>. If your browser blocked the pop-up, you can open it below.
                   </p>
                 </div>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <a
                     href={sent.gmailUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink"
+                    className="inline-flex min-h-10 items-center gap-2 bg-ink px-4 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink"
                   >
                     <span>Open Gmail again</span>
                     <span>↗</span>
@@ -1387,15 +1335,15 @@ function Contact() {
                       setSent(null);
                       setMessage("");
                     }}
-                    className="inline-flex min-h-11 cursor-pointer items-center border border-ink px-5 text-sm text-ink transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
+                    className="inline-flex min-h-10 cursor-pointer items-center border border-ink px-4 text-sm text-ink transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
                   >
                     Write another
                   </button>
                 </div>
               </div>
             ) : (
-              <form noValidate onSubmit={onSubmit} className="space-y-5">
-                <div className="grid gap-5 sm:grid-cols-2">
+              <form noValidate onSubmit={onSubmit} className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-sm">
                     <span>Name</span>
                     <input
@@ -1408,10 +1356,10 @@ function Contact() {
                       }}
                       aria-invalid={errors.name ? true : undefined}
                       aria-describedby={errors.name ? "name-error" : undefined}
-                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
+                      className="mt-1.5 min-h-10 w-full border border-line bg-bg px-3 text-sm text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                     />
                     {errors.name ? (
-                      <span id="name-error" role="alert" className="mt-2 block text-sm text-accent">
+                      <span id="name-error" role="alert" className="mt-1 block text-xs text-accent">
                         {errors.name}
                       </span>
                     ) : null}
@@ -1430,10 +1378,10 @@ function Contact() {
                       }}
                       aria-invalid={errors.email ? true : undefined}
                       aria-describedby={errors.email ? "email-error" : undefined}
-                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
+                      className="mt-1.5 min-h-10 w-full border border-line bg-bg px-3 text-sm text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                     />
                     {errors.email ? (
-                      <span id="email-error" role="alert" className="mt-2 block text-sm text-accent">
+                      <span id="email-error" role="alert" className="mt-1 block text-xs text-accent">
                         {errors.email}
                       </span>
                     ) : null}
@@ -1448,7 +1396,7 @@ function Contact() {
                       return (
                         <label
                           key={item}
-                          className={`inline-flex min-h-11 cursor-pointer items-center border px-3.5 text-sm transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent active:scale-[0.97] ${
+                          className={`inline-flex min-h-10 cursor-pointer items-center border px-3 text-xs sm:text-sm transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent active:scale-[0.97] ${
                             active
                               ? "border-pill bg-pill text-pill-ink shadow-2xs"
                               : "border-line hover:-translate-y-0.5 hover:border-ink"
@@ -1473,7 +1421,7 @@ function Contact() {
                   <span>Message</span>
                   <textarea
                     name="message"
-                    rows={6}
+                    rows={4}
                     value={message}
                     onChange={(event) => {
                       setMessage(event.target.value);
@@ -1481,10 +1429,10 @@ function Contact() {
                     }}
                     aria-invalid={errors.message ? true : undefined}
                     aria-describedby={errors.message ? "message-error" : undefined}
-                    className="mt-2 w-full resize-y border border-line bg-bg px-3 py-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
+                    className="mt-1.5 w-full resize-y border border-line bg-bg px-3 py-2 text-sm text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                   />
                   {errors.message ? (
-                    <span id="message-error" role="alert" className="mt-2 block text-sm text-accent">
+                    <span id="message-error" role="alert" className="mt-1 block text-xs text-accent">
                       {errors.message}
                     </span>
                   ) : null}
@@ -1492,7 +1440,7 @@ function Contact() {
 
                 <button
                   type="submit"
-                  className="group inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
+                  className="group inline-flex min-h-10 cursor-pointer items-center gap-2 bg-ink px-4 text-sm text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
                 >
                   <span>Compose in Gmail</span>
                   <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -1511,12 +1459,12 @@ function Contact() {
 function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
     <footer className="border-t border-line">
-      <RevealOnScroll className={`${wrap} py-16 sm:py-20`}>
+      <RevealOnScroll className={`${wrap} py-12 sm:py-16`}>
         <SiteTitle as="h2" size="footer" lines={["Open for", "new", "projects."]} />
-        <div className="mt-12 grid gap-10 sm:grid-cols-3">
+        <div className="mt-10 grid gap-8 sm:grid-cols-3">
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Index</h3>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-3 space-y-2">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a
@@ -1532,7 +1480,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
           </div>
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Contact & Links</h3>
-            <ul className="mt-4 space-y-2 text-sm">
+            <ul className="mt-3 space-y-2 text-sm">
               <li>Alex del Pino Sempere</li>
               <li>Barcelona, Spain</li>
               <li>
@@ -1559,7 +1507,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
           </div>
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Specialization</h3>
-            <ul className="mt-4 space-y-2 text-sm text-muted">
+            <ul className="mt-3 space-y-2 text-sm text-muted">
               <li>3D VFX Generalist</li>
               <li>Lighting & Look Development</li>
               <li>Compositing & Scene Assembly</li>
@@ -1573,7 +1521,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
           <p>© 2026 Alex del Pino Sempere. All rights reserved.</p>
           <a
             href="#top"
-            className="group inline-flex min-h-11 items-center gap-1.5 transition-colors duration-200 hover:text-pill sm:min-h-0"
+            className="group inline-flex min-h-10 items-center gap-1.5 transition-colors duration-200 hover:text-pill sm:min-h-0"
           >
             <span>Back to top</span>
             <span className="transition-transform duration-200 group-hover:-translate-y-0.5">↑</span>
