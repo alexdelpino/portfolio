@@ -1020,10 +1020,9 @@ function About() {
           </blockquote>
         </div>
 
-        {/* Targeta compactada per encabir-se en una sola pantalla d'ordinador */}
         <div className="mt-6 border border-line bg-surface">
-          <div className="grid lg:grid-cols-12">
-            <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-bg-deep lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
+          <div className="grid items-center lg:grid-cols-12">
+            <div className="relative aspect-square w-full overflow-hidden border-b border-line bg-bg-deep lg:col-span-4 lg:border-r lg:border-b-0">
               <img
                 src="/images/me.png"
                 alt="Alex del Pino Sempere"
