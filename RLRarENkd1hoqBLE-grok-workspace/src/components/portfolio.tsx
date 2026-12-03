@@ -22,6 +22,7 @@ type Project = {
   role: string;
   blurb: string;
   image: string;
+  accentColor: string;
   tools: string[];
   details: string[];
 };
@@ -37,6 +38,7 @@ const projects: Project[] = [
     blurb:
       "3D animated shortfilm developed as the final degree project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
     image: "/images/afloat.png",
+    accentColor: "#E4A3B8",
     tools: ["Maya", "Houdini / Solaris", "Nuke", "USD"],
     details: [
       "Led the overall lighting direction and visual tone of the shortfilm through initial colorscripts and look development.",
@@ -54,6 +56,7 @@ const projects: Project[] = [
     blurb:
       "3D animation shortfilm project focused on environment building and cinematic lighting. Developed the lighting for environments and scenes, working on the visual composition and atmosphere of the final shots.",
     image: "/images/valsNocturn.png",
+    accentColor: "#7FA6D6",
     tools: ["Maya", "Arnold", "Nuke"],
     details: [
       "Designed and lit interior and exterior nocturnal environments to support the emotional pacing of the narrative.",
@@ -71,6 +74,7 @@ const projects: Project[] = [
     blurb:
       "3D/VFX project where I worked across scene assembly, lighting and compositing. Responsible for bringing the different elements together and developing the final painterly look of the scenes.",
     image: "/images/destiFinal.png",
+    accentColor: "#E09F5A",
     tools: ["Maya", "Houdini", "Nuke"],
     details: [
       "Assembled multi-department assets into cohesive render layers ready for lighting and FX integration.",
@@ -88,6 +92,7 @@ const projects: Project[] = [
     blurb:
       "VFX project focused on liquid simulations for a cocktail bar environment. Worked on blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
     image: "/images/bipBobSplash.png",
+    accentColor: "#5CC6D0",
     tools: ["Blender", "Nuke"],
     details: [
       "Created high-resolution fluid simulations for cocktail splashes and glass interactions in Blender.",
@@ -105,6 +110,7 @@ const projects: Project[] = [
     blurb:
       "Interior lighting and compositing exercise transforming an attic into a Coco-inspired scene. Balanced purple TV light with warm candlelight, refining the color and atmosphere to match the film's mood.",
     image: "/images/aticInteriorLighting.png",
+    accentColor: "#C58CE8",
     tools: ["Maya", "Arnold", "Nuke"],
     details: [
       "Transformed an existing attic environment through set dressing and mood-driven lighting inspired by Pixar's Coco.",
@@ -122,6 +128,7 @@ const projects: Project[] = [
     blurb:
       "Character lighting, look development, and compositing study matching a live-action film frame.",
     image: "/images/lightingMatchMovie.png",
+    accentColor: "#D9B27C",
     tools: ["Maya", "Arnold", "Nuke"],
     details: [
       "Matched character lighting, shadow softness, and color palette directly to a live-action film frame.",
@@ -489,47 +496,22 @@ function Hero() {
   );
 }
 
-function Cover({ id, isActive }: { id: string; isActive: boolean }) {
-  const coverMap: Record<string, { role: string; title: string; image: string }> = {
-    afloat: {
-      role: "Project Coordinator / Lead Lighting Artist",
-      title: "Afloat",
-      image: "/images/afloat.png",
-    },
-    valsNocturn: {
-      role: "Lighting & Environment",
-      title: "El Vals Nocturn",
-      image: "/images/valsNocturn.png",
-    },
-    destiFinal: {
-      role: "3D Generalist / VFX",
-      title: "El Destí Final",
-      image: "/images/destiFinal.png",
-    },
-    bipBob: {
-      role: "VFX / FX",
-      title: "Bip Bob Splash",
-      image: "/images/bipBobSplash.png",
-    },
-    atic: {
-      role: "SET DRESSING / CHARACTER LIGHTING / LOOKDEV / COMPOSITING",
-      title: "Atic Interior Lighting",
-      image: "/images/aticInteriorLighting.png",
-    },
-    matchMovie: {
-      role: "CHARACTER LIGHTING / LOOKDEV / COMPOSITING",
-      title: "Lighting Match Movie",
-      image: "/images/lightingMatchMovie.png",
-    },
+function Cover({ project, isActive }: { project: Project; isActive: boolean }) {
+  const roleMap: Record<string, string> = {
+    afloat: "Project Coordinator / Lead Lighting Artist",
+    valsNocturn: "Lighting & Environment",
+    destiFinal: "3D Generalist / VFX",
+    bipBob: "VFX / FX",
+    atic: "SET DRESSING / CHARACTER LIGHTING / LOOKDEV / COMPOSITING",
+    matchMovie: "CHARACTER LIGHTING / LOOKDEV / COMPOSITING",
   };
 
-  const item = coverMap[id];
-  if (!item) return <MinimalPlaceholder />;
+  if (!project.image) return <MinimalPlaceholder label={project.title} />;
 
   return (
     <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
       <img
-        src={item.image}
+        src={project.image}
         alt=""
         draggable={false}
         className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
@@ -545,18 +527,20 @@ function Cover({ id, isActive }: { id: string; isActive: boolean }) {
       />
 
       <div className="relative z-10 text-xs leading-snug tracking-widest text-surface/95 uppercase">
-        <span>{item.role}</span>
+        <span>{roleMap[project.id] ?? project.role}</span>
       </div>
 
+      {/* Títol + barra dinàmica que adopta el color dominant de la imatge */}
       <div
         className={`relative z-10 transition-transform duration-500 ease-out ${
-          isActive ? "-translate-y-28 sm:-translate-y-32" : "translate-y-0"
+          isActive ? "-translate-y-32 sm:-translate-y-36" : "translate-y-0"
         }`}
       >
-        <p className="font-display text-3xl leading-none text-surface sm:text-4xl">{item.title}</p>
+        <p className="font-display text-3xl leading-none text-surface sm:text-4xl">{project.title}</p>
         <div
-          className={`mt-3 h-2 bg-pill transition-all duration-500 ease-out ${
-            isActive ? "w-28" : "w-12"
+          style={{ backgroundColor: project.accentColor }}
+          className={`mt-3 h-1.5 transition-all duration-500 ease-out ${
+            isActive ? "w-24 opacity-95" : "w-10 opacity-75"
           }`}
         />
       </div>
@@ -765,9 +749,10 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
-              const translatePercent = offset * 94;
-              const scale = isCenter ? 1 : isImmediateSide ? 0.87 : 0.76;
-              const opacity = isCenter ? 1 : isImmediateSide ? 0.72 : isVisibleSlot ? 0.28 : 0;
+              // Més separació entre la targeta central i les laterals perquè no quedin enganxades
+              const translatePercent = offset * 108;
+              const scale = isCenter ? 1 : isImmediateSide ? 0.84 : 0.72;
+              const opacity = isCenter ? 1 : isImmediateSide ? 0.68 : isVisibleSlot ? 0.22 : 0;
               const zIndex = isCenter ? 30 : isImmediateSide ? 20 : 10;
 
               return (
@@ -818,7 +803,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                           : "border-line shadow-sm group-hover:border-ink"
                       }`}
                     >
-                      <Cover id={project.id} isActive={isCenter} />
+                      <Cover project={project} isActive={isCenter} />
 
                       {!isCenter && isImmediateSide ? (
                         <span className="absolute top-4 right-4 z-20 bg-ink/80 px-2.5 py-1 text-[11px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
@@ -826,10 +811,10 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                         </span>
                       ) : null}
 
-                      {/* Botó View Project centrat com a efecte hover sobre la imatge activa */}
+                      {/* Botó View Project més avall (sota la barra de color) perquè no col·lisioni */}
                       {isCenter ? (
-                        <div className="pointer-events-none absolute top-[32%] left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-all duration-300 ease-out group-hover:scale-105 group-hover:opacity-100 group-focus-within:opacity-100">
-                          <span className="inline-flex items-center gap-2 border border-surface/35 bg-ink/85 px-4 py-2 text-xs font-medium tracking-widest text-surface uppercase shadow-lg backdrop-blur-md transition-colors duration-200 group-hover:border-pill group-hover:bg-pill group-hover:text-pill-ink">
+                        <div className="pointer-events-none absolute top-[48%] left-5 z-20 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6">
+                          <span className="inline-flex items-center gap-2 border border-surface/35 bg-ink/85 px-3.5 py-1.5 text-xs font-medium tracking-widest text-surface uppercase shadow-lg backdrop-blur-md transition-colors duration-200 group-hover:border-pill group-hover:bg-pill group-hover:text-pill-ink">
                             <span>View Project</span>
                             <span>→</span>
                           </span>
@@ -842,7 +827,10 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                           isCenter ? "translate-y-0" : "translate-y-full"
                         }`}
                       >
-                        <span className="mb-1 block text-[11px] tracking-widest text-pill uppercase">
+                        <span
+                          style={{ color: project.accentColor }}
+                          className="mb-1 block text-[11px] tracking-widest uppercase"
+                        >
                           {project.role}
                         </span>
                         <p className="line-clamp-3">{project.blurb}</p>
@@ -1022,9 +1010,6 @@ function ProjectDetail({
   );
 }
 
-/**
- * Secció About unificada en un sol bloc editorial amb timeline horitzontal interactiva
- */
 function About() {
   const [activeStep, setActiveStep] = useState(milestones.length - 1);
   const currentMilestone = milestones[activeStep];
@@ -1032,7 +1017,6 @@ function About() {
   return (
     <section id="about" className="bg-bg-deep py-16 sm:py-24">
       <RevealOnScroll className={wrap}>
-        {/* Capçalera unificada */}
         <div className="grid items-end gap-6 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
@@ -1045,10 +1029,8 @@ function About() {
           </blockquote>
         </div>
 
-        {/* Contenidor únic integrat: Retrat + Bio + Timeline horitzontal interactiva */}
         <div className="mt-10 border border-line bg-surface">
           <div className="grid lg:grid-cols-12">
-            {/* Retrat integrat sense etiquetes sobreposades */}
             <div className="relative aspect-[4/4] overflow-hidden border-b border-line bg-bg-deep sm:aspect-[16/10] lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
               <img
                 src="/images/me.png"
@@ -1057,7 +1039,6 @@ function About() {
               />
             </div>
 
-            {/* Bio i dades en un flux continu */}
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8 lg:p-10">
               <div className="space-y-4 text-base leading-relaxed text-muted">
                 <p>
@@ -1097,7 +1078,6 @@ function About() {
             </div>
           </div>
 
-          {/* Timeline horitzontal interactiva integrada dins del mateix bloc */}
           <div className="border-t border-line bg-bg/50 p-6 sm:p-8 lg:px-10">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs tracking-widest text-muted uppercase">
@@ -1108,7 +1088,6 @@ function About() {
               </span>
             </div>
 
-            {/* Pista horitzontal amb nodes clicables */}
             <div className="relative mt-6">
               <div
                 className="absolute top-3.5 right-6 left-6 hidden h-px bg-line sm:block"
@@ -1164,7 +1143,6 @@ function About() {
               </div>
             </div>
 
-            {/* Panell de detall dinàmic de l'etapa seleccionada */}
             <div
               key={currentMilestone.year}
               className="rise mt-6 flex flex-col justify-between gap-3 border-t border-line pt-5 sm:flex-row sm:items-center"
