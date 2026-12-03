@@ -186,7 +186,7 @@ function SiteTitle({
     <Tag className={`${scale} font-medium leading-none text-ink`}>
       <span className="block">{lines[0]}</span>
       <span className="my-1 block sm:my-2">
-        <span className="inline-block bg-pill px-2 py-1 text-pill-ink italic leading-none sm:px-3">
+        <span className="inline-block bg-pill px-2 py-1 text-pill-ink italic leading-none transition-transform duration-300 hover:-rotate-1 sm:px-3">
           {lines[1]}
         </span>
       </span>
@@ -203,7 +203,7 @@ function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
           <a
             href="#top"
             onClick={onNavigateHome}
-            className="font-display text-xl font-medium tracking-tight"
+            className="font-display text-xl font-medium tracking-tight transition-opacity duration-200 hover:opacity-75"
           >
             Alex del Pino Sempere
           </a>
@@ -211,15 +211,16 @@ function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
             2026 / 2027
           </span>
         </div>
-        <nav aria-label="Page" className="grid grid-cols-4 border-t border-line md:flex md:items-center md:gap-1 md:border-0">
+        <nav aria-label="Page" className="grid grid-cols-4 border-t border-line md:flex md:items-center md:gap-2 md:border-0">
           {nav.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={onNavigateHome}
-              className="min-h-11 py-3 text-center text-sm text-ink transition-colors duration-200 hover:text-accent md:px-3"
+              className="group relative min-h-11 py-3 text-center text-sm text-ink transition-colors duration-200 hover:text-accent md:px-3"
             >
-              {item.label}
+              <span>{item.label}</span>
+              <span className="absolute inset-x-3 bottom-2 hidden h-px origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover:scale-x-100 md:block" />
             </a>
           ))}
         </nav>
@@ -237,8 +238,11 @@ function Hero() {
         <p className="text-xs tracking-widest text-muted uppercase">
           Portfolio — 3D Artist — 3D VFX, Lighting & Compositing
         </p>
-        <span className="inline-flex items-center gap-2 border border-line bg-surface px-3 py-1 text-xs tracking-widest text-ink uppercase">
-          <span className="h-2 w-2 rounded-full bg-pill" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2.5 border border-line bg-surface px-3.5 py-1.5 text-xs tracking-widest text-ink uppercase shadow-2xs">
+          <span className="relative flex h-2 w-2" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pill opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-pill" />
+          </span>
           Barcelona · Available for work
         </span>
       </div>
@@ -248,29 +252,29 @@ function Hero() {
           <SiteTitle as="h1" size="hero" lines={["Alex", "del Pino", "Sempere."]} />
         </div>
 
-        {/* Visual Showreel Card a la dreta per donar presència visual al Hero */}
         <div className="rise rise-3 lg:col-span-5">
           <a
             href="https://www.youtube.com/watch?v=El22b4yI3Ik"
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative block aspect-[16/10] overflow-hidden border border-line bg-ink"
+            className="group relative block aspect-[16/10] overflow-hidden border border-line bg-ink shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
           >
             <img
               src="/images/afloat.png"
               alt="3D Lighting & Compositing Showreel Preview"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-ink/10 transition-opacity duration-300 group-hover:opacity-95" />
 
             <div className="absolute top-4 right-4 left-4 flex items-center justify-between text-xs tracking-widest text-surface/90 uppercase">
-              <span className="bg-ink/70 px-2.5 py-1 backdrop-blur-xs">Showreel 2026</span>
-              <span className="bg-pill px-2.5 py-1 text-pill-ink transition-transform duration-200 group-hover:scale-105">
-                ▶ Watch Reel
+              <span className="bg-ink/75 px-2.5 py-1 backdrop-blur-xs">Showreel 2026</span>
+              <span className="inline-flex items-center gap-1.5 bg-pill px-3 py-1 font-medium text-pill-ink transition-transform duration-300 ease-out group-hover:scale-105">
+                <span className="transition-transform duration-300 group-hover:translate-x-0.5">▶</span>
+                Watch Reel
               </span>
             </div>
 
-            <div className="absolute right-4 bottom-4 left-4">
+            <div className="absolute right-4 bottom-4 left-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
               <p className="font-display text-xl leading-tight text-surface">
                 Lighting, LookDev & VFX Reel
               </p>
@@ -291,7 +295,6 @@ function Hero() {
         </p>
 
         <dl className="grid grid-cols-3 gap-4 md:col-span-5">
-          {/* 1. SHOWREEL (YouTube) */}
           <div>
             <dt className="text-xs tracking-widest text-muted uppercase">Showreel</dt>
             <dd className="mt-1 font-display text-lg tabular-nums">
@@ -299,14 +302,18 @@ function Hero() {
                 href="https://www.youtube.com/watch?v=El22b4yI3Ik"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cursor-pointer text-accent hover:underline"
+                className="group inline-flex items-center gap-1 text-accent transition-colors duration-200 hover:text-ink"
               >
-                Watch
+                <span className="border-b border-transparent transition-colors duration-200 group-hover:border-ink">
+                  Watch
+                </span>
+                <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </a>
             </dd>
           </div>
 
-          {/* 2. LINKEDIN */}
           <div>
             <dt className="text-xs tracking-widest text-muted uppercase">Linkedin</dt>
             <dd className="mt-1 font-display text-lg tabular-nums">
@@ -314,14 +321,18 @@ function Hero() {
                 href="https://www.linkedin.com/in/aldepix/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cursor-pointer text-accent hover:underline"
+                className="group inline-flex items-center gap-1 text-accent transition-colors duration-200 hover:text-ink"
               >
-                Connect
+                <span className="border-b border-transparent transition-colors duration-200 group-hover:border-ink">
+                  Connect
+                </span>
+                <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </a>
             </dd>
           </div>
 
-          {/* 3. ARTSTATION */}
           <div>
             <dt className="text-xs tracking-widest text-muted uppercase">Artstation</dt>
             <dd className="mt-1 font-display text-lg tabular-nums">
@@ -329,9 +340,14 @@ function Hero() {
                 href="https://aldepix.artstation.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="cursor-pointer text-accent hover:underline"
+                className="group inline-flex items-center gap-1 text-accent transition-colors duration-200 hover:text-ink"
               >
-                Gallery
+                <span className="border-b border-transparent transition-colors duration-200 group-hover:border-ink">
+                  Gallery
+                </span>
+                <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  ↗
+                </span>
               </a>
             </dd>
           </div>
@@ -341,13 +357,14 @@ function Hero() {
       <div className="mt-8 flex flex-wrap gap-3">
         <a
           href="#work"
-          className="inline-flex min-h-11 items-center bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
+          className="group inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
         >
-          See my work
+          <span>See my work</span>
+          <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>
         </a>
         <a
           href="#contact"
-          className="inline-flex min-h-11 items-center border border-ink px-5 text-sm transition-colors duration-200 hover:bg-ink hover:text-surface active:scale-[0.96]"
+          className="inline-flex min-h-11 items-center border border-ink px-5 text-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-ink hover:text-surface hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
         >
           Contact me
         </a>
@@ -357,139 +374,61 @@ function Hero() {
 }
 
 function Cover({ id }: { id: string }) {
-  if (id === "afloat") {
-    return (
-      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
-        <img
-          src="/images/afloat.png"
-          alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-xs"
-        />
-        <div className="absolute inset-0 bg-ink/30" />
+  const coverMap: Record<string, { role: string; title: string; image: string }> = {
+    afloat: {
+      role: "Project Coordinator / Lead Lighting Artist",
+      title: "Afloat",
+      image: "/images/afloat.png",
+    },
+    valsNocturn: {
+      role: "Lighting & Environment",
+      title: "El Vals Nocturn",
+      image: "/images/valsNocturn.png",
+    },
+    destiFinal: {
+      role: "3D Generalist / VFX",
+      title: "El Destí Final",
+      image: "/images/destiFinal.png",
+    },
+    bipBob: {
+      role: "VFX / FX",
+      title: "Bip Bob Splash",
+      image: "/images/bipBobSplash.png",
+    },
+    atic: {
+      role: "SET DRESSING / CHARACTER LIGHTING / LOOKDEV / COMPOSITING",
+      title: "Atic Interior Lighting",
+      image: "/images/aticInteriorLighting.png",
+    },
+    matchMovie: {
+      role: "CHARACTER LIGHTING / LOOKDEV / COMPOSITING",
+      title: "Lighting Match Movie",
+      image: "/images/lightingMatchMovie.png",
+    },
+  };
 
-        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
-          <span>Project Coordinator / Lead Lighting Artist</span>
-        </div>
-        <div className="relative z-10">
-          <p className="font-display text-6xl leading-none text-surface sm:text-7xl">Afloat</p>
-          <div className="mt-4 h-3 w-24 bg-pill" />
-        </div>
-        <div />
+  const item = coverMap[id];
+  if (!item) return null;
+
+  return (
+    <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
+      <img
+        src={item.image}
+        alt=""
+        className="absolute inset-0 h-full w-full scale-105 object-cover blur-xs transition-all duration-700 ease-out group-hover:scale-110 group-hover:blur-none"
+      />
+      <div className="absolute inset-0 bg-ink/35 transition-opacity duration-500 group-hover:bg-ink/25" />
+
+      <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/85 uppercase">
+        <span>{item.role}</span>
       </div>
-    );
-  }
-
-  if (id === "valsNocturn") {
-    return (
-      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
-        <img
-          src="/images/valsNocturn.png"
-          alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-xs"
-        />
-        <div className="absolute inset-0 bg-ink/30" />
-
-        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
-          <span>Lighting & Environment</span>
-        </div>
-        <div className="relative z-10">
-          <p className="font-display text-6xl leading-none text-surface sm:text-7xl">El Vals Nocturn</p>
-          <div className="mt-4 h-3 w-24 bg-pill" />
-        </div>
-        <div />
+      <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-1">
+        <p className="font-display text-5xl leading-none text-surface sm:text-7xl">{item.title}</p>
+        <div className="mt-4 h-3 w-20 bg-pill transition-all duration-300 ease-out group-hover:w-32" />
       </div>
-    );
-  }
-
-  if (id === "destiFinal") {
-    return (
-      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
-        <img
-          src="/images/destiFinal.png"
-          alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-xs"
-        />
-        <div className="absolute inset-0 bg-ink/30" />
-
-        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
-          <span>3D Generalist / VFX</span>
-        </div>
-        <div className="relative z-10">
-          <p className="font-display text-6xl leading-none text-surface sm:text-7xl">El Destí Final</p>
-          <div className="mt-4 h-3 w-24 bg-pill" />
-        </div>
-        <div />
-      </div>
-    );
-  }
-
-  if (id === "bipBob") {
-    return (
-      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
-        <img
-          src="/images/bipBobSplash.png"
-          alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-xs"
-        />
-        <div className="absolute inset-0 bg-ink/30" />
-
-        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
-          <span>VFX / FX</span>
-        </div>
-        <div className="relative z-10">
-          <p className="font-display text-6xl leading-none text-surface sm:text-7xl">Bip Bob Splash</p>
-          <div className="mt-4 h-3 w-24 bg-pill" />
-        </div>
-        <div />
-      </div>
-    );
-  }
-
-  if (id === "atic") {
-    return (
-      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
-        <img
-          src="/images/aticInteriorLighting.png"
-          alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-xs"
-        />
-        <div className="absolute inset-0 bg-ink/30" />
-
-        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
-          <span>SET DRESSING / CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
-        </div>
-        <div className="relative z-10">
-          <p className="font-display text-6xl leading-none text-surface sm:text-7xl">Atic Interior Lighting</p>
-          <div className="mt-4 h-3 w-24 bg-pill" />
-        </div>
-        <div />
-      </div>
-    );
-  }
-
-  if (id === "matchMovie") {
-    return (
-      <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
-        <img
-          src="/images/lightingMatchMovie.png"
-          alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-xs"
-        />
-        <div className="absolute inset-0 bg-ink/30" />
-
-        <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
-          <span>CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
-        </div>
-        <div className="relative z-10">
-          <p className="font-display text-6xl leading-none text-surface sm:text-7xl">Lighting Match Movie</p>
-          <div className="mt-4 h-3 w-24 bg-pill" />
-        </div>
-        <div />
-      </div>
-    );
-  }
-
-  return null;
+      <div />
+    </div>
+  );
 }
 
 function Work({ onSelectProject }: { onSelectProject: (project: Project) => void }) {
@@ -507,7 +446,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             </div>
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            A selection of my 6 latest pieces. Hover over a card to reveal details or click to open the project.
+            A selection of my 6 latest pieces. Hover over a card to reveal details or click to open the project breakdown.
           </p>
         </div>
 
@@ -523,10 +462,10 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                   type="button"
                   aria-pressed={active}
                   onClick={() => setFilter(item)}
-                  className={`inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors duration-200 active:scale-[0.96] ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 border px-3.5 text-sm transition-all duration-200 ease-out active:scale-[0.96] ${
                     active
-                      ? "border-pill bg-pill text-pill-ink"
-                      : "border-line bg-transparent text-ink hover:border-ink"
+                      ? "border-pill bg-pill text-pill-ink shadow-2xs"
+                      : "border-line bg-transparent text-ink hover:-translate-y-0.5 hover:border-ink"
                   }`}
                 >
                   {item}
@@ -559,33 +498,43 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     className="w-full cursor-pointer text-left"
                   >
                     <div
-                      className={`relative overflow-hidden ${
+                      className={`relative overflow-hidden border border-line transition-shadow duration-300 group-hover:shadow-md ${
                         featured ? "aspect-[4/5] md:aspect-[2/1]" : "aspect-[4/5]"
                       }`}
                     >
                       <Cover id={project.id} />
+
+                      {/* Botó amb segon estat de hover independent */}
                       <button
                         type="button"
                         onClick={(event) => {
                           event.stopPropagation();
                           onSelectProject(project);
                         }}
-                        className="absolute top-4 right-4 z-20 hidden cursor-pointer bg-surface px-3 py-1.5 text-xs tracking-widest text-ink uppercase opacity-0 transition-all duration-200 group-hover:opacity-100 group-focus-within:opacity-100 hover:scale-[1.03] hover:bg-pill hover:text-pill-ink active:scale-[0.97] md:inline-block"
+                        className="group/btn absolute top-4 right-4 z-20 hidden cursor-pointer items-center gap-1.5 bg-surface px-3.5 py-2 text-xs font-medium tracking-widest text-ink uppercase opacity-0 shadow-sm transition-all duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100 hover:scale-105 hover:bg-pill hover:text-pill-ink active:scale-[0.97] md:inline-flex"
                       >
-                        View Project
+                        <span>View Project</span>
+                        <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
+                          →
+                        </span>
                       </button>
-                      <p
+
+                      {/* Panell descriptiu lliscant en hover */}
+                      <div
                         aria-hidden="true"
-                        className="reveal-note pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden bg-ink p-5 text-sm leading-relaxed text-surface transition-transform duration-200 ease-out md:block"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden translate-y-full bg-ink/95 p-5 text-sm leading-relaxed text-surface backdrop-blur-xs transition-transform duration-300 ease-out group-hover:translate-y-0 md:block"
                       >
                         <span className="mb-2 block text-xs tracking-widest text-pill uppercase">
                           {project.role}
                         </span>
-                        {project.blurb}
-                      </p>
+                        <p>{project.blurb}</p>
+                      </div>
                     </div>
+
                     <div className="mt-4 flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-2xl font-medium sm:text-3xl" />
+                      <h3 className="font-display text-2xl font-medium transition-colors duration-200 group-hover:text-accent sm:text-3xl">
+                        {project.title}
+                      </h3>
                       <span className="text-sm text-muted tabular-nums">{project.year}</span>
                     </div>
                     <p className="mt-1 text-sm text-muted">
@@ -621,9 +570,10 @@ function ProjectDetail({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-ink px-4 text-sm transition-colors duration-200 hover:bg-ink hover:text-surface active:scale-[0.96]"
+          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 border border-ink px-4 text-sm transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
         >
-          ← Back to Work
+          <span className="transition-transform duration-200 group-hover:-translate-x-1">←</span>
+          <span>Back to Work</span>
         </button>
 
         <div className="mt-8 border-b border-line pb-8">
@@ -633,12 +583,12 @@ function ProjectDetail({
           <h1 className="mt-4 font-display text-5xl leading-none font-medium sm:text-7xl">
             {project.title}
           </h1>
-          <p className="mt-4 inline-block bg-pill px-2.5 py-1 text-xs tracking-widest text-pill-ink uppercase">
+          <p className="mt-4 inline-block bg-pill px-2.5 py-1 text-xs font-medium tracking-widest text-pill-ink uppercase">
             {project.role}
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden bg-ink">
+        <div className="mt-10 overflow-hidden border border-line bg-ink shadow-sm">
           <img
             src={project.image}
             alt={project.title}
@@ -667,7 +617,7 @@ function ProjectDetail({
               {project.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="border border-line bg-surface px-3 py-1 text-xs tracking-wider text-ink uppercase"
+                  className="border border-line bg-surface px-3 py-1 text-xs tracking-wider text-ink uppercase transition-colors duration-200 hover:border-ink"
                 >
                   {tool}
                 </span>
@@ -700,9 +650,10 @@ function ProjectDetail({
               onSelectProject(nextProject);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="inline-flex min-h-11 cursor-pointer items-center bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
           >
-            View {nextProject.title} →
+            <span>View {nextProject.title}</span>
+            <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
           </button>
         </div>
       </div>
@@ -719,15 +670,15 @@ function About() {
           <SiteTitle as="h2" lines={["Shaping light,", "atmosphere", "& mood."]} />
         </div>
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <div className="relative aspect-[4/5] overflow-hidden bg-ink lg:col-span-5">
+          <div className="group relative aspect-[4/5] overflow-hidden border border-line bg-ink shadow-sm lg:col-span-5">
             <img
               src="/images/me.png"
               alt="Alex del Pino Sempere"
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
             <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-5 text-xs font-medium tracking-widest text-ink uppercase">
-              <span>Alex del Pino</span>
-              <span className="bg-pill px-2 py-0.5 text-pill-ink">3D & VFX</span>
+              <span className="bg-surface/80 px-2.5 py-1 backdrop-blur-xs">Alex del Pino</span>
+              <span className="bg-pill px-2.5 py-1 text-pill-ink">3D & VFX</span>
             </div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />
           </div>
@@ -773,7 +724,10 @@ function About() {
                 ["2024–25", "Worked across FX simulations, scene assembly, lighting, and compositing."],
                 ["2025–26", "Project Coordinator & Lead Lighting Artist on Afloat shortfilm."],
               ].map(([year, line]) => (
-                <li key={year} className="grid grid-cols-[5rem_1fr] gap-4 border-t border-line py-3 text-sm">
+                <li
+                  key={year}
+                  className="grid grid-cols-[5rem_1fr] gap-4 border-t border-line py-3 text-sm transition-colors duration-200 hover:bg-surface/40"
+                >
                   <span className="tabular-nums text-muted">{year}</span>
                   <span>{line}</span>
                 </li>
@@ -805,10 +759,17 @@ function Skills() {
               <h3 className="border-b border-ink pb-3 font-display text-xl font-medium">{group.title}</h3>
               <ul>
                 {group.items.map((item, index) => (
-                  <li key={item.name} className="border-b border-line py-3">
+                  <li
+                    key={item.name}
+                    className="group border-b border-line py-3.5 transition-colors duration-200 hover:border-ink"
+                  >
                     <div className="flex items-baseline gap-3">
-                      <span className="w-6 shrink-0 text-xs text-muted tabular-nums">0{index + 1}</span>
-                      <span className="font-medium text-ink">{item.name}</span>
+                      <span className="w-6 shrink-0 text-xs text-muted tabular-nums transition-colors duration-200 group-hover:text-accent">
+                        0{index + 1}
+                      </span>
+                      <span className="font-medium text-ink transition-transform duration-200 group-hover:translate-x-1">
+                        {item.name}
+                      </span>
                     </div>
                     <p className="mt-1 pl-9 text-xs leading-relaxed text-muted">{item.note}</p>
                   </li>
@@ -863,7 +824,10 @@ function Contact() {
               <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
                 <dt className="text-muted">Email</dt>
                 <dd>
-                  <a href="mailto:aldepix.art@gmail.com" className="text-accent hover:underline">
+                  <a
+                    href="mailto:aldepix.art@gmail.com"
+                    className="text-accent transition-colors duration-200 hover:text-ink hover:underline"
+                  >
                     aldepix.art@gmail.com
                   </a>
                 </dd>
@@ -875,26 +839,26 @@ function Contact() {
                     href="https://www.linkedin.com/in/aldepix/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-accent hover:underline"
+                    className="text-accent transition-colors duration-200 hover:text-ink hover:underline"
                   >
-                    LinkedIn
+                    LinkedIn ↗
                   </a>
                   <a
                     href="https://aldepix.artstation.com/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-accent hover:underline"
+                    className="text-accent transition-colors duration-200 hover:text-ink hover:underline"
                   >
-                    ArtStation
+                    ArtStation ↗
                   </a>
                 </dd>
               </div>
             </dl>
           </div>
 
-          <div className="border border-line bg-surface p-5 sm:p-8 lg:col-span-7">
+          <div className="border border-line bg-surface p-5 shadow-2xs sm:p-8 lg:col-span-7">
             {sent ? (
-              <div role="status" className="flex min-h-80 flex-col justify-between">
+              <div role="status" className="rise flex min-h-80 flex-col justify-between">
                 <div>
                   <p className="text-xs tracking-widest text-muted uppercase">Received on this page</p>
                   <h3 className="mt-4 font-display text-4xl leading-none font-medium">Noted, {sent.name}.</h3>
@@ -912,7 +876,7 @@ function Contact() {
                     setSent(null);
                     setMessage("");
                   }}
-                  className="mt-8 inline-flex min-h-11 items-center self-start bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
+                  className="mt-8 inline-flex min-h-11 cursor-pointer items-center self-start bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
                 >
                   Write another
                 </button>
@@ -932,7 +896,7 @@ function Contact() {
                       }}
                       aria-invalid={errors.name ? true : undefined}
                       aria-describedby={errors.name ? "name-error" : undefined}
-                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink"
+                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                     />
                     {errors.name ? (
                       <span id="name-error" role="alert" className="mt-2 block text-sm text-accent">
@@ -954,7 +918,7 @@ function Contact() {
                       }}
                       aria-invalid={errors.email ? true : undefined}
                       aria-describedby={errors.email ? "email-error" : undefined}
-                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink"
+                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                     />
                     {errors.email ? (
                       <span id="email-error" role="alert" className="mt-2 block text-sm text-accent">
@@ -972,8 +936,10 @@ function Contact() {
                       return (
                         <label
                           key={item}
-                          className={`inline-flex min-h-11 cursor-pointer items-center border px-3 text-sm transition-colors duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent ${
-                            active ? "border-pill bg-pill text-pill-ink" : "border-line hover:border-ink"
+                          className={`inline-flex min-h-11 cursor-pointer items-center border px-3.5 text-sm transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent active:scale-[0.97] ${
+                            active
+                              ? "border-pill bg-pill text-pill-ink shadow-2xs"
+                              : "border-line hover:-translate-y-0.5 hover:border-ink"
                           }`}
                         >
                           <input
@@ -1003,7 +969,7 @@ function Contact() {
                     }}
                     aria-invalid={errors.message ? true : undefined}
                     aria-describedby={errors.message ? "message-error" : undefined}
-                    className="mt-2 w-full resize-y border border-line bg-bg px-3 py-3 text-ink"
+                    className="mt-2 w-full resize-y border border-line bg-bg px-3 py-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                   />
                   {errors.message ? (
                     <span id="message-error" role="alert" className="mt-2 block text-sm text-accent">
@@ -1014,9 +980,10 @@ function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex min-h-11 items-center bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
+                  className="group inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
                 >
-                  Send message
+                  <span>Send message</span>
+                  <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
                 </button>
               </form>
             )}
@@ -1038,7 +1005,11 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
             <ul className="mt-4 space-y-2">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} onClick={onNavigateHome} className="text-sm hover:text-accent">
+                  <a
+                    href={item.href}
+                    onClick={onNavigateHome}
+                    className="text-sm transition-colors duration-200 hover:text-accent"
+                  >
                     {item.label}
                   </a>
                 </li>
@@ -1051,13 +1022,23 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
               <li>Alex del Pino Sempere</li>
               <li>Barcelona, Spain</li>
               <li>
-                <a href="https://www.linkedin.com/in/aldepix/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-                  LinkedIn — /in/aldepix
+                <a
+                  href="https://www.linkedin.com/in/aldepix/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-200 hover:text-accent"
+                >
+                  LinkedIn — /in/aldepix ↗
                 </a>
               </li>
               <li>
-                <a href="https://aldepix.artstation.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
-                  ArtStation — alexdelpino
+                <a
+                  href="https://aldepix.artstation.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-200 hover:text-accent"
+                >
+                  ArtStation — alexdelpino ↗
                 </a>
               </li>
             </ul>
@@ -1076,8 +1057,12 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
       <div className="bg-ink text-surface">
         <div className={`${wrap} flex flex-col gap-3 py-4 text-sm sm:flex-row sm:items-center sm:justify-between`}>
           <p>© 2026 Alex del Pino Sempere. All rights reserved.</p>
-          <a href="#top" className="inline-flex min-h-11 items-center hover:text-pill sm:min-h-0">
-            Back to top
+          <a
+            href="#top"
+            className="group inline-flex min-h-11 items-center gap-1.5 transition-colors duration-200 hover:text-pill sm:min-h-0"
+          >
+            <span>Back to top</span>
+            <span className="transition-transform duration-200 group-hover:-translate-y-0.5">↑</span>
           </a>
         </div>
       </div>
