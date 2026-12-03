@@ -685,52 +685,61 @@ function About() {
       <div className={wrap}>
         <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
         <div className="mt-4">
-          <SiteTitle as="h2" lines={["A practice", "between", "pages."]} />
+          <SiteTitle as="h2" lines={["Shaping light,", "atmosphere", "& mood."]} />
         </div>
         <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <div className="flex aspect-[4/5] flex-col justify-between bg-ink p-6 text-surface sm:p-8 lg:col-span-5">
-            <p className="text-xs tracking-widest text-pill uppercase">Portrait, set in type</p>
-            <p className="font-display text-7xl leading-none sm:text-8xl">M.E.</p>
-            <p className="max-w-xs text-sm leading-relaxed text-surface/80">
-              No stock photograph. The work is the picture, and the picture is usually a page.
-            </p>
+          <div className="relative aspect-[4/5] overflow-hidden bg-ink lg:col-span-5">
+            <img
+              src="/images/me.png"
+              alt="Alex del Pino Sempere"
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-ink/80 via-ink/30 to-transparent p-5 text-xs tracking-widest text-surface/90 uppercase">
+              <span>Alex del Pino</span>
+              <span className="text-pill">3D & VFX</span>
+            </div>
           </div>
           <div className="lg:col-span-7">
             <blockquote className="font-display text-2xl leading-snug font-medium sm:text-3xl">
-              Hierarchy first. Then the quiet details that make a screen feel inevitable.
+              Light defines the story before a single word is spoken. Everything else is integration.
             </blockquote>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
               <p>
-                Mara Ellison is an independent designer working between product and editorial. Before
-                the studio, she art-directed a small culture magazine and designed at two fintechs she
-                refuses to romanticize.
+                I&apos;m Alex del Pino Sempere, a 3D Animation & VFX Generalist based in Barcelona,
+                currently completing my degree at La Salle. My work focuses on cinematic lighting,
+                compositing, and look development—bridging technical scene assembly with visual
+                storytelling.
               </p>
               <p>
-                She cares about type, sequence, and the moment a screen stops explaining itself. Clients
-                tend to arrive with too many modules and leave with a clearer order of reading.
+                From building colorscripts and leading lighting direction on animated shortfilms to
+                crafting FX simulations and final Nuke composites, I enjoy taking shots from raw 3D
+                renders to cohesive, atmospheric frames.
               </p>
-              <p>Based in Lisbon. Collaborates remotely, mostly in European hours.</p>
+              <p>
+                Comfortable working across Maya, Houdini/Solaris, Blender, and Nuke. Open to
+                junior/mid roles and collaborative productions in animation and VFX.
+              </p>
             </div>
             <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
               <div>
-                <dt className="text-xs tracking-widest text-muted uppercase">Decade</dt>
-                <dd className="mt-1 font-display text-xl">2016—26</dd>
+                <dt className="text-xs tracking-widest text-muted uppercase">Focus</dt>
+                <dd className="mt-1 font-display text-xl">Lighting & Comp</dd>
               </div>
               <div>
-                <dt className="text-xs tracking-widest text-muted uppercase">Place</dt>
-                <dd className="mt-1 font-display text-xl">Lisbon</dd>
+                <dt className="text-xs tracking-widest text-muted uppercase">Base</dt>
+                <dd className="mt-1 font-display text-xl">Barcelona</dd>
               </div>
               <div>
-                <dt className="text-xs tracking-widest text-muted uppercase">Mode</dt>
-                <dd className="mt-1 font-display text-xl">Remote</dd>
+                <dt className="text-xs tracking-widest text-muted uppercase">Education</dt>
+                <dd className="mt-1 font-display text-xl">La Salle</dd>
               </div>
             </dl>
             <ol className="mt-8 space-y-0">
               {[
-                ["2016", "Left a magazine, kept the grid."],
-                ["2019", "Moved into product, kept the type."],
-                ["2022", "Opened an independent practice."],
-                ["2026", "Still setting pages, now for software."],
+                ["2022", "Started 3D Animation & VFX Degree at La Salle Barcelona."],
+                ["2024", "Focused on FX simulations, scene assembly, and teaser productions."],
+                ["2025", "Specialized in cinematic lighting, lookdev, and Nuke compositing."],
+                ["2026", "Lead Lighting Artist & Project Coordinator on Afloat shortfilm."],
               ].map(([year, line]) => (
                 <li key={year} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-line py-3 text-sm">
                   <span className="tabular-nums text-muted">{year}</span>
@@ -818,11 +827,11 @@ function Contact() {
             <dl className="mt-8 space-y-4 text-sm">
               <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
                 <dt className="text-muted">Studio</dt>
-                <dd>Lisbon, remote</dd>
+                <dd>Barcelona, remote</dd>
               </div>
               <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
                 <dt className="text-muted">Hours</dt>
-                <dd>Tue–Fri, 10–18 WET</dd>
+                <dd>Tue–Fri, 10–18 CET</dd>
               </div>
               <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
                 <dt className="text-muted">Reply</dt>
@@ -985,9 +994,9 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
             <h3 className="text-xs tracking-widest text-muted uppercase">Studio</h3>
             <ul className="mt-4 space-y-2 text-sm">
               <li>Alex del Pino</li>
-              <li>Lisbon, working remotely</li>
-              <li>Tue–Fri, 10–18 WET</li>
-              <li>Booking spring 2026</li>
+              <li>Barcelona, working remotely</li>
+              <li>Tue–Fri, 10–18 CET</li>
+              <li>Booking 2026</li>
             </ul>
           </div>
           <div>
