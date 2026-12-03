@@ -57,14 +57,14 @@ const projects: Project[] = [
       "VFX project focused on liquid simulations for a cocktail bar environment. Worked on blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
   },
   {
-    id: "market",
-    title: "North Market",
+    id: "atic",
+    title: "",
     category: "Lighting & Compositing",
     year: "2023",
-    client: "North Market",
-    role: "Product design",
+    client: "la Salle",
+    role: "ATIC INTERIOR LIGHTIGN",
     blurb:
-      "A neighborhood grocery, re-shelved. Lists, substitutions, and a checkout that does not raise its voice.",
+      "In this interior lighting and compositing exercise, I transformed an attic environment to recreate the atmosphere of the Coco scene where the protagonist is watching TV. The main goal was to balance the contrast between the purple light from the screen and the warmth of the candles, refining the integration, color, and final look to capture the visual language and mood of the original film".,
   },
   {
     id: "radio",
