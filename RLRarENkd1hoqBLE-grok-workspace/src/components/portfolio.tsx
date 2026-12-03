@@ -707,7 +707,7 @@ function About() {
               <p>
                 I&apos;m Alex del Pino Sempere, a 3D Animation & VFX Generalist based in Barcelona,
                 currently completing my degree at La Salle. My work focuses on cinematic lighting,
-                compositing, and look development—bridging technical scene assembly with visual
+                compositing, and look development, bridging technical scene assembly with visual
                 storytelling.
               </p>
               <p>
