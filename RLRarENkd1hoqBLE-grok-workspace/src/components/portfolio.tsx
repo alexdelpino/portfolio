@@ -13,68 +13,113 @@ type Project = {
   client: string;
   role: string;
   blurb: string;
+  image: string;
+  tools: string[];
+  details: string[];
 };
 
 const projects: Project[] = [
   {
     id: "afloat",
-    title: "",
+    title: "Afloat",
     category: "Projects",
     year: "September 2025 - Present",
     client: "La Salle",
     role: "AFLOAT SHORTFILM FINAL DEGREE PROJECT",
     blurb:
       "3D animated shortfilm developed as the final degree project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
+    image: "/images/afloat.png",
+    tools: ["Maya", "Houdini / Solaris", "Nuke", "USD"],
+    details: [
+      "Led the overall lighting direction and visual tone of the shortfilm through initial colorscripts and look development.",
+      "Managed scene assembly in Solaris/USD and established master lighting rigs for key sequences.",
+      "Built the final Nuke compositing templates to unify atmosphere, depth, and color grading across shots.",
+    ],
   },
   {
     id: "valsNocturn",
-    title: "",
+    title: "El Vals Nocturn",
     category: "Projects",
     year: "January 2025 - June 2025",
     client: "La Salle",
     role: "EL VALS NOCTURN SHORTFILM",
     blurb:
       "3D animation shortfilm project focused on environment building and cinematic lighting. Developed the lighting for environments and scenes, working on the visual composition and atmosphere of the final shots.",
+    image: "/images/valsNocturn.png",
+    tools: ["Maya", "Arnold", "Nuke"],
+    details: [
+      "Designed and lit interior and exterior nocturnal environments to support the emotional pacing of the narrative.",
+      "Balanced moonlight key sources with warm practical accents to create depth and visual separation.",
+      "Delivered final composited shots with subtle atmospheric haze and lens integration.",
+    ],
   },
   {
     id: "destiFinal",
-    title: "",
+    title: "El Destí Final",
     category: "Projects",
     year: "September 2024 - January 2025",
     client: "La Salle",
     role: "EL DESTÍ FINAL TEASER",
     blurb:
       "3D/VFX project where I worked across scene assembly, lighting and compositing. Responsible for bringing the different elements together and developing the final painterly look of the scenes.",
+    image: "/images/destiFinal.png",
+    tools: ["Maya", "Houdini", "Nuke"],
+    details: [
+      "Assembled multi-department assets into cohesive render layers ready for lighting and FX integration.",
+      "Developed a stylized painterly shading and compositing treatment in Nuke.",
+      "Integrated FX elements seamlessly into the final teaser shots.",
+    ],
   },
   {
     id: "bipBob",
-    title: "",
+    title: "Bip Bob Splash",
     category: "Projects",
     year: "May 2024 - June 2024",
     client: "La Salle",
     role: "BIP BOB SPLASH TEASER",
     blurb:
       "VFX project focused on liquid simulations for a cocktail bar environment. Worked on blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
+    image: "/images/bipBobSplash.png",
+    tools: ["Blender", "Nuke"],
+    details: [
+      "Created high-resolution fluid simulations for cocktail splashes and glass interactions in Blender.",
+      "Set up refractive glass and liquid shaders under studio bar lighting.",
+      "Composited render passes to enhance specular highlights and motion clarity.",
+    ],
   },
   {
     id: "atic",
-    title: "",
+    title: "Atic Interior Lighting",
     category: "Lighting & Compositing",
     year: "June 2025",
     client: "La Salle",
     role: "ATIC INTERIOR LIGHTING",
     blurb:
       "Interior lighting and compositing exercise transforming an attic into a Coco-inspired scene. Balanced purple TV light with warm candlelight, refining the color and atmosphere to match the film's mood.",
+    image: "/images/aticInteriorLighting.png",
+    tools: ["Maya", "Arnold", "Nuke"],
+    details: [
+      "Transformed an existing attic environment through set dressing and mood-driven lighting inspired by Pixar's Coco.",
+      "Contrasted cool purple screen bounce light against warm multi-candle illumination.",
+      "Refined color balance, glow, and bloom in Nuke to match the cinematic reference.",
+    ],
   },
   {
     id: "matchMovie",
-    title: "",
+    title: "Lighting Match Movie",
     category: "Lighting & Compositing",
     year: "January 2025",
     client: "La Salle",
     role: "LIGHTING MATCH MOVIE",
     blurb:
       "An overnight station with no host. A prototype for listening without a feed, a queue, or a recommendation.",
+    image: "/images/lightingMatchMovie.png",
+    tools: ["Maya", "Arnold", "Nuke"],
+    details: [
+      "Matched character lighting, shadow softness, and color palette directly to a live-action film frame.",
+      "Adjusted skin subsurface scattering and rim light ratios for accurate visual integration.",
+      "Finalized grain, halation, and color grading in Nuke.",
+    ],
   },
 ];
 
@@ -150,12 +195,16 @@ function SiteTitle({
   );
 }
 
-function Header() {
+function Header({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className={`${wrap} flex flex-col md:h-16 md:flex-row md:items-center md:justify-between`}>
         <div className="flex items-center justify-between py-3 md:py-0">
-          <a href="#top" className="font-display text-xl font-medium tracking-tight">
+          <a
+            href="#top"
+            onClick={onNavigateHome}
+            className="font-display text-xl font-medium tracking-tight"
+          >
             Alex del Pino Sempere
           </a>
           <span className="border border-line px-2 py-1 text-xs tracking-widest text-muted uppercase md:hidden">
@@ -167,6 +216,7 @@ function Header() {
             <a
               key={item.href}
               href={item.href}
+              onClick={onNavigateHome}
               className="min-h-11 py-3 text-center text-sm text-ink transition-colors duration-200 hover:text-accent md:px-3"
             >
               {item.label}
@@ -216,9 +266,9 @@ function Hero() {
               <dd className="mt-1 font-display text-lg tabular-nums">
                   <a 
                       href="https://www.youtube.com/watch?v=El22b4yI3Ik" 
-                      target="_blank" // Esto hace que se abra en una pestaña nueva
-                      rel="noopener noreferrer" // Buena práctica de seguridad
-                      className="text-accent hover:underline cursor-pointer" // Clase para darle color de enlace
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-accent hover:underline cursor-pointer"
                   >
                       Watch
                   </a>
@@ -230,7 +280,7 @@ function Hero() {
               <dt className="text-xs tracking-widest text-muted uppercase">Linkedin</dt>
               <dd className="mt-1 font-display text-lg tabular-nums">
                   <a 
-                      href="https://www.linkedin.com/in/aldepix/" // ¡Aquí va tu URL completa!
+                      href="https://www.linkedin.com/in/aldepix/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-accent hover:underline cursor-pointer"
@@ -245,7 +295,7 @@ function Hero() {
               <dt className="text-xs tracking-widest text-muted uppercase">Artstation</dt>
               <dd className="mt-1 font-display text-lg tabular-nums">
                   <a 
-                      href="https://aldepix.artstation.com/" // ¡Aquí va tu URL completa!
+                      href="https://aldepix.artstation.com/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-accent hover:underline cursor-pointer"
@@ -411,9 +461,8 @@ function Cover({ id }: { id: string }) {
   return null;
 }
 
-function Work() {
+function Work({ onSelectProject }: { onSelectProject: (project: Project) => void }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const [pinned, setPinned] = useState<string | null>(null);
   const visible = projects.filter((project) => filter === "All" || project.category === filter);
 
   return (
@@ -427,7 +476,7 @@ function Work() {
             </div>
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            A selection of my 6 latest pieces. Hover over a card to reveal details.
+            A selection of my 6 latest pieces. Hover over a card to reveal details or click to open the project.
           </p>
         </div>
 
@@ -442,10 +491,7 @@ function Work() {
                   key={item}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => {
-                    setFilter(item);
-                    setPinned(null);
-                  }}
+                  onClick={() => setFilter(item)}
                   className={`inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors duration-200 active:scale-[0.96] ${
                     active
                       ? "border-pill bg-pill text-pill-ink"
@@ -466,15 +512,20 @@ function Work() {
         <ul key={filter} className="rise mt-10 grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
           {visible.map((project, index) => {
             const featured = filter === "All" && index === 0;
-            const open = pinned === project.id;
             return (
               <li key={project.id} className={featured ? "md:col-span-2" : undefined}>
-                <article className="group" data-open={open ? "true" : "false"}>
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => setPinned(open ? null : project.id)}
-                    className="w-full text-left"
+                <article className="group">
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => onSelectProject(project)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        onSelectProject(project);
+                      }
+                    }}
+                    className="w-full cursor-pointer text-left"
                   >
                     <div
                       className={`relative overflow-hidden ${
@@ -482,9 +533,16 @@ function Work() {
                       }`}
                     >
                       <Cover id={project.id} />
-                      <span className="pointer-events-none absolute top-4 right-4 z-10 hidden bg-surface px-2.5 py-1 text-xs tracking-widest text-ink uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 md:inline">
+                      <button
+                        type="button"
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onSelectProject(project);
+                        }}
+                        className="absolute top-4 right-4 z-20 hidden cursor-pointer bg-surface px-3 py-1.5 text-xs tracking-widest text-ink uppercase opacity-0 transition-all duration-200 group-hover:opacity-100 group-focus-within:opacity-100 hover:scale-[1.03] hover:bg-pill hover:text-pill-ink active:scale-[0.97] md:inline-block"
+                      >
                         View Project
-                      </span>
+                      </button>
                       <p
                         aria-hidden="true"
                         className="reveal-note pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden bg-ink p-5 text-sm leading-relaxed text-surface transition-transform duration-200 ease-out md:block"
@@ -496,19 +554,126 @@ function Work() {
                       </p>
                     </div>
                     <div className="mt-4 flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-2xl font-medium sm:text-3xl">{project.title}</h3>
+                      <h3 className="font-display text-2xl font-medium sm:text-3xl" />
                       <span className="text-sm text-muted tabular-nums">{project.year}</span>
                     </div>
                     <p className="mt-1 text-sm text-muted">
                       {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-muted md:sr-only">{project.blurb}</p>
-                  </button>
+                  </div>
                 </article>
               </li>
             );
           })}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+function ProjectDetail({
+  project,
+  onBack,
+  onSelectProject,
+}: {
+  project: Project;
+  onBack: () => void;
+  onSelectProject: (project: Project) => void;
+}) {
+  const currentIndex = projects.findIndex((item) => item.id === project.id);
+  const nextProject = projects[(currentIndex + 1) % projects.length];
+
+  return (
+    <section className="rise py-12 sm:py-20">
+      <div className={wrap}>
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex min-h-11 cursor-pointer items-center gap-2 border border-ink px-4 text-sm transition-colors duration-200 hover:bg-ink hover:text-surface active:scale-[0.96]"
+        >
+          ← Back to Work
+        </button>
+
+        <div className="mt-8 border-b border-line pb-8">
+          <p className="text-xs tracking-widest text-muted uppercase">
+            {project.category} — {project.client} — {project.year}
+          </p>
+          <h1 className="mt-4 font-display text-5xl leading-none font-medium sm:text-7xl">
+            {project.title}
+          </h1>
+          <p className="mt-4 inline-block bg-pill px-2.5 py-1 text-xs tracking-widest text-pill-ink uppercase">
+            {project.role}
+          </p>
+        </div>
+
+        <div className="mt-10 overflow-hidden bg-ink">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="max-h-[75vh] w-full object-cover"
+          />
+        </div>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-xs tracking-widest text-muted uppercase">Overview & Software</h2>
+            <dl className="mt-4 space-y-4 border-t border-line pt-4 text-sm">
+              <div className="grid grid-cols-[6rem_1fr] gap-2">
+                <dt className="text-muted">Timeline</dt>
+                <dd>{project.year}</dd>
+              </div>
+              <div className="grid grid-cols-[6rem_1fr] gap-2">
+                <dt className="text-muted">Context</dt>
+                <dd>{project.client}</dd>
+              </div>
+              <div className="grid grid-cols-[6rem_1fr] gap-2">
+                <dt className="text-muted">Discipline</dt>
+                <dd>{project.category}</dd>
+              </div>
+            </dl>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {project.tools.map((tool) => (
+                <span
+                  key={tool}
+                  className="border border-line bg-surface px-3 py-1 text-xs tracking-wider text-ink uppercase"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <h2 className="text-xs tracking-widest text-muted uppercase">Process & Breakdown</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink">{project.blurb}</p>
+            <ul className="mt-8 space-y-4 border-t border-line pt-6">
+              {project.details.map((detail, idx) => (
+                <li key={idx} className="grid grid-cols-[2rem_1fr] gap-3 text-base leading-relaxed text-muted">
+                  <span className="font-display text-sm tabular-nums text-ink">0{idx + 1}</span>
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-xs tracking-widest text-muted uppercase">Next Project</p>
+            <p className="mt-1 font-display text-2xl font-medium">{nextProject.title}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onSelectProject(nextProject);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="inline-flex min-h-11 cursor-pointer items-center bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
+          >
+            View {nextProject.title} →
+          </button>
+        </div>
       </div>
     </section>
   );
@@ -798,7 +963,7 @@ function Contact() {
   );
 }
 
-function Footer() {
+function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
     <footer className="border-t border-line">
       <div className={`${wrap} py-16 sm:py-20`}>
@@ -809,7 +974,7 @@ function Footer() {
             <ul className="mt-4 space-y-2">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="text-sm hover:text-accent">
+                  <a href={item.href} onClick={onNavigateHome} className="text-sm hover:text-accent">
                     {item.label}
                   </a>
                 </li>
@@ -849,6 +1014,20 @@ function Footer() {
 }
 
 export function Portfolio() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  function handleSelectProject(project: Project) {
+    setSelectedProject(project);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleBackToWork() {
+    setSelectedProject(null);
+    setTimeout(() => {
+      document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+    }, 50);
+  }
+
   return (
     <div id="top" className="min-h-screen bg-bg text-ink">
       <a
@@ -857,15 +1036,25 @@ export function Portfolio() {
       >
         Skip to content
       </a>
-      <Header />
+      <Header onNavigateHome={() => setSelectedProject(null)} />
       <main id="content">
-        <Hero />
-        <Work />
-        <About />
-        <Skills />
-        <Contact />
+        {selectedProject ? (
+          <ProjectDetail
+            project={selectedProject}
+            onBack={handleBackToWork}
+            onSelectProject={handleSelectProject}
+          />
+        ) : (
+          <>
+            <Hero />
+            <Work onSelectProject={handleSelectProject} />
+            <About />
+            <Skills />
+            <Contact />
+          </>
+        )}
       </main>
-      <Footer />
+      <Footer onNavigateHome={() => setSelectedProject(null)} />
     </div>
   );
 }
