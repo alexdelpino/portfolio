@@ -455,7 +455,7 @@ function Hero() {
   );
 }
 
-function Cover({ id }: { id: string }) {
+function Cover({ id, isActive }: { id: string; isActive: boolean }) {
   const coverMap: Record<string, { role: string; title: string; image: string }> = {
     afloat: {
       role: "Project Coordinator / Lead Lighting Artist",
@@ -498,16 +498,34 @@ function Cover({ id }: { id: string }) {
         src={item.image}
         alt=""
         draggable={false}
-        className="absolute inset-0 h-full w-full scale-105 object-cover blur-xs transition-all duration-700 ease-out group-hover:scale-110 group-hover:blur-none"
+        className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
+          isActive
+            ? "scale-105 blur-none"
+            : "scale-100 blur-[2px] opacity-80 group-hover:scale-105 group-hover:blur-none group-hover:opacity-100"
+        }`}
       />
-      <div className="absolute inset-0 bg-ink/35 transition-opacity duration-500 group-hover:bg-ink/25" />
+      <div
+        className={`absolute inset-0 transition-opacity duration-500 ${
+          isActive ? "bg-ink/25" : "bg-ink/45 group-hover:bg-ink/25"
+        }`}
+      />
 
-      <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/85 uppercase">
+      <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/90 uppercase">
         <span>{item.role}</span>
       </div>
-      <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-1">
-        <p className="font-display text-4xl leading-none text-surface sm:text-5xl">{item.title}</p>
-        <div className="mt-4 h-2.5 w-16 bg-pill transition-all duration-300 ease-out group-hover:w-28" />
+
+      {/* El títol puja suaument quan està destacat o en hover per deixar espai a la descripció */}
+      <div
+        className={`relative z-10 transition-transform duration-500 ease-out ${
+          isActive ? "-translate-y-28" : "translate-y-0 group-hover:-translate-y-28"
+        }`}
+      >
+        <p className="font-display text-3xl leading-none text-surface sm:text-4xl">{item.title}</p>
+        <div
+          className={`mt-3 h-2 bg-pill transition-all duration-500 ease-out ${
+            isActive ? "w-28" : "w-14 group-hover:w-28"
+          }`}
+        />
       </div>
       <div />
     </div>
@@ -515,19 +533,59 @@ function Cover({ id }: { id: string }) {
 }
 
 /**
- * Secció Work amb carrusel automàtic (cada 4s), pausa en hover, arrossegament suau i punts de navegació
+ * Secció Work amb carrusel sempre actiu mentre sigui visible,
+ * pausa en hover/clic, represa automàtica en 3.5s d'inactivitat,
+ * i desplegament automàtic de la descripció del projecte destacat.
  */
 function Work({ onSelectProject }: { onSelectProject: (project: Project) => void }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+  const [isIdlePaused, setIsIdlePaused] = useState(false);
 
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
   const dragState = useRef({ startX: 0, scrollLeft: 0, moved: false });
+  const idleTimerRef = useRef<number | null>(null);
 
   const visible = projects.filter((project) => filter === "All" || project.category === filter);
+  const isAutoPlaying = isInView && !isHovered && !isDragging && !isIdlePaused && visible.length > 1;
+
+  // Detecta si la secció de projectes és visible a la pantalla
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Pausa temporalment en fer clic/interacció manual i reprèn l'auto als 3.5 segons d'inactivitat
+  const registerUserInteraction = useCallback(() => {
+    setIsIdlePaused(true);
+    if (idleTimerRef.current) {
+      window.clearTimeout(idleTimerRef.current);
+    }
+    idleTimerRef.current = window.setTimeout(() => {
+      setIsIdlePaused(false);
+    }, 3500);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
+    };
+  }, []);
 
   const scrollToCard = useCallback((index: number) => {
     const track = trackRef.current;
@@ -539,9 +597,9 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
     setActiveIndex(index);
   }, []);
 
-  // Autoplay cada 4 segons quan el cursor no és sobre el carrusel
+  // Cicle automàtic cada 4.2 segons mentre la secció sigui visible i no hi hagi interacció
   useEffect(() => {
-    if (isPaused || isDragging || visible.length <= 1) return;
+    if (!isAutoPlaying) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => {
@@ -556,12 +614,11 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         }
         return next;
       });
-    }, 4000);
+    }, 4200);
 
     return () => window.clearInterval(timer);
-  }, [isPaused, isDragging, visible.length]);
+  }, [isAutoPlaying, visible.length]);
 
-  // Actualitza l'índex actiu si l'usuari fa scroll lateral o arrossega manualment
   function handleTrackScroll() {
     const track = trackRef.current;
     if (!track) return;
@@ -583,6 +640,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
     const el = trackRef.current;
     if (!el) return;
     setIsDragging(true);
+    registerUserInteraction();
     dragState.current = {
       startX: e.pageX - el.offsetLeft,
       scrollLeft: el.scrollLeft,
@@ -605,11 +663,18 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
 
   function stepCarousel(direction: -1 | 1) {
     if (visible.length === 0) return;
+    registerUserInteraction();
     const next = (activeIndex + direction + visible.length) % visible.length;
     scrollToCard(next);
   }
 
+  function handleDotClick(index: number) {
+    registerUserInteraction();
+    scrollToCard(index);
+  }
+
   function handleFilterChange(item: Filter) {
+    registerUserInteraction();
     setFilter(item);
     setActiveIndex(0);
     if (trackRef.current) {
@@ -620,9 +685,10 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
   return (
     <section
       id="work"
-      onMouseEnter={() => setIsPaused(true)}
+      ref={sectionRef}
+      onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
-        setIsPaused(false);
+        setIsHovered(false);
         setIsDragging(false);
       }}
       className="border-t border-line py-16 sm:py-24"
@@ -636,7 +702,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             </div>
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Auto-advancing showcase. Hover to pause and inspect details, drag sideways, or click any card to open its full breakdown.
+            Highlighted projects cycle automatically while in view. Hover or click to pause and inspect, or open any card for the full breakdown.
           </p>
         </div>
 
@@ -692,7 +758,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         </div>
       </RevealOnScroll>
 
-      {/* Pista horitzontal amb snap suau */}
+      {/* Pista horitzontal amb transicions suaus entre projectes */}
       <div
         ref={trackRef}
         onScroll={handleTrackScroll}
@@ -700,7 +766,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
         style={{ scrollbarWidth: "none" }}
-        className={`mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 select-none sm:px-8 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] [&::-webkit-scrollbar]:hidden ${
+        className={`mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pt-2 pb-4 select-none sm:px-8 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] [&::-webkit-scrollbar]:hidden ${
           isDragging ? "cursor-grabbing snap-none" : "cursor-grab"
         }`}
       >
@@ -712,14 +778,18 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               ref={(el) => {
                 cardRefs.current[index] = el;
               }}
-              className={`group w-[82vw] max-w-[26rem] shrink-0 snap-start transition-opacity duration-500 sm:w-[23rem] md:w-[25rem] ${
-                isCurrent ? "opacity-100" : "opacity-85 hover:opacity-100"
+              onMouseEnter={() => {
+                setActiveIndex(index);
+              }}
+              className={`group w-[84vw] max-w-[27rem] shrink-0 snap-start transition-all duration-500 ease-out sm:w-[24rem] md:w-[26rem] ${
+                isCurrent ? "-translate-y-1.5 opacity-100" : "opacity-75 hover:-translate-y-1 hover:opacity-100"
               }`}
             >
               <div
                 role="button"
                 tabIndex={0}
                 onClick={() => {
+                  registerUserInteraction();
                   if (!dragState.current.moved) {
                     onSelectProject(project);
                   }
@@ -727,25 +797,34 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                 onKeyDown={(event) => {
                   if (event.key === "Enter" || event.key === " ") {
                     event.preventDefault();
+                    registerUserInteraction();
                     onSelectProject(project);
                   }
                 }}
                 className="w-full text-left"
               >
                 <div
-                  className={`relative aspect-[4/4.3] overflow-hidden border transition-all duration-300 group-hover:shadow-md ${
-                    isCurrent ? "border-ink shadow-sm" : "border-line"
+                  className={`relative aspect-[4/4.5] overflow-hidden border transition-all duration-500 ${
+                    isCurrent
+                      ? "border-ink shadow-md"
+                      : "border-line group-hover:border-ink group-hover:shadow-md"
                   }`}
                 >
-                  <Cover id={project.id} />
+                  <Cover id={project.id} isActive={isCurrent} />
 
+                  {/* Botó View Project visible quan el projecte està destacat o en hover */}
                   <button
                     type="button"
                     onClick={(event) => {
                       event.stopPropagation();
+                      registerUserInteraction();
                       onSelectProject(project);
                     }}
-                    className="group/btn absolute top-4 right-4 z-20 hidden cursor-pointer items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-medium tracking-widest text-ink uppercase opacity-0 shadow-sm transition-all duration-300 ease-out group-hover:opacity-100 group-focus-within:opacity-100 hover:scale-105 hover:bg-pill hover:text-pill-ink active:scale-[0.97] md:inline-flex"
+                    className={`group/btn absolute top-4 right-4 z-20 inline-flex cursor-pointer items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-medium tracking-widest text-ink uppercase shadow-sm transition-all duration-300 ease-out hover:scale-105 hover:bg-pill hover:text-pill-ink active:scale-[0.97] ${
+                      isCurrent
+                        ? "translate-y-0 opacity-100"
+                        : "-translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100"
+                    }`}
                   >
                     <span>View Project</span>
                     <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
@@ -753,19 +832,25 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     </span>
                   </button>
 
+                  {/* Descripció que es desplega automàticament en el projecte destacat per l'auto */}
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden translate-y-full bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-300 ease-out group-hover:translate-y-0 md:block"
+                    className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out ${
+                      isCurrent ? "translate-y-0" : "translate-y-full group-hover:translate-y-0"
+                    }`}
                   >
-                    <span className="mb-1.5 block text-[11px] tracking-widest text-pill uppercase">
+                    <span className="mb-1 block text-[11px] tracking-widest text-pill uppercase">
                       {project.role}
                     </span>
-                    <p className="line-clamp-4">{project.blurb}</p>
+                    <p className="line-clamp-3">{project.blurb}</p>
                   </div>
                 </div>
 
                 <div className="mt-4 flex items-baseline justify-between gap-3">
-                  <h3 className="font-display text-2xl font-medium transition-colors duration-200 group-hover:text-accent">
+                  <h3
+                    className={`font-display text-2xl font-medium transition-colors duration-300 ${
+                      isCurrent ? "text-accent" : "text-ink group-hover:text-accent"
+                    }`}
+                  >
                     {project.title}
                   </h3>
                   <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
@@ -779,7 +864,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         })}
       </div>
 
-      {/* Barra d'indicadors de progrés / punts clicables */}
+      {/* Indicadors inferiors clicables + estat Auto / Paused */}
       <div className={`${wrap} mt-6 flex items-center justify-between`}>
         <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
           {visible.map((project, index) => {
@@ -791,7 +876,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                 role="tab"
                 aria-selected={active}
                 aria-label={`Show ${project.title}`}
-                onClick={() => scrollToCard(index)}
+                onClick={() => handleDotClick(index)}
                 className={`h-2 cursor-pointer transition-all duration-300 ${
                   active ? "w-10 bg-pill" : "w-2 bg-line hover:bg-muted"
                 }`}
@@ -799,9 +884,14 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             );
           })}
         </div>
-        <span className="text-xs tracking-widest text-muted uppercase">
-          {isPaused ? "Paused" : "Auto"}
-        </span>
+        <div className="flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
+          <span
+            className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+              isAutoPlaying ? "animate-pulse bg-pill" : "bg-muted/50"
+            }`}
+          />
+          <span>{isAutoPlaying ? "Auto" : "Paused"}</span>
+        </div>
       </div>
     </section>
   );
