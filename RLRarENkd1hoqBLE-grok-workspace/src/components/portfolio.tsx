@@ -530,7 +530,6 @@ function Cover({ project, isActive }: { project: Project; isActive: boolean }) {
         <span>{roleMap[project.id] ?? project.role}</span>
       </div>
 
-      {/* Títol + barra dinàmica que adopta el color dominant de la imatge */}
       <div
         className={`relative z-10 transition-transform duration-500 ease-out ${
           isActive ? "-translate-y-32 sm:-translate-y-36" : "translate-y-0"
@@ -737,11 +736,12 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         </div>
       ) : (
         <>
+          {/* Escenari amb transformació centrada verticalment i horitzontalment (top-1/2 -translate-y-1/2) */}
           <div
             onMouseDown={handlePointerDown}
             onMouseMove={handlePointerMove}
             onMouseUp={handlePointerUp}
-            className="relative mt-10 h-[31rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[34rem]"
+            className="relative mt-12 h-[34rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[38rem]"
           >
             {visible.map((project, index) => {
               const offset = getCircularOffset(index, safeActiveIndex, total);
@@ -749,11 +749,11 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
-              // Separació àmplia perquè la targeta central horitzontal no toqui les laterals
-              const translatePercent = offset === 0 ? 0 : offset * 145;
-              const scale = isCenter ? 1 : isImmediateSide ? 0.85 : 0.72;
-              const opacity = isCenter ? 1 : isImmediateSide ? 0.68 : isVisibleSlot ? 0.22 : 0;
-              const zIndex = isCenter ? 30 : isImmediateSide ? 20 : 10;
+              // Separem més els laterals perquè no xokin amb el central
+              const translatePercent = offset === 0 ? 0 : offset * 115;
+              const scale = isCenter ? 1 : isImmediateSide ? 0.82 : 0.68;
+              const opacity = isCenter ? 1 : isImmediateSide ? 0.65 : isVisibleSlot ? 0.2 : 0;
+              const zIndex = isCenter ? 30 : isImmediateSide ? 20 - Math.abs(offset) : 5;
 
               return (
                 <article
@@ -766,15 +766,15 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     if (isCenter) setIsCenterHovered(false);
                   }}
                   style={{
-                    transform: `translate3d(calc(-50% + ${translatePercent}%), 0, 0) scale(${scale})`,
+                    transform: `translate3d(calc(-50% + ${translatePercent}%), -50%, 0) scale(${scale})`,
                     opacity,
                     zIndex,
                     pointerEvents: isVisibleSlot ? "auto" : "none",
                   }}
-                  className={`group absolute top-0 left-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  className={`group absolute top-1/2 left-1/2 origin-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isCenter
-                      ? "w-[88vw] max-w-[35rem] sm:w-[33rem] md:w-[36rem]"
-                      : "w-[74vw] max-w-[21rem] sm:w-[19rem] md:w-[21rem]"
+                      ? "w-[88vw] max-w-[36rem] sm:w-[34rem] md:w-[38rem]"
+                      : "w-[72vw] max-w-[20rem] sm:w-[18rem] md:w-[20rem]"
                   }`}
                 >
                   <div
@@ -800,25 +800,25 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     }}
                     className="w-full cursor-pointer text-left"
                   >
-                    {/* Targeta central horitzontal (4:3) i targetes laterals verticals (3:4) */}
+                    {/* Targeta central 4:3 (horitzontal) i laterals 3:4 (verticals) amb solapament entre elles */}
                     <div
                       className={`relative overflow-hidden border bg-ink transition-all duration-700 ${
                         isCenter
-                          ? "aspect-[4/3] border-ink shadow-xl"
-                          : "aspect-[3/4] border-line shadow-sm group-hover:border-ink"
+                          ? "aspect-[4/3] border-ink shadow-2xl"
+                          : "aspect-[3/4] border-line shadow-md group-hover:border-ink"
                       }`}
                     >
                       <Cover project={project} isActive={isCenter} />
 
                       {!isCenter && isImmediateSide ? (
-                        <span className="absolute top-4 right-4 z-20 bg-ink/80 px-2.5 py-1 text-[11px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
+                        <span className="absolute top-4 right-4 z-25 bg-ink/80 px-2.5 py-1 text-[11px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
                           {offset < 0 ? "← Focus" : "Focus →"}
                         </span>
                       ) : null}
 
-                      {/* Botó View Project amb el color dinàmic de la foto en hover */}
+                      {/* Botó View Project amb el color interactiu de la foto */}
                       {isCenter ? (
-                        <div className="pointer-events-none absolute top-[48%] left-5 z-20 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6">
+                        <div className="pointer-events-none absolute top-[48%] left-5 z-25 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6">
                           <span
                             style={{
                               backgroundColor: project.accentColor,
@@ -834,7 +834,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
 
                       {/* Descripció desplegada automàticament en el projecte central */}
                       <div
-                        className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out sm:p-5 ${
+                        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out sm:p-5 ${
                           isCenter ? "translate-y-0" : "translate-y-full"
                         }`}
                       >
@@ -874,7 +874,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             })}
           </div>
 
-          <div className={`${wrap} mt-4 flex items-center justify-between`}>
+          <div className={`${wrap} mt-6 flex items-center justify-between`}>
             <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
               {visible.map((project, index) => {
                 const active = index === safeActiveIndex;
