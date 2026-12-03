@@ -644,22 +644,10 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         setIsCenterHovered(false);
         dragStartX.current = null;
       }}
-      className="overflow-hidden border-t border-line py-16 sm:py-24"
+      className="overflow-hidden border-t border-line py-8 sm:py-12"
     >
       <RevealOnScroll className={wrap}>
-        <div className="grid items-end gap-8 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <p className="text-xs tracking-widest text-muted uppercase">01 — Work</p>
-            <div className="mt-4">
-              <SiteTitle as="h2" lines={["Selected", "work", "since 2024."]} />
-            </div>
-          </div>
-          <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Centered infinite showcase. The active project takes center stage in widescreen format—hover over it to pause, or click any card to explore.
-          </p>
-        </div>
-
-        <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div role="toolbar" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
             {filters.map((item) => {
               const count =
@@ -740,7 +728,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             onMouseDown={handlePointerDown}
             onMouseMove={handlePointerMove}
             onMouseUp={handlePointerUp}
-            className="relative mt-12 h-[34rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[38rem]"
+            className="relative mt-8 h-[30rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[34rem]"
           >
             {visible.map((project, index) => {
               const offset = getCircularOffset(index, safeActiveIndex, total);
@@ -781,8 +769,8 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                   }}
                   className={`group absolute top-1/2 left-1/2 origin-center transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                     isCenter
-                      ? "w-[88vw] max-w-[36rem] sm:w-[34rem] md:w-[38rem]"
-                      : "w-[72vw] max-w-[20rem] sm:w-[18rem] md:w-[20rem]"
+                      ? "w-[88vw] max-w-[34rem] sm:w-[32rem] md:w-[36rem]"
+                      : "w-[72vw] max-w-[18rem] sm:w-[16rem] md:w-[18rem]"
                   }`}
                 >
                   <div
@@ -854,7 +842,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     </div>
 
                     <div
-                      className={`absolute inset-x-0 top-full mt-4 transition-opacity duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                      className={`absolute inset-x-0 top-full mt-3 transition-opacity duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                         isCenter ? "opacity-100" : "pointer-events-none opacity-0"
                       }`}
                     >
@@ -874,7 +862,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             })}
           </div>
 
-          <div className={`${wrap} mt-16 flex items-center justify-between`}>
+          <div className={`${wrap} mt-12 flex items-center justify-between`}>
             <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
               {visible.map((project, index) => {
                 const active = index === safeActiveIndex;
