@@ -219,7 +219,13 @@ function RevealOnScroll({
   );
 }
 
-export function MinimalPlaceholder({ label = "Missing Render / Frame" }: { label?: string }) {
+export function MinimalPlaceholder({
+  title = "Nothing rendered here yet.",
+  label = "Missing Render / Frame",
+}: {
+  title?: string;
+  label?: string;
+}) {
   return (
     <div className="flex h-full min-h-64 w-full flex-col items-center justify-center border border-line bg-bg-deep p-8 text-center">
       <svg
@@ -241,7 +247,7 @@ export function MinimalPlaceholder({ label = "Missing Render / Frame" }: { label
           strokeLinecap="round"
         />
       </svg>
-      <p className="mt-4 font-display text-lg font-medium text-ink">Nothing rendered here yet.</p>
+      <p className="mt-4 font-display text-lg font-medium text-ink">{title}</p>
       <p className="mt-1 text-xs tracking-widest text-muted uppercase">{label}</p>
     </div>
   );
@@ -514,7 +520,6 @@ function Cover({ id, isActive }: { id: string; isActive: boolean }) {
         <span className="line-clamp-1 pr-24">{item.role}</span>
       </div>
 
-      {/* El títol es desplaça cap amunt quan la targeta és al centre per deixar espai a la descripció */}
       <div
         className={`relative z-10 transition-transform duration-500 ease-out ${
           isActive ? "-translate-y-28 sm:-translate-y-32" : "translate-y-0"
@@ -549,89 +554,74 @@ function getCircularOffset(index: number, activeIndex: number, total: number): n
 
 /**
  * Secció Work amb escenari centrat en bucle infinit:
- * - El projecte actiu sempre es mostra al centre a escala 100% amb la seva descripció.
- * - Els altres projectes s'ordenen als laterals (esquerra i dreta) en bucle infinit.
- * - Si cliques una targeta lateral, viatja al centre; si cliques la central, s'obre el detall.
+ * - Sempre en auto mentre hi hagi projectes.
+ * - Si el ratolí està a sobre del projecte central que s'està visualitzant, queda pausat.
+ * - Si l'usuari toca qualsevol control (fletxes, targeta lateral, punts, arrossegament),
+ *   fa una pausa de 3.5 segons i reprèn l'auto automàticament.
+ * - Si una categoria encara no té projectes, mostra un estat net "Still work in progress".
  */
 function Work({ onSelectProject }: { onSelectProject: (project: Project) => void }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isInView, setIsInView] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isIdlePaused, setIsIdlePaused] = useState(false);
+  const [isCenterHovered, setIsCenterHovered] = useState(false);
+  const [isUserPaused, setIsUserPaused] = useState(false);
 
-  const sectionRef = useRef<HTMLElement>(null);
   const dragStartX = useRef<number | null>(null);
   const didDrag = useRef(false);
-  const idleTimerRef = useRef<number | null>(null);
+  const pauseTimerRef = useRef<number | null>(null);
 
   const visible = projects.filter((project) => filter === "All" || project.category === filter);
   const total = visible.length;
   const safeActiveIndex = total > 0 ? activeIndex % total : 0;
-  const isAutoPlaying = isInView && !isHovered && !isIdlePaused && total > 1;
 
-  // Detecta quan la secció de projectes és visible a la pantalla
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
+  // Sempre en auto a menys que el ratolí estigui sobre el projecte central o l'usuari hagi interactuat fa < 3.5s
+  const isAutoPlaying = total > 1 && !isCenterHovered && !isUserPaused;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsInView(entry.isIntersecting);
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // Pausa en interacció manual i reprèn automàticament als 3.5 segons d'inactivitat
-  const registerUserInteraction = useCallback(() => {
-    setIsIdlePaused(true);
-    if (idleTimerRef.current) {
-      window.clearTimeout(idleTimerRef.current);
+  const pauseTemporarily = useCallback(() => {
+    setIsUserPaused(true);
+    if (pauseTimerRef.current) {
+      window.clearTimeout(pauseTimerRef.current);
     }
-    idleTimerRef.current = window.setTimeout(() => {
-      setIsIdlePaused(false);
+    pauseTimerRef.current = window.setTimeout(() => {
+      setIsUserPaused(false);
     }, 3500);
   }, []);
 
   useEffect(() => {
     return () => {
-      if (idleTimerRef.current) window.clearTimeout(idleTimerRef.current);
+      if (pauseTimerRef.current) window.clearTimeout(pauseTimerRef.current);
     };
   }, []);
 
-  // Autoplay continu en bucle mentre la secció és visible i no hi ha interacció
+  // Cicle automàtic continu cada 4 segons
   useEffect(() => {
     if (!isAutoPlaying) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
-    }, 4200);
+    }, 4000);
 
     return () => window.clearInterval(timer);
   }, [isAutoPlaying, total]);
 
   function stepCarousel(direction: -1 | 1) {
     if (total === 0) return;
-    registerUserInteraction();
+    pauseTemporarily();
     setActiveIndex((prev) => (prev + direction + total) % total);
   }
 
   function handleSelectIndex(index: number) {
-    registerUserInteraction();
+    pauseTemporarily();
     setActiveIndex(index);
   }
 
   function handleFilterChange(item: Filter) {
-    registerUserInteraction();
+    pauseTemporarily();
+    setIsCenterHovered(false);
     setFilter(item);
     setActiveIndex(0);
   }
 
-  // Arrossegament horitzontal (swipe / drag) per moure d'esquerra a dreta en bucle
   function handlePointerDown(e: MouseEvent<HTMLDivElement>) {
     dragStartX.current = e.clientX;
     didDrag.current = false;
@@ -654,10 +644,8 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
   return (
     <section
       id="work"
-      ref={sectionRef}
-      onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => {
-        setIsHovered(false);
+        setIsCenterHovered(false);
         dragStartX.current = null;
       }}
       className="overflow-hidden border-t border-line py-16 sm:py-24"
@@ -671,7 +659,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             </div>
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Centered infinite showcase. The active project takes center stage with its breakdown—click any side card, drag, or use the arrows to cycle through the loop.
+            Centered infinite showcase. The active project takes center stage with its breakdown—hover over it to pause, or click any card to explore.
           </p>
         </div>
 
@@ -700,191 +688,221 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             })}
           </div>
 
-          <div className="flex items-center justify-between gap-4 lg:justify-end">
-            <p className="text-sm text-muted tabular-nums" aria-live="polite">
-              {String(safeActiveIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-            </p>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => stepCarousel(-1)}
-                aria-label="Previous project"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={() => stepCarousel(1)}
-                aria-label="Next project"
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
-              >
-                →
-              </button>
+          {total > 0 ? (
+            <div className="flex items-center justify-between gap-4 lg:justify-end">
+              <p className="text-sm text-muted tabular-nums" aria-live="polite">
+                {String(safeActiveIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => stepCarousel(-1)}
+                  aria-label="Previous project"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepCarousel(1)}
+                  aria-label="Next project"
+                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
+                >
+                  →
+                </button>
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </RevealOnScroll>
 
-      {/* Escenari centrat en bucle infinit: projecte actiu al centre (offset 0) i la resta als laterals */}
-      <div
-        onMouseDown={handlePointerDown}
-        onMouseMove={handlePointerMove}
-        onMouseUp={handlePointerUp}
-        className="relative mt-10 h-[31rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[35rem]"
-      >
-        {visible.map((project, index) => {
-          const offset = getCircularOffset(index, safeActiveIndex, total);
-          const isCenter = offset === 0;
-          const isImmediateSide = Math.abs(offset) === 1;
-          const isVisibleSlot = Math.abs(offset) <= 2;
-
-          // Posicionament horitzontal centrat amb solapament subtil als laterals
-          const translatePercent = offset * 94;
-          const scale = isCenter ? 1 : isImmediateSide ? 0.87 : 0.76;
-          const opacity = isCenter ? 1 : isImmediateSide ? 0.72 : isVisibleSlot ? 0.28 : 0;
-          const zIndex = isCenter ? 30 : isImmediateSide ? 20 : 10;
-
-          return (
-            <article
-              key={project.id}
-              aria-hidden={!isVisibleSlot}
-              style={{
-                transform: `translate3d(calc(-50% + ${translatePercent}%), 0, 0) scale(${scale})`,
-                opacity,
-                zIndex,
-                pointerEvents: isVisibleSlot ? "auto" : "none",
-              }}
-              className="group absolute top-0 left-1/2 w-[82vw] max-w-[27rem] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[25rem] md:w-[27rem]"
+      {total === 0 ? (
+        <div className={`${wrap} rise mt-10`}>
+          <div className="flex min-h-[22rem] flex-col items-center justify-center border border-line bg-bg-deep/70 p-8 text-center sm:p-12">
+            <span className="inline-block bg-pill px-2.5 py-1 text-xs font-medium tracking-widest text-pill-ink uppercase">
+              {filter}
+            </span>
+            <h3 className="mt-5 font-display text-3xl font-medium text-ink sm:text-4xl">
+              Still work in progress.
+            </h3>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+              New {filter.toLowerCase()} pieces and breakdowns are currently in production and will be added to the archive soon.
+            </p>
+            <button
+              type="button"
+              onClick={() => handleFilterChange("All")}
+              className="group mt-7 inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
             >
-              <div
-                role="button"
-                tabIndex={isVisibleSlot ? 0 : -1}
-                onClick={() => {
-                  if (didDrag.current) return;
-                  if (isCenter) {
-                    onSelectProject(project);
-                  } else {
-                    handleSelectIndex(index);
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    if (isCenter) {
-                      onSelectProject(project);
-                    } else {
-                      handleSelectIndex(index);
-                    }
-                  }
-                }}
-                className="w-full cursor-pointer text-left"
-              >
-                <div
-                  className={`relative aspect-[4/4.3] overflow-hidden border bg-ink transition-all duration-500 ${
-                    isCenter
-                      ? "border-ink shadow-xl"
-                      : "border-line shadow-sm group-hover:border-ink"
-                  }`}
+              <span>View all pieces</span>
+              <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Escenari centrat en bucle infinit: projecte actiu al centre (offset 0) i la resta als laterals */}
+          <div
+            onMouseDown={handlePointerDown}
+            onMouseMove={handlePointerMove}
+            onMouseUp={handlePointerUp}
+            className="relative mt-10 h-[31rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[35rem]"
+          >
+            {visible.map((project, index) => {
+              const offset = getCircularOffset(index, safeActiveIndex, total);
+              const isCenter = offset === 0;
+              const isImmediateSide = Math.abs(offset) === 1;
+              const isVisibleSlot = Math.abs(offset) <= 2;
+
+              const translatePercent = offset * 94;
+              const scale = isCenter ? 1 : isImmediateSide ? 0.87 : 0.76;
+              const opacity = isCenter ? 1 : isImmediateSide ? 0.72 : isVisibleSlot ? 0.28 : 0;
+              const zIndex = isCenter ? 30 : isImmediateSide ? 20 : 10;
+
+              return (
+                <article
+                  key={project.id}
+                  aria-hidden={!isVisibleSlot}
+                  onMouseEnter={() => {
+                    if (isCenter) setIsCenterHovered(true);
+                  }}
+                  onMouseLeave={() => {
+                    if (isCenter) setIsCenterHovered(false);
+                  }}
+                  style={{
+                    transform: `translate3d(calc(-50% + ${translatePercent}%), 0, 0) scale(${scale})`,
+                    opacity,
+                    zIndex,
+                    pointerEvents: isVisibleSlot ? "auto" : "none",
+                  }}
+                  className="group absolute top-0 left-1/2 w-[82vw] max-w-[27rem] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[25rem] md:w-[27rem]"
                 >
-                  <Cover id={project.id} isActive={isCenter} />
-
-                  {/* Etiqueta lateral per indicar que es pot clicar per centrar */}
-                  {!isCenter && isImmediateSide ? (
-                    <span className="absolute top-4 right-4 z-20 bg-ink/80 px-2.5 py-1 text-[11px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
-                      {offset < 0 ? "← Focus" : "Focus →"}
-                    </span>
-                  ) : null}
-
-                  {/* Botó View Project al projecte central */}
-                  <button
-                    type="button"
-                    tabIndex={isCenter ? 0 : -1}
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      registerUserInteraction();
-                      onSelectProject(project);
-                    }}
-                    className={`group/btn absolute top-4 right-4 z-20 inline-flex cursor-pointer items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-medium tracking-widest text-ink uppercase shadow-sm transition-all duration-300 ease-out hover:scale-105 hover:bg-pill hover:text-pill-ink active:scale-[0.97] ${
-                      isCenter
-                        ? "translate-y-0 opacity-100"
-                        : "pointer-events-none -translate-y-1 opacity-0"
-                    }`}
-                  >
-                    <span>View Project</span>
-                    <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
-                      →
-                    </span>
-                  </button>
-
-                  {/* Descripció desplegada automàticament en el projecte central */}
                   <div
-                    className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out sm:p-5 ${
-                      isCenter ? "translate-y-0" : "translate-y-full"
-                    }`}
+                    role="button"
+                    tabIndex={isVisibleSlot ? 0 : -1}
+                    onClick={() => {
+                      if (didDrag.current) return;
+                      if (isCenter) {
+                        onSelectProject(project);
+                      } else {
+                        handleSelectIndex(index);
+                      }
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        if (isCenter) {
+                          onSelectProject(project);
+                        } else {
+                          handleSelectIndex(index);
+                        }
+                      }
+                    }}
+                    className="w-full cursor-pointer text-left"
                   >
-                    <span className="mb-1 block text-[11px] tracking-widest text-pill uppercase">
-                      {project.role}
-                    </span>
-                    <p className="line-clamp-3">{project.blurb}</p>
-                  </div>
-                </div>
-
-                {/* Títol i metadades inferiors */}
-                <div
-                  className={`mt-4 transition-opacity duration-500 ${
-                    isCenter ? "opacity-100" : "opacity-65 group-hover:opacity-95"
-                  }`}
-                >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3
-                      className={`font-display text-2xl font-medium transition-colors duration-300 ${
-                        isCenter ? "text-accent" : "text-ink"
+                    <div
+                      className={`relative aspect-[4/4.3] overflow-hidden border bg-ink transition-all duration-500 ${
+                        isCenter
+                          ? "border-ink shadow-xl"
+                          : "border-line shadow-sm group-hover:border-ink"
                       }`}
                     >
-                      {project.title}
-                    </h3>
-                    <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
-                  </div>
-                  <p className="mt-1 text-xs tracking-wide text-muted">
-                    {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
-                  </p>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+                      <Cover id={project.id} isActive={isCenter} />
 
-      {/* Indicadors inferiors clicables + estat Auto / Paused */}
-      <div className={`${wrap} mt-4 flex items-center justify-between`}>
-        <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
-          {visible.map((project, index) => {
-            const active = index === safeActiveIndex;
-            return (
-              <button
-                key={project.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-label={`Center ${project.title}`}
-                onClick={() => handleSelectIndex(index)}
-                className={`h-2 cursor-pointer transition-all duration-300 ${
-                  active ? "w-10 bg-pill" : "w-2 bg-line hover:bg-muted"
+                      {!isCenter && isImmediateSide ? (
+                        <span className="absolute top-4 right-4 z-20 bg-ink/80 px-2.5 py-1 text-[11px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100">
+                          {offset < 0 ? "← Focus" : "Focus →"}
+                        </span>
+                      ) : null}
+
+                      <button
+                        type="button"
+                        tabIndex={isCenter ? 0 : -1}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          pauseTemporarily();
+                          onSelectProject(project);
+                        }}
+                        className={`group/btn absolute top-4 right-4 z-20 inline-flex cursor-pointer items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-medium tracking-widest text-ink uppercase shadow-sm transition-all duration-300 ease-out hover:scale-105 hover:bg-pill hover:text-pill-ink active:scale-[0.97] ${
+                          isCenter
+                            ? "translate-y-0 opacity-100"
+                            : "pointer-events-none -translate-y-1 opacity-0"
+                        }`}
+                      >
+                        <span>View Project</span>
+                        <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
+                          →
+                        </span>
+                      </button>
+
+                      {/* Descripció desplegada automàticament en el projecte central */}
+                      <div
+                        className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out sm:p-5 ${
+                          isCenter ? "translate-y-0" : "translate-y-full"
+                        }`}
+                      >
+                        <span className="mb-1 block text-[11px] tracking-widest text-pill uppercase">
+                          {project.role}
+                        </span>
+                        <p className="line-clamp-3">{project.blurb}</p>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`mt-4 transition-opacity duration-500 ${
+                        isCenter ? "opacity-100" : "opacity-65 group-hover:opacity-95"
+                      }`}
+                    >
+                      <div className="flex items-baseline justify-between gap-3">
+                        <h3
+                          className={`font-display text-2xl font-medium transition-colors duration-300 ${
+                            isCenter ? "text-accent" : "text-ink"
+                          }`}
+                        >
+                          {project.title}
+                        </h3>
+                        <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
+                      </div>
+                      <p className="mt-1 text-xs tracking-wide text-muted">
+                        {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Indicadors inferiors clicables + estat Auto / Paused */}
+          <div className={`${wrap} mt-4 flex items-center justify-between`}>
+            <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
+              {visible.map((project, index) => {
+                const active = index === safeActiveIndex;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    aria-label={`Center ${project.title}`}
+                    onClick={() => handleSelectIndex(index)}
+                    className={`h-2 cursor-pointer transition-all duration-300 ${
+                      active ? "w-10 bg-pill" : "w-2 bg-line hover:bg-muted"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+            <div className="flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
+              <span
+                className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+                  isAutoPlaying ? "animate-pulse bg-pill" : "bg-muted/50"
                 }`}
               />
-            );
-          })}
-        </div>
-        <div className="flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
-          <span
-            className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-              isAutoPlaying ? "animate-pulse bg-pill" : "bg-muted/50"
-            }`}
-          />
-          <span>{isAutoPlaying ? "Auto" : "Paused"}</span>
-        </div>
-      </div>
+              <span>{isAutoPlaying ? "Auto" : "Paused"}</span>
+            </div>
+          </div>
+        </>
+      )}
     </section>
   );
 }
