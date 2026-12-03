@@ -288,7 +288,6 @@ function Cover({ id }: { id: string }) {
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
           <span>Project Coordinator / Lead Lighting Artist</span>
-          <span>View Project</span>
         </div>
         <div className="relative z-10">
           <p className="font-display text-6xl leading-none text-surface sm:text-7xl">Afloat</p>
@@ -311,7 +310,6 @@ function Cover({ id }: { id: string }) {
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
           <span>Lighting & Environment</span>
-          <span>View Project</span>
         </div>
         <div className="relative z-10">
           <p className="font-display text-6xl leading-none text-surface sm:text-7xl">El Vals Nocturn</p>
@@ -334,7 +332,6 @@ function Cover({ id }: { id: string }) {
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
           <span>3D Generalist / VFX</span>
-          <span>View Project</span>
         </div>
         <div className="relative z-10">
           <p className="font-display text-6xl leading-none text-surface sm:text-7xl">El Destí Final</p>
@@ -357,7 +354,6 @@ function Cover({ id }: { id: string }) {
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
           <span>VFX / FX</span>
-          <span>View Project</span>
         </div>
         <div className="relative z-10">
           <p className="font-display text-6xl leading-none text-surface sm:text-7xl">Bip Bob Splash</p>
@@ -380,7 +376,6 @@ function Cover({ id }: { id: string }) {
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
           <span>SET DRESSING / CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
-          <span>View Project</span>
         </div>
         <div className="relative z-10">
           <p className="font-display text-6xl leading-none text-surface sm:text-7xl">Atic Interior Lighting</p>
@@ -403,7 +398,6 @@ function Cover({ id }: { id: string }) {
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/80 uppercase">
           <span>CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
-          <span>View Project</span>
         </div>
         <div className="relative z-10">
           <p className="font-display text-6xl leading-none text-surface sm:text-7xl">Lighting Match Movie</p>
@@ -488,12 +482,12 @@ function Work() {
                       }`}
                     >
                       <Cover id={project.id} />
-                      <span className="pointer-events-none absolute top-4 right-4 hidden bg-surface px-2 py-1 text-xs tracking-widest text-ink uppercase transition-opacity duration-200 group-hover:opacity-0 group-focus-within:opacity-0 md:inline">
-                        Note
+                      <span className="pointer-events-none absolute top-4 right-4 z-10 hidden bg-surface px-2.5 py-1 text-xs tracking-widest text-ink uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 md:inline">
+                        View Project
                       </span>
                       <p
                         aria-hidden="true"
-                        className="reveal-note pointer-events-none absolute inset-x-0 bottom-0 hidden bg-ink p-5 text-sm leading-relaxed text-surface transition-transform duration-200 ease-out md:block"
+                        className="reveal-note pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden bg-ink p-5 text-sm leading-relaxed text-surface transition-transform duration-200 ease-out md:block"
                       >
                         <span className="mb-2 block text-xs tracking-widest text-pill uppercase">
                           {project.role}
