@@ -112,7 +112,7 @@ const projects: Project[] = [
     client: "La Salle",
     role: "LIGHTING MATCH MOVIE",
     blurb:
-      "An overnight station with no host. A prototype for listening without a feed, a queue, or a recommendation.",
+      "Character lighting, look development, and compositing study matching a live-action film frame.",
     image: "/images/lightingMatchMovie.png",
     tools: ["Maya", "Arnold", "Nuke"],
     details: [
@@ -134,35 +134,35 @@ const nav = [
 
 const skillGroups: { title: string; items: { name: string; note: string }[] }[] = [
   {
-    title: "Design",
+    title: "Disciplines",
     items: [
-      { name: "Editorial systems", note: "Issues, grids, sequence" },
-      { name: "Interface design", note: "Flows that stay quiet" },
-      { name: "Art direction", note: "Covers and campaigns" },
-      { name: "Identity", note: "Marks, packing, voice" },
+      { name: "Lighting & LookDev", note: "Colorscripts, mood, key/fill ratios, shading" },
+      { name: "Compositing", note: "Multi-pass integration, AOVs, color & atmosphere" },
+      { name: "VFX & Fluid Simulation", note: "Liquid FX, procedural effects, shot integration" },
+      { name: "Scene Assembly & Environment", note: "Layout, USD pipelines, render optimization" },
     ],
   },
   {
-    title: "Engineering",
+    title: "3D & Pipeline Software",
     items: [
-      { name: "React", note: "Interfaces, not pictures" },
-      { name: "TypeScript", note: "Contracts you can read" },
-      { name: "HTML & CSS", note: "The actual material" },
-      { name: "Accessibility", note: "Order, contrast, keys" },
+      { name: "Maya & Blender", note: "Scene building, lighting rigs, fluid sims" },
+      { name: "Houdini & Solaris / USD", note: "Procedural FX, lookdev, USD stage assembly" },
+      { name: "Nuke", note: "Node-based compositing, relighting, grain & lens FX" },
+      { name: "Substance 3D Painter", note: "PBR texturing, surface detail, weathering" },
     ],
   },
   {
-    title: "Practice",
+    title: "Finishing & Languages",
     items: [
-      { name: "Writing", note: "Narrative and case studies" },
-      { name: "Workshops", note: "Half-day critiques" },
-      { name: "Design systems", note: "Tokens, not wallpaper" },
-      { name: "Prototyping", note: "Clickable, in the browser" },
+      { name: "DaVinci Resolve", note: "Color grading, editorial assembly, finishing" },
+      { name: "Adobe Creative Suite", note: "Colorscripts, concept paintovers, graphics" },
+      { name: "Catalan & Spanish", note: "Native proficiency" },
+      { name: "English", note: "Intermediate — technical & production workflow" },
     ],
   },
 ];
 
-const intents = ["Product", "Editorial", "Identity", "Not sure yet"] as const;
+const intents = ["Lighting / Comp", "3D Generalist", "VFX / FX", "Collaboration"] as const;
 type Intent = (typeof intents)[number];
 
 function SiteTitle({
@@ -259,53 +259,52 @@ function Hero() {
           focus on lighting, compositing and visual development.
         </p>
       
-      <dl className="grid grid-cols-3 gap-4 md:col-span-5">
+        <dl className="grid grid-cols-3 gap-4 md:col-span-5">
           {/* 1. SHOWREEL (YouTube) */}
           <div>
-              <dt className="text-xs tracking-widest text-muted uppercase">Showreel</dt>
-              <dd className="mt-1 font-display text-lg tabular-nums">
-                  <a 
-                      href="https://www.youtube.com/watch?v=El22b4yI3Ik" 
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent hover:underline cursor-pointer"
-                  >
-                      Watch
-                  </a>
-              </dd>
+            <dt className="text-xs tracking-widest text-muted uppercase">Showreel</dt>
+            <dd className="mt-1 font-display text-lg tabular-nums">
+              <a 
+                href="https://www.youtube.com/watch?v=El22b4yI3Ik" 
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline cursor-pointer"
+              >
+                Watch
+              </a>
+            </dd>
           </div>
 
           {/* 2. LINKEDIN */}
           <div>
-              <dt className="text-xs tracking-widest text-muted uppercase">Linkedin</dt>
-              <dd className="mt-1 font-display text-lg tabular-nums">
-                  <a 
-                      href="https://www.linkedin.com/in/aldepix/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent hover:underline cursor-pointer"
-                  >
-                      Connect
-                  </a>
-              </dd>
+            <dt className="text-xs tracking-widest text-muted uppercase">Linkedin</dt>
+            <dd className="mt-1 font-display text-lg tabular-nums">
+              <a 
+                href="https://www.linkedin.com/in/aldepix/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline cursor-pointer"
+              >
+                Connect
+              </a>
+            </dd>
           </div>
 
           {/* 3. ARTSTATION */}
           <div>
-              <dt className="text-xs tracking-widest text-muted uppercase">Artstation</dt>
-              <dd className="mt-1 font-display text-lg tabular-nums">
-                  <a 
-                      href="https://aldepix.artstation.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-accent hover:underline cursor-pointer"
-                  >
-                      Gallery
-                  </a>
-              </dd>
+            <dt className="text-xs tracking-widest text-muted uppercase">Artstation</dt>
+            <dd className="mt-1 font-display text-lg tabular-nums">
+              <a 
+                href="https://aldepix.artstation.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent hover:underline cursor-pointer"
+              >
+                Gallery
+              </a>
+            </dd>
           </div>
-      </dl>
-
+        </dl>
       </div>
       <div className="mt-8 flex flex-wrap gap-3">
         <a
@@ -694,12 +693,10 @@ function About() {
               alt="Alex del Pino Sempere"
               className="h-full w-full object-cover object-center"
             />
-            {/* Text fosc a dalt */}
             <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-5 text-xs font-medium tracking-widest text-ink uppercase">
               <span>Alex del Pino</span>
               <span className="bg-pill px-2 py-0.5 text-pill-ink">3D & VFX</span>
             </div>
-            {/* Degradat fosc a baix */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />
           </div>
           <div className="lg:col-span-7">
@@ -709,9 +706,9 @@ function About() {
             <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
               <p>
                 I&apos;m Alex del Pino Sempere, a 3D Animation & VFX Generalist based in Barcelona,
-                currently completing my degree at La Salle. My work focuses on cinematic lighting,
-                compositing, and look development, bridging technical scene assembly with visual
-                storytelling.
+                currently completing my degree at La Salle Ramon Llull University. My work focuses on
+                cinematic lighting, compositing, and look development, bridging technical scene
+                assembly with visual storytelling.
               </p>
               <p>
                 From building colorscripts and leading lighting direction on animated shortfilms to
@@ -739,12 +736,12 @@ function About() {
             </dl>
             <ol className="mt-8 space-y-0">
               {[
-                ["2022", "Started 3D Animation & VFX Degree at La Salle Barcelona."],
-                ["2024", "Focused on FX simulations, scene assembly, and teaser productions."],
-                ["2025", "Specialized in cinematic lighting, lookdev, and Nuke compositing."],
-                ["2026", "Lead Lighting Artist & Project Coordinator on Afloat shortfilm."],
+                ["2020–22", "Technological Bachelor at Gresol International American School."],
+                ["2023", "Started Degree in Animation & VFX at La Salle Ramon Llull University."],
+                ["2024–25", "Worked across FX simulations, scene assembly, lighting, and compositing."],
+                ["2025–26", "Project Coordinator & Lead Lighting Artist on Afloat shortfilm."],
               ].map(([year, line]) => (
-                <li key={year} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-line py-3 text-sm">
+                <li key={year} className="grid grid-cols-[5rem_1fr] gap-4 border-t border-line py-3 text-sm">
                   <span className="tabular-nums text-muted">{year}</span>
                   <span>{line}</span>
                 </li>
@@ -764,10 +761,10 @@ function Skills() {
         <p className="text-xs tracking-widest text-muted uppercase">03 — Skills</p>
         <div className="mt-4 grid items-end gap-8 md:grid-cols-12">
           <div className="md:col-span-7">
-            <SiteTitle as="h2" lines={["What I", "actually", "use."]} />
+            <SiteTitle as="h2" lines={["Pipeline,", "software", "& craft."]} />
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Not a meter of proficiency. A short shelf of the tools and habits that show up in the work.
+            Core disciplines, production software, and languages I work with across 3D animation, lighting, and VFX pipelines.
           </p>
         </div>
         <div className="mt-12 grid gap-12 md:grid-cols-3">
@@ -779,7 +776,7 @@ function Skills() {
                   <li key={item.name} className="border-b border-line py-3">
                     <div className="flex items-baseline gap-3">
                       <span className="w-6 shrink-0 text-xs text-muted tabular-nums">0{index + 1}</span>
-                      <span>{item.name}</span>
+                      <span className="font-medium text-ink">{item.name}</span>
                     </div>
                     <p className="mt-1 pl-9 text-xs leading-relaxed text-muted">{item.note}</p>
                   </li>
@@ -799,7 +796,7 @@ function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [intent, setIntent] = useState<Intent>("Product");
+  const [intent, setIntent] = useState<Intent>("Lighting / Comp");
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<{ name: string; intent: Intent } | null>(null);
 
@@ -821,24 +818,44 @@ function Contact() {
           <div className="lg:col-span-5">
             <p className="text-xs tracking-widest text-muted uppercase">04 — Contact</p>
             <div className="mt-4">
-              <SiteTitle as="h2" lines={["Start", "something", "this spring."]} />
+              <SiteTitle as="h2" lines={["Let's", "create", "together."]} />
             </div>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-              A short note is enough: what it is, when you need it, and whether it is a product, a
-              publication, or a name that still feels unfinished.
+              Available for lighting, compositing, and 3D/VFX generalist opportunities. Feel free to reach out for productions, reels, or collaborations.
             </p>
             <dl className="mt-8 space-y-4 text-sm">
               <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
-                <dt className="text-muted">Studio</dt>
-                <dd>Barcelona, remote</dd>
+                <dt className="text-muted">Location</dt>
+                <dd>Barcelona, Spain (Remote / On-site)</dd>
               </div>
               <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
-                <dt className="text-muted">Hours</dt>
-                <dd>Tue–Fri, 10–18 CET</dd>
+                <dt className="text-muted">Email</dt>
+                <dd>
+                  <a href="mailto:aldepix.art@gmail.com" className="text-accent hover:underline">
+                    aldepix.art@gmail.com
+                  </a>
+                </dd>
               </div>
               <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
-                <dt className="text-muted">Reply</dt>
-                <dd>Within three working days</dd>
+                <dt className="text-muted">Profiles</dt>
+                <dd className="flex gap-4">
+                  <a
+                    href="https://www.linkedin.com/in/aldepix/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent hover:underline"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="https://aldepix.artstation.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent hover:underline"
+                  >
+                    ArtStation
+                  </a>
+                </dd>
               </div>
             </dl>
           </div>
@@ -850,8 +867,11 @@ function Contact() {
                   <p className="text-xs tracking-widest text-muted uppercase">Received on this page</p>
                   <h3 className="mt-4 font-display text-4xl leading-none font-medium">Noted, {sent.name}.</h3>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-                    This preview keeps your {sent.intent.toLowerCase()} note in the browser only. Nothing
-                    is sent to a server. Write again if you want to reshape it.
+                    This preview keeps your {sent.intent.toLowerCase()} note in the browser only. For direct inquiries, email{" "}
+                    <a href="mailto:aldepix.art@gmail.com" className="text-accent underline">
+                      aldepix.art@gmail.com
+                    </a>
+                    .
                   </p>
                 </div>
                 <button
@@ -913,7 +933,7 @@ function Contact() {
                 </div>
 
                 <fieldset>
-                  <legend className="text-sm">The work is about</legend>
+                  <legend className="text-sm">Inquiry type</legend>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {intents.map((item) => {
                       const active = intent === item;
@@ -940,7 +960,7 @@ function Contact() {
                 </fieldset>
 
                 <label className="block text-sm">
-                  <span>Note</span>
+                  <span>Message</span>
                   <textarea
                     name="message"
                     rows={6}
@@ -964,7 +984,7 @@ function Contact() {
                   type="submit"
                   className="inline-flex min-h-11 items-center bg-ink px-5 text-sm text-surface transition-colors duration-200 hover:bg-pill hover:text-pill-ink active:scale-[0.96]"
                 >
-                  Send the note
+                  Send message
                 </button>
               </form>
             )}
@@ -979,7 +999,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
     <footer className="border-t border-line">
       <div className={`${wrap} py-16 sm:py-20`}>
-        <SiteTitle as="h2" size="footer" lines={["Still", "open", "for spring."]} />
+        <SiteTitle as="h2" size="footer" lines={["Open for", "new", "projects."]} />
         <div className="mt-12 grid gap-10 sm:grid-cols-3">
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Index</h3>
@@ -994,28 +1014,36 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
             </ul>
           </div>
           <div>
-            <h3 className="text-xs tracking-widest text-muted uppercase">Studio</h3>
+            <h3 className="text-xs tracking-widest text-muted uppercase">Contact & Links</h3>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>Alex del Pino</li>
-              <li>Barcelona, working remotely</li>
-              <li>Tue–Fri, 10–18 CET</li>
-              <li>Booking 2026</li>
+              <li>Alex del Pino Sempere</li>
+              <li>Barcelona, Spain</li>
+              <li>
+                <a href="https://www.linkedin.com/in/aldepix/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                  LinkedIn — /in/aldepix
+                </a>
+              </li>
+              <li>
+                <a href="https://aldepix.artstation.com/" target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                  ArtStation — aldepix
+                </a>
+              </li>
             </ul>
           </div>
           <div>
-            <h3 className="text-xs tracking-widest text-muted uppercase">Colophon</h3>
+            <h3 className="text-xs tracking-widest text-muted uppercase">Specialization</h3>
             <ul className="mt-4 space-y-2 text-sm text-muted">
-              <li>Type — Fraunces & Outfit</li>
-              <li>Ground — greige, no. 04</li>
-              <li>Mark — squared light blue</li>
-              <li>A single scrolling page</li>
+              <li>3D VFX Generalist</li>
+              <li>Lighting & Look Development</li>
+              <li>Compositing & Scene Assembly</li>
+              <li>Maya · Houdini · Solaris · Nuke</li>
             </ul>
           </div>
         </div>
       </div>
       <div className="bg-ink text-surface">
         <div className={`${wrap} flex flex-col gap-3 py-4 text-sm sm:flex-row sm:items-center sm:justify-between`}>
-          <p>© 2026 Alex del Pino. All rights reserved.</p>
+          <p>© 2026 Alex del Pino Sempere. All rights reserved.</p>
           <a href="#top" className="inline-flex min-h-11 items-center hover:text-pill sm:min-h-0">
             Back to top
           </a>
