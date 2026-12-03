@@ -392,7 +392,7 @@ function Cover({ id }: { id: string }) {
     return (
       <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-surface p-5 sm:p-6">
         <img
-          src="/images/atic.jpg"
+          src="/images/aticInteriorLighting.png"
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
         />
