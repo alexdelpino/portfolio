@@ -170,12 +170,40 @@ const skillGroups: { title: string; items: { name: string; note: string }[] }[] 
   },
 ];
 
+const milestones = [
+  {
+    year: "2020–22",
+    label: "Technological Bachelor",
+    place: "Gresol International American School",
+    summary:
+      "Built a strong technical and visual foundation in mathematics, physics, and digital design prior to specializing in 3D production.",
+  },
+  {
+    year: "2023",
+    label: "Animation & VFX Degree",
+    place: "La Salle Ramon Llull University",
+    summary:
+      "Started formal training in 3D pipelines, modeling, look development, and cinematography in Barcelona.",
+  },
+  {
+    year: "2024–25",
+    label: "FX, Lighting & Comp",
+    place: "Shortfilms & Teasers",
+    summary:
+      "Worked across fluid simulations, scene assembly, environment lighting, and multi-pass Nuke compositing on El Destí Final and El Vals Nocturn.",
+  },
+  {
+    year: "2025–26",
+    label: "Lead Lighting & Coordinator",
+    place: "Afloat Final Degree Shortfilm",
+    summary:
+      "Leading the visual direction through colorscripts, Solaris/USD stage assembly, master lighting rigs, and final compositing templates.",
+  },
+];
+
 const intents = ["Lighting / Comp", "3D Generalist", "VFX / FX", "Collaboration"] as const;
 type Intent = (typeof intents)[number];
 
-/**
- * Animació d'aparició suau en fer scroll
- */
 function RevealOnScroll({
   children,
   className = "",
@@ -516,7 +544,6 @@ function Cover({ id, isActive }: { id: string; isActive: boolean }) {
         }`}
       />
 
-      {/* Capçalera completament lliure perquè es llegeixi bé el rol sense cap botó a sobre */}
       <div className="relative z-10 text-xs leading-snug tracking-widest text-surface/95 uppercase">
         <span>{item.role}</span>
       </div>
@@ -730,7 +757,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             onMouseDown={handlePointerDown}
             onMouseMove={handlePointerMove}
             onMouseUp={handlePointerUp}
-            className="relative mt-10 h-[32.5rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[36.5rem]"
+            className="relative mt-10 h-[31.5rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[35.5rem]"
           >
             {visible.map((project, index) => {
               const offset = getCircularOffset(index, safeActiveIndex, total);
@@ -799,6 +826,16 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                         </span>
                       ) : null}
 
+                      {/* Botó View Project centrat com a efecte hover sobre la imatge activa */}
+                      {isCenter ? (
+                        <div className="pointer-events-none absolute top-[32%] left-1/2 z-20 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-all duration-300 ease-out group-hover:scale-105 group-hover:opacity-100 group-focus-within:opacity-100">
+                          <span className="inline-flex items-center gap-2 border border-surface/35 bg-ink/85 px-4 py-2 text-xs font-medium tracking-widest text-surface uppercase shadow-lg backdrop-blur-md transition-colors duration-200 group-hover:border-pill group-hover:bg-pill group-hover:text-pill-ink">
+                            <span>View Project</span>
+                            <span>→</span>
+                          </span>
+                        </div>
+                      ) : null}
+
                       {/* Descripció desplegada automàticament en el projecte central */}
                       <div
                         className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out sm:p-5 ${
@@ -812,41 +849,25 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                       </div>
                     </div>
 
-                    {/* Zona inferior fora de la imatge: títol, metadades i botó View Project */}
+                    {/* Títol i metadades inferiors */}
                     <div
-                      className={`mt-4 flex items-center justify-between gap-3 transition-opacity duration-500 ${
+                      className={`mt-4 transition-opacity duration-500 ${
                         isCenter ? "opacity-100" : "opacity-65 group-hover:opacity-95"
                       }`}
                     >
-                      <div className="min-w-0">
+                      <div className="flex items-baseline justify-between gap-3">
                         <h3
-                          className={`truncate font-display text-2xl font-medium transition-colors duration-300 ${
+                          className={`font-display text-2xl font-medium transition-colors duration-300 ${
                             isCenter ? "text-accent" : "text-ink"
                           }`}
                         >
                           {project.title}
                         </h3>
-                        <p className="mt-1 truncate text-xs tracking-wide text-muted">
-                          {String(index + 1).padStart(2, "0")} — {project.category} · {project.year}
-                        </p>
+                        <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
                       </div>
-
-                      {isCenter ? (
-                        <button
-                          type="button"
-                          onClick={(event) => {
-                            event.stopPropagation();
-                            pauseTemporarily();
-                            onSelectProject(project);
-                          }}
-                          className="group/btn inline-flex shrink-0 cursor-pointer items-center gap-1.5 bg-ink px-3.5 py-2 text-xs font-medium tracking-widest text-surface uppercase shadow-2xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
-                        >
-                          <span>View Project</span>
-                          <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
-                            →
-                          </span>
-                        </button>
-                      ) : null}
+                      <p className="mt-1 text-xs tracking-wide text-muted">
+                        {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
+                      </p>
                     </div>
                   </div>
                 </article>
@@ -1002,89 +1023,180 @@ function ProjectDetail({
 }
 
 /**
- * Secció About optimitzada: més compacta, visual i personal
+ * Secció About unificada en un sol bloc editorial amb timeline horitzontal interactiva
  */
 function About() {
+  const [activeStep, setActiveStep] = useState(milestones.length - 1);
+  const currentMilestone = milestones[activeStep];
+
   return (
-    <section id="about" className="bg-bg-deep py-14 sm:py-20">
+    <section id="about" className="bg-bg-deep py-16 sm:py-24">
       <RevealOnScroll className={wrap}>
-        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Columna esquerra: Retrat + nota personal + dades ràpides */}
-          <div className="lg:col-span-4">
-            <div className="group relative aspect-[4/4.5] overflow-hidden border border-line bg-ink shadow-sm">
-              <img
-                src="/images/me.png"
-                alt="Alex del Pino Sempere"
-                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-4 text-[11px] font-medium tracking-widest text-ink uppercase">
-                <span className="bg-surface/90 px-2.5 py-1 backdrop-blur-xs">Alex del Pino</span>
-                <span className="bg-pill px-2.5 py-1 text-pill-ink">BCN · 3D & VFX</span>
-              </div>
-              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent p-4 pt-12 text-surface">
-                <p className="font-display text-sm italic text-surface/95">
-                  &ldquo;Obsessed with how a single light source can shift the entire emotion of a frame.&rdquo;
-                </p>
-              </div>
-            </div>
-
-            <dl className="mt-4 grid grid-cols-3 border border-line bg-surface/60 text-center">
-              <div className="border-r border-line px-2 py-3">
-                <dt className="text-[10px] tracking-widest text-muted uppercase">Focus</dt>
-                <dd className="mt-0.5 font-display text-base font-medium">Lighting</dd>
-              </div>
-              <div className="border-r border-line px-2 py-3">
-                <dt className="text-[10px] tracking-widest text-muted uppercase">Base</dt>
-                <dd className="mt-0.5 font-display text-base font-medium">Barcelona</dd>
-              </div>
-              <div className="px-2 py-3">
-                <dt className="text-[10px] tracking-widest text-muted uppercase">Studio</dt>
-                <dd className="mt-0.5 font-display text-base font-medium">La Salle</dd>
-              </div>
-            </dl>
-          </div>
-
-          {/* Columna dreta: Títol, història personal i recorregut en graella compacta */}
-          <div className="lg:col-span-8">
+        {/* Capçalera unificada */}
+        <div className="grid items-end gap-6 md:grid-cols-12">
+          <div className="md:col-span-7">
             <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
             <div className="mt-3">
               <SiteTitle as="h2" lines={["Shaping light,", "atmosphere", "& mood."]} />
             </div>
+          </div>
+          <blockquote className="border-l-2 border-pill pl-4 font-display text-xl leading-snug font-medium text-ink md:col-span-5 md:text-2xl">
+            Light defines the story before a single word is spoken. Everything else is integration.
+          </blockquote>
+        </div>
 
-            <blockquote className="mt-6 border-l-2 border-pill pl-4 font-display text-xl leading-snug font-medium text-ink sm:text-2xl">
-              Light defines the story before a single word is spoken. Everything else is integration.
-            </blockquote>
-
-            <div className="mt-5 grid gap-4 text-sm leading-relaxed text-muted sm:grid-cols-2 sm:text-base">
-              <p>
-                I&apos;m <strong className="font-medium text-ink">Alex del Pino Sempere</strong>, a 3D Animation & VFX Generalist finishing my degree at La Salle Ramon Llull University in Barcelona. I bridge technical scene assembly with visual storytelling—turning raw 3D renders into cohesive, atmospheric shots.
-              </p>
-              <p>
-                Whether crafting colorscripts and leading lighting direction on shortfilms like <em className="text-ink">Afloat</em>, or dialing in fluid FX and Nuke composites, I thrive across Maya, Houdini/Solaris, Blender, and Nuke. Open to junior/mid roles and creative collaborations.
-              </p>
+        {/* Contenidor únic integrat: Retrat + Bio + Timeline horitzontal interactiva */}
+        <div className="mt-10 border border-line bg-surface">
+          <div className="grid lg:grid-cols-12">
+            {/* Retrat integrat sense etiquetes sobreposades */}
+            <div className="relative aspect-[4/4] overflow-hidden border-b border-line bg-bg-deep sm:aspect-[16/10] lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
+              <img
+                src="/images/me.png"
+                alt="Alex del Pino Sempere"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.02]"
+              />
             </div>
 
-            {/* Recorregut compacte en 2 columnes */}
-            <div className="mt-7 border-t border-line pt-5">
-              <p className="mb-3 text-xs tracking-widest text-muted uppercase">Background & Milestones</p>
-              <ol className="grid gap-3 sm:grid-cols-2">
-                {[
-                  ["2020–22", "Technological Bachelor at Gresol International American School."],
-                  ["2023", "Started Degree in Animation & VFX at La Salle Ramon Llull University."],
-                  ["2024–25", "FX simulations, scene assembly, lighting & Nuke compositing across shorts."],
-                  ["2025–26", "Project Coordinator & Lead Lighting Artist on Afloat shortfilm."],
-                ].map(([year, line]) => (
-                  <li
-                    key={year}
-                    className="border border-line bg-surface/50 p-3 text-xs leading-relaxed transition-colors duration-200 hover:border-ink hover:bg-surface"
-                  >
-                    <span className="inline-block bg-pill/85 px-1.5 py-0.5 font-medium tabular-nums text-pill-ink">
-                      {year}
-                    </span>
-                    <p className="mt-1.5 text-ink">{line}</p>
-                  </li>
-                ))}
-              </ol>
+            {/* Bio i dades en un flux continu */}
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8 lg:p-10">
+              <div className="space-y-4 text-base leading-relaxed text-muted">
+                <p>
+                  I&apos;m <strong className="font-medium text-ink">Alex del Pino Sempere</strong>, a
+                  3D Animation & VFX Generalist based in Barcelona, finishing my degree at La Salle
+                  Ramon Llull University. My work focuses on cinematic lighting, compositing, and
+                  look development—bridging technical scene assembly with visual storytelling.
+                </p>
+                <p>
+                  From building colorscripts and leading lighting direction on shortfilms like{" "}
+                  <em className="text-ink">Afloat</em> to crafting fluid FX simulations and final
+                  Nuke composites, I enjoy taking raw 3D renders and shaping them into cohesive,
+                  atmospheric frames across Maya, Houdini/Solaris, Blender, and Nuke.
+                </p>
+              </div>
+
+              <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
+                <div>
+                  <dt className="text-[11px] tracking-widest text-muted uppercase">Focus</dt>
+                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
+                    Lighting & Comp
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] tracking-widest text-muted uppercase">Base</dt>
+                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
+                    Barcelona
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] tracking-widest text-muted uppercase">Education</dt>
+                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
+                    La Salle
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          {/* Timeline horitzontal interactiva integrada dins del mateix bloc */}
+          <div className="border-t border-line bg-bg/50 p-6 sm:p-8 lg:px-10">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs tracking-widest text-muted uppercase">
+                Interactive Timeline — Click any milestone
+              </p>
+              <span className="text-xs text-muted tabular-nums">
+                0{activeStep + 1} / 0{milestones.length}
+              </span>
+            </div>
+
+            {/* Pista horitzontal amb nodes clicables */}
+            <div className="relative mt-6">
+              <div
+                className="absolute top-3.5 right-6 left-6 hidden h-px bg-line sm:block"
+                aria-hidden="true"
+              />
+              <div
+                style={{
+                  width: `${(activeStep / (milestones.length - 1)) * 100}%`,
+                }}
+                className="absolute top-3.5 left-6 hidden h-0.5 max-w-[calc(100%-3rem)] bg-pill transition-all duration-500 ease-out sm:block"
+                aria-hidden="true"
+              />
+
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {milestones.map((item, idx) => {
+                  const isActive = idx === activeStep;
+                  const isPassed = idx <= activeStep;
+                  return (
+                    <button
+                      key={item.year}
+                      type="button"
+                      onClick={() => setActiveStep(idx)}
+                      onMouseEnter={() => setActiveStep(idx)}
+                      className="group relative z-10 flex cursor-pointer flex-col items-start text-left focus:outline-none"
+                    >
+                      <span
+                        className={`inline-flex items-center gap-2 border px-2.5 py-1 text-xs font-medium tabular-nums transition-all duration-300 ${
+                          isActive
+                            ? "border-pill bg-pill text-pill-ink shadow-2xs"
+                            : isPassed
+                              ? "border-ink bg-surface text-ink"
+                              : "border-line bg-bg text-muted group-hover:border-ink group-hover:text-ink"
+                        }`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                            isActive ? "bg-pill-ink" : isPassed ? "bg-ink" : "bg-line"
+                          }`}
+                        />
+                        {item.year}
+                      </span>
+                      <span
+                        className={`mt-2.5 font-display text-base font-medium transition-colors duration-200 ${
+                          isActive ? "text-ink" : "text-muted group-hover:text-ink"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                      <span className="mt-0.5 text-xs text-muted">{item.place}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Panell de detall dinàmic de l'etapa seleccionada */}
+            <div
+              key={currentMilestone.year}
+              className="rise mt-6 flex flex-col justify-between gap-3 border-t border-line pt-5 sm:flex-row sm:items-center"
+            >
+              <div>
+                <p className="text-xs tracking-widest text-accent uppercase">
+                  {currentMilestone.year} · {currentMilestone.place}
+                </p>
+                <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink sm:text-base">
+                  {currentMilestone.summary}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveStep((prev) => (prev - 1 + milestones.length) % milestones.length)
+                  }
+                  aria-label="Previous milestone"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveStep((prev) => (prev + 1) % milestones.length)}
+                  aria-label="Next milestone"
+                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
+                >
+                  →
+                </button>
+              </div>
             </div>
           </div>
         </div>
