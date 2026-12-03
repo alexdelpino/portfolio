@@ -656,7 +656,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             </div>
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Centered infinite showcase. The active project takes center stage with its breakdown—hover over it to pause, or click any card to explore.
+            Centered infinite showcase. The active project takes center stage in widescreen format—hover over it to pause, or click any card to explore.
           </p>
         </div>
 
@@ -741,7 +741,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             onMouseDown={handlePointerDown}
             onMouseMove={handlePointerMove}
             onMouseUp={handlePointerUp}
-            className="relative mt-10 h-[31.5rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[35.5rem]"
+            className="relative mt-10 h-[31rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[34rem]"
           >
             {visible.map((project, index) => {
               const offset = getCircularOffset(index, safeActiveIndex, total);
@@ -749,9 +749,9 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
-              // Més separació entre la targeta central i les laterals perquè no quedin enganxades
-              const translatePercent = offset * 108;
-              const scale = isCenter ? 1 : isImmediateSide ? 0.84 : 0.72;
+              // Separació àmplia perquè la targeta central horitzontal no toqui les laterals
+              const translatePercent = offset === 0 ? 0 : offset * 145;
+              const scale = isCenter ? 1 : isImmediateSide ? 0.85 : 0.72;
               const opacity = isCenter ? 1 : isImmediateSide ? 0.68 : isVisibleSlot ? 0.22 : 0;
               const zIndex = isCenter ? 30 : isImmediateSide ? 20 : 10;
 
@@ -771,7 +771,11 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     zIndex,
                     pointerEvents: isVisibleSlot ? "auto" : "none",
                   }}
-                  className="group absolute top-0 left-1/2 w-[82vw] max-w-[27rem] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[25rem] md:w-[27rem]"
+                  className={`group absolute top-0 left-1/2 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isCenter
+                      ? "w-[88vw] max-w-[35rem] sm:w-[33rem] md:w-[36rem]"
+                      : "w-[74vw] max-w-[21rem] sm:w-[19rem] md:w-[21rem]"
+                  }`}
                 >
                   <div
                     role="button"
@@ -796,11 +800,12 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     }}
                     className="w-full cursor-pointer text-left"
                   >
+                    {/* Targeta central horitzontal (4:3) i targetes laterals verticals (3:4) */}
                     <div
-                      className={`relative aspect-[4/4.3] overflow-hidden border bg-ink transition-all duration-500 ${
+                      className={`relative overflow-hidden border bg-ink transition-all duration-700 ${
                         isCenter
-                          ? "border-ink shadow-xl"
-                          : "border-line shadow-sm group-hover:border-ink"
+                          ? "aspect-[4/3] border-ink shadow-xl"
+                          : "aspect-[3/4] border-line shadow-sm group-hover:border-ink"
                       }`}
                     >
                       <Cover project={project} isActive={isCenter} />
@@ -811,10 +816,16 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                         </span>
                       ) : null}
 
-                      {/* Botó View Project més avall (sota la barra de color) perquè no col·lisioni */}
+                      {/* Botó View Project amb el color dinàmic de la foto en hover */}
                       {isCenter ? (
                         <div className="pointer-events-none absolute top-[48%] left-5 z-20 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6">
-                          <span className="inline-flex items-center gap-2 border border-surface/35 bg-ink/85 px-3.5 py-1.5 text-xs font-medium tracking-widest text-surface uppercase shadow-lg backdrop-blur-md transition-colors duration-200 group-hover:border-pill group-hover:bg-pill group-hover:text-pill-ink">
+                          <span
+                            style={{
+                              backgroundColor: project.accentColor,
+                              borderColor: project.accentColor,
+                            }}
+                            className="inline-flex items-center gap-2 border px-3.5 py-1.5 text-xs font-medium tracking-widest text-ink uppercase shadow-lg transition-transform duration-200 group-hover:scale-105"
+                          >
                             <span>View Project</span>
                             <span>→</span>
                           </span>
