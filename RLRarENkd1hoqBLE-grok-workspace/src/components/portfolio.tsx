@@ -282,7 +282,7 @@ function Cover({ id }: { id: string }) {
         <img
           src="/images/afloat.png"
           alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-[4px]"
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
         <div className="absolute inset-0 bg-surface/75" />
 
@@ -305,7 +305,7 @@ function Cover({ id }: { id: string }) {
         <img
           src="/images/valsNocturn.png"
           alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2px]"
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
         <div className="absolute inset-0 bg-surface/75" />
 
@@ -328,7 +328,7 @@ function Cover({ id }: { id: string }) {
         <img
           src="/images/destiFinal.png"
           alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2px]"
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
         <div className="absolute inset-0 bg-surface/75" />
 
@@ -351,7 +351,7 @@ function Cover({ id }: { id: string }) {
         <img
           src="/images/bipBobSplash.png"
           alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
         <div className="absolute inset-0 bg-surface/75" />
 
@@ -374,7 +374,7 @@ function Cover({ id }: { id: string }) {
         <img
           src="/images/aticInteriorLighting.png"
           alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
         <div className="absolute inset-0 bg-surface/75" />
 
@@ -397,7 +397,7 @@ function Cover({ id }: { id: string }) {
         <img
           src="/images/lightingMatchMovie.png"
           alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-sm"
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
         <div className="absolute inset-0 bg-surface/75" />
 
