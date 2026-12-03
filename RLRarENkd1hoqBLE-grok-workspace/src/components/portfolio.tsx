@@ -509,7 +509,7 @@ function Cover({ project, isActive }: { project: Project; isActive: boolean }) {
   if (!project.image) return <MinimalPlaceholder label={project.title} />;
 
   return (
-    <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
+    <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-4 sm:p-6">
       <img
         src={project.image}
         alt=""
@@ -526,19 +526,19 @@ function Cover({ project, isActive }: { project: Project; isActive: boolean }) {
         }`}
       />
 
-      <div className="relative z-10 text-xs leading-snug tracking-widest text-surface/95 uppercase">
+      <div className="relative z-10 text-[10px] sm:text-xs leading-snug tracking-widest text-surface/95 uppercase">
         <span>{roleMap[project.id] ?? project.role}</span>
       </div>
 
       <div
         className={`relative z-10 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-          isActive ? "-translate-y-32 sm:-translate-y-36" : "translate-y-0"
+          isActive ? "-translate-y-24 sm:-translate-y-36" : "translate-y-0"
         }`}
       >
-        <p className="font-display text-3xl leading-none text-surface sm:text-4xl">{project.title}</p>
+        <p className="font-display text-2xl leading-none text-surface sm:text-4xl">{project.title}</p>
         <div
           style={{ backgroundColor: project.accentColor }}
-          className={`mt-3 h-1.5 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+          className={`mt-2 sm:mt-3 h-1.5 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
             isActive ? "w-24 opacity-95" : "w-10 opacity-75"
           }`}
         />
@@ -644,11 +644,11 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         setIsCenterHovered(false);
         dragStartX.current = null;
       }}
-      className="overflow-hidden border-t border-line py-8 sm:py-12"
+      className="overflow-hidden border-t border-line py-6 sm:py-10"
     >
       <RevealOnScroll className={wrap}>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="toolbar" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
+          <div role="toolbar" aria-label="Filter projects by category" className="flex flex-wrap gap-2 overflow-x-auto pb-2 sm:pb-0">
             {filters.map((item) => {
               const count =
                 item === "All" ? projects.length : projects.filter((project) => project.category === item).length;
@@ -659,7 +659,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleFilterChange(item)}
-                  className={`inline-flex min-h-11 cursor-pointer items-center gap-2 border px-3.5 text-sm transition-all duration-200 ease-out active:scale-[0.96] ${
+                  className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 border px-3 text-xs sm:text-sm transition-all duration-200 ease-out active:scale-[0.96] ${
                     active
                       ? "border-pill bg-pill text-pill-ink shadow-2xs"
                       : "border-line bg-transparent text-ink hover:-translate-y-0.5 hover:border-ink"
@@ -682,7 +682,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                   type="button"
                   onClick={() => stepCarousel(-1)}
                   aria-label="Previous project"
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
+                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
                 >
                   ←
                 </button>
@@ -690,7 +690,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                   type="button"
                   onClick={() => stepCarousel(1)}
                   aria-label="Next project"
-                  className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
+                  className="inline-flex h-9 w-9 sm:h-10 sm:w-10 cursor-pointer items-center justify-center border border-line bg-bg text-ink transition-all duration-200 hover:border-ink hover:bg-ink hover:text-surface active:scale-95"
                 >
                   →
                 </button>
@@ -701,21 +701,21 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
       </RevealOnScroll>
 
       {total === 0 ? (
-        <div className={`${wrap} rise mt-10`}>
-          <div className="flex min-h-[22rem] flex-col items-center justify-center border border-line bg-bg-deep/70 p-8 text-center sm:p-12">
+        <div className={`${wrap} rise mt-6`}>
+          <div className="flex min-h-[18rem] flex-col items-center justify-center border border-line bg-bg-deep/70 p-6 text-center sm:p-10">
             <span className="inline-block bg-pill px-2.5 py-1 text-xs font-medium tracking-widest text-pill-ink uppercase">
               {filter}
             </span>
-            <h3 className="mt-5 font-display text-3xl font-medium text-ink sm:text-4xl">
+            <h3 className="mt-4 font-display text-2xl font-medium text-ink sm:text-3xl">
               Still work in progress.
             </h3>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+            <p className="mt-2 max-w-md text-xs sm:text-sm leading-relaxed text-muted">
               New {filter.toLowerCase()} pieces and breakdowns are currently in production and will be added to the archive soon.
             </p>
             <button
               type="button"
               onClick={() => handleFilterChange("All")}
-              className="group mt-7 inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
+              className="group mt-5 inline-flex min-h-10 cursor-pointer items-center gap-2 bg-ink px-4 text-xs sm:text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
             >
               <span>View all pieces</span>
               <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
@@ -728,7 +728,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             onMouseDown={handlePointerDown}
             onMouseMove={handlePointerMove}
             onMouseUp={handlePointerUp}
-            className="relative mt-8 h-[30rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[34rem]"
+            className="relative mt-4 h-[24rem] sm:mt-6 sm:h-[28rem] w-full cursor-grab select-none overflow-hidden active:cursor-grabbing"
           >
             {visible.map((project, index) => {
               const offset = getCircularOffset(index, safeActiveIndex, total);
@@ -736,19 +736,20 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
+              // En mòbils reduïm proporcionalment l'offset horitzontal per evitar que surtin de pantalla
               const translatePercent =
                 offset === 0
                   ? 0
                   : offset > 0
                     ? offset === 1
-                      ? 136
-                      : 198
+                      ? 75 // Reduït per a mòbils, s'ajustarà amb media queries o escala
+                      : 140
                     : offset === -1
-                      ? -136
-                      : -198;
+                      ? -75
+                      : -140;
 
-              const scale = isCenter ? 1 : isImmediateSide ? 0.84 : 0.78;
-              const opacity = isCenter ? 1 : isImmediateSide ? 0.85 : isVisibleSlot ? 0.45 : 0;
+              const scale = isCenter ? 1 : isImmediateSide ? 0.78 : 0.65;
+              const opacity = isCenter ? 1 : isImmediateSide ? 0.8 : isVisibleSlot ? 0.35 : 0;
               const zIndex = isCenter ? 30 : isImmediateSide ? 20 : 10;
 
               return (
@@ -762,15 +763,15 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     if (isCenter) setIsCenterHovered(false);
                   }}
                   style={{
-                    transform: `translate3d(calc(-50% + ${translatePercent}%), -50%, 0) scale(${scale})`,
+                    transform: `translate3d(calc(-50% + ${translatePercent * 1.2}%), -50%, 0) scale(${scale})`,
                     opacity,
                     zIndex,
                     pointerEvents: isVisibleSlot ? "auto" : "none",
                   }}
                   className={`group absolute top-1/2 left-1/2 origin-center transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                     isCenter
-                      ? "w-[88vw] max-w-[34rem] sm:w-[32rem] md:w-[36rem]"
-                      : "w-[72vw] max-w-[18rem] sm:w-[16rem] md:w-[18rem]"
+                      ? "w-[82vw] max-w-[30rem] sm:w-[32rem] md:w-[34rem]"
+                      : "w-[65vw] max-w-[15rem] sm:w-[16rem] md:w-[17rem]"
                   }`}
                 >
                   <div
@@ -806,19 +807,19 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                       <Cover project={project} isActive={isCenter} />
 
                       {!isCenter && isImmediateSide ? (
-                        <span className="absolute top-4 right-4 z-25 bg-ink/80 px-2.5 py-1 text-[11px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:opacity-100">
+                        <span className="absolute top-3 right-3 z-25 bg-ink/80 px-2 py-0.5 text-[10px] tracking-widest text-surface uppercase opacity-0 backdrop-blur-xs transition-opacity duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:opacity-100">
                           {offset < 0 ? "← Focus" : "Focus →"}
                         </span>
                       ) : null}
 
                       {isCenter ? (
-                        <div className="pointer-events-none absolute top-[48%] left-5 z-25 translate-y-2 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6">
+                        <div className="pointer-events-none absolute top-[48%] left-4 sm:left-6 z-25 translate-y-2 opacity-0 transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
                           <span
                             style={{
                               backgroundColor: project.accentColor,
                               borderColor: project.accentColor,
                             }}
-                            className="inline-flex items-center gap-2 border px-3.5 py-1.5 text-xs font-medium tracking-widest text-ink uppercase shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
+                            className="inline-flex items-center gap-1.5 border px-3 py-1 text-[11px] sm:text-xs font-medium tracking-widest text-ink uppercase shadow-lg transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105"
                           >
                             <span>View Project</span>
                             <span>→</span>
@@ -827,32 +828,32 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                       ) : null}
 
                       <div
-                        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] sm:p-5 ${
+                        className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-ink/95 p-3 sm:p-4 text-[11px] sm:text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                           isCenter ? "translate-y-0" : "translate-y-full"
                         }`}
                       >
                         <span
                           style={{ color: project.accentColor }}
-                          className="mb-1 block text-[11px] tracking-widest uppercase"
+                          className="mb-1 block text-[10px] sm:text-[11px] tracking-widest uppercase"
                         >
                           {project.role}
                         </span>
-                        <p className="line-clamp-3">{project.blurb}</p>
+                        <p className="line-clamp-2 sm:line-clamp-3">{project.blurb}</p>
                       </div>
                     </div>
 
                     <div
-                      className={`absolute inset-x-0 top-full mt-3 transition-opacity duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                      className={`absolute inset-x-0 top-full mt-2 sm:mt-3 transition-opacity duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                         isCenter ? "opacity-100" : "pointer-events-none opacity-0"
                       }`}
                     >
-                      <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="font-display text-2xl font-medium text-accent transition-colors duration-300">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h3 className="font-display text-xl sm:text-2xl font-medium text-accent transition-colors duration-300">
                           {project.title}
                         </h3>
-                        <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
+                        <span className="shrink-0 text-[11px] sm:text-xs text-muted tabular-nums">{project.year}</span>
                       </div>
-                      <p className="mt-1 text-xs tracking-wide text-muted">
+                      <p className="mt-0.5 text-[11px] sm:text-xs tracking-wide text-muted">
                         {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
                       </p>
                     </div>
@@ -862,8 +863,8 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             })}
           </div>
 
-          <div className={`${wrap} mt-12 flex items-center justify-between`}>
-            <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
+          <div className={`${wrap} mt-8 sm:mt-12 flex items-center justify-between`}>
+            <div className="flex items-center gap-1.5 sm:gap-2" role="tablist" aria-label="Select project slide">
               {visible.map((project, index) => {
                 const active = index === safeActiveIndex;
                 return (
@@ -874,14 +875,14 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     aria-selected={active}
                     aria-label={`Center ${project.title}`}
                     onClick={() => handleSelectIndex(index)}
-                    className={`h-2 cursor-pointer transition-all duration-300 ${
-                      active ? "w-10 bg-pill" : "w-2 bg-line hover:bg-muted"
+                    className={`h-1.5 sm:h-2 cursor-pointer transition-all duration-300 ${
+                      active ? "w-8 sm:w-10 bg-pill" : "w-1.5 sm:w-2 bg-line hover:bg-muted"
                     }`}
                   />
                 );
               })}
             </div>
-            <div className="flex items-center gap-2 text-xs tracking-widest text-muted uppercase">
+            <div className="flex items-center gap-2 text-[11px] sm:text-xs tracking-widest text-muted uppercase">
               <span
                 className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
                   isAutoPlaying ? "animate-pulse bg-pill" : "bg-muted/50"
@@ -909,45 +910,45 @@ function ProjectDetail({
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <section className="rise py-12 sm:py-20">
+    <section className="rise py-10 sm:py-16">
       <div className={wrap}>
         <button
           type="button"
           onClick={onBack}
-          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 border border-ink px-4 text-sm transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
+          className="group inline-flex min-h-10 cursor-pointer items-center gap-2 border border-ink px-4 text-sm transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
         >
           <span className="transition-transform duration-200 group-hover:-translate-x-1">←</span>
           <span>Back to Work</span>
         </button>
 
-        <div className="mt-8 border-b border-line pb-8">
+        <div className="mt-6 border-b border-line pb-6">
           <p className="text-xs tracking-widest text-muted uppercase">
             {project.category} — {project.client} — {project.year}
           </p>
-          <h1 className="mt-4 font-display text-5xl leading-none font-medium sm:text-7xl">
+          <h1 className="mt-3 font-display text-4xl leading-none font-medium sm:text-6xl">
             {project.title}
           </h1>
-          <p className="mt-4 inline-block bg-pill px-2.5 py-1 text-xs font-medium tracking-widest text-pill-ink uppercase">
+          <p className="mt-3 inline-block bg-pill px-2.5 py-1 text-xs font-medium tracking-widest text-pill-ink uppercase">
             {project.role}
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden border border-line bg-ink shadow-sm">
+        <div className="mt-8 overflow-hidden border border-line bg-ink shadow-sm">
           {project.image ? (
             <img
               src={project.image}
               alt={project.title}
-              className="max-h-[75vh] w-full object-cover"
+              className="max-h-[65vh] w-full object-cover"
             />
           ) : (
             <MinimalPlaceholder label={project.title} />
           )}
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-12">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="text-xs tracking-widest text-muted uppercase">Overview & Software</h2>
-            <dl className="mt-4 space-y-4 border-t border-line pt-4 text-sm">
+            <dl className="mt-3 space-y-3 border-t border-line pt-3 text-sm">
               <div className="grid grid-cols-[6rem_1fr] gap-2">
                 <dt className="text-muted">Timeline</dt>
                 <dd>{project.year}</dd>
@@ -961,11 +962,11 @@ function ProjectDetail({
                 <dd>{project.category}</dd>
               </div>
             </dl>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {project.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="border border-line bg-surface px-3 py-1 text-xs tracking-wider text-ink uppercase transition-colors duration-200 hover:border-ink"
+                  className="border border-line bg-surface px-2.5 py-1 text-xs tracking-wider text-ink uppercase transition-colors duration-200 hover:border-ink"
                 >
                   {tool}
                 </span>
@@ -975,10 +976,10 @@ function ProjectDetail({
 
           <div className="lg:col-span-8">
             <h2 className="text-xs tracking-widest text-muted uppercase">Process & Breakdown</h2>
-            <p className="mt-4 text-lg leading-relaxed text-ink">{project.blurb}</p>
-            <ul className="mt-8 space-y-4 border-t border-line pt-6">
+            <p className="mt-3 text-base sm:text-lg leading-relaxed text-ink">{project.blurb}</p>
+            <ul className="mt-6 space-y-3 border-t border-line pt-5">
               {project.details.map((detail, idx) => (
-                <li key={idx} className="grid grid-cols-[2rem_1fr] gap-3 text-base leading-relaxed text-muted">
+                <li key={idx} className="grid grid-cols-[2rem_1fr] gap-3 text-sm sm:text-base leading-relaxed text-muted">
                   <span className="font-display text-sm tabular-nums text-ink">0{idx + 1}</span>
                   <span>{detail}</span>
                 </li>
@@ -987,10 +988,10 @@ function ProjectDetail({
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
           <div>
             <p className="text-xs tracking-widest text-muted uppercase">Next Project</p>
-            <p className="mt-1 font-display text-2xl font-medium">{nextProject.title}</p>
+            <p className="mt-1 font-display text-xl sm:text-2xl font-medium">{nextProject.title}</p>
           </div>
           <button
             type="button"
@@ -998,7 +999,7 @@ function ProjectDetail({
               onSelectProject(nextProject);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="group inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
+            className="group inline-flex min-h-10 cursor-pointer items-center gap-2 bg-ink px-4 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
           >
             <span>View {nextProject.title}</span>
             <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
@@ -1014,23 +1015,24 @@ function About() {
   const currentMilestone = milestones[activeStep];
 
   return (
-    <section id="about" className="bg-bg-deep py-16 sm:py-24">
+    <section id="about" className="bg-bg-deep py-10 sm:py-16">
       <RevealOnScroll className={wrap}>
-        <div className="grid items-end gap-6 md:grid-cols-12">
+        <div className="grid items-end gap-4 md:grid-cols-12">
           <div className="md:col-span-7">
             <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
-            <div className="mt-3">
+            <div className="mt-2">
               <SiteTitle as="h2" lines={["Shaping light,", "atmosphere", "& mood."]} />
             </div>
           </div>
-          <blockquote className="border-l-2 border-pill pl-4 font-display text-xl leading-snug font-medium text-ink md:col-span-5 md:text-2xl">
+          <blockquote className="border-l-2 border-pill pl-4 font-display text-lg sm:text-xl leading-snug font-medium text-ink md:col-span-5">
             Light defines the story before a single word is spoken. Everything else is integration.
           </blockquote>
         </div>
 
-        <div className="mt-10 border border-line bg-surface">
+        {/* Targeta compactada per encabir-se en una pantalla d'ordinador */}
+        <div className="mt-6 border border-line bg-surface">
           <div className="grid lg:grid-cols-12">
-            <div className="relative aspect-[4/4] overflow-hidden border-b border-line bg-bg-deep sm:aspect-[16/10] lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
+            <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-deep sm:aspect-[16/9] lg:col-span-4 lg:aspect-auto lg:border-r lg:border-b-0">
               <img
                 src="/images/me.png"
                 alt="Alex del Pino Sempere"
@@ -1038,8 +1040,8 @@ function About() {
               />
             </div>
 
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-8 lg:p-10">
-              <div className="space-y-4 text-base leading-relaxed text-muted">
+            <div className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-8 lg:p-8">
+              <div className="space-y-3 text-sm sm:text-base leading-relaxed text-muted">
                 <p>
                   I&apos;m <strong className="font-medium text-ink">Alex del Pino Sempere</strong>, a
                   3D Animation & VFX Generalist based in Barcelona, finishing my degree at La Salle
@@ -1054,22 +1056,22 @@ function About() {
                 </p>
               </div>
 
-              <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
+              <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-4">
                 <div>
-                  <dt className="text-[11px] tracking-widest text-muted uppercase">Focus</dt>
-                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
+                  <dt className="text-[10px] sm:text-[11px] tracking-widest text-muted uppercase">Focus</dt>
+                  <dd className="mt-0.5 font-display text-base sm:text-lg font-medium text-ink">
                     Lighting & Comp
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] tracking-widest text-muted uppercase">Base</dt>
-                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
+                  <dt className="text-[10px] sm:text-[11px] tracking-widest text-muted uppercase">Base</dt>
+                  <dd className="mt-0.5 font-display text-base sm:text-lg font-medium text-ink">
                     Barcelona
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] tracking-widest text-muted uppercase">Education</dt>
-                  <dd className="mt-1 font-display text-lg font-medium text-ink sm:text-xl">
+                  <dt className="text-[10px] sm:text-[11px] tracking-widest text-muted uppercase">Education</dt>
+                  <dd className="mt-0.5 font-display text-base sm:text-lg font-medium text-ink">
                     La Salle
                   </dd>
                 </div>
@@ -1077,7 +1079,7 @@ function About() {
             </div>
           </div>
 
-          <div className="border-t border-line bg-bg/50 p-6 sm:p-8 lg:px-10">
+          <div className="border-t border-line bg-bg/50 p-5 sm:p-6 lg:px-8">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-xs tracking-widest text-muted uppercase">
                 Interactive Timeline — Click any milestone
@@ -1087,7 +1089,7 @@ function About() {
               </span>
             </div>
 
-            <div className="relative mt-6">
+            <div className="relative mt-4">
               <div
                 className="absolute top-3.5 right-6 left-6 hidden h-px bg-line sm:block"
                 aria-hidden="true"
@@ -1100,7 +1102,7 @@ function About() {
                 aria-hidden="true"
               />
 
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {milestones.map((item, idx) => {
                   const isActive = idx === activeStep;
                   const isPassed = idx <= activeStep;
@@ -1113,7 +1115,7 @@ function About() {
                       className="group relative z-10 flex cursor-pointer flex-col items-start text-left focus:outline-none"
                     >
                       <span
-                        className={`inline-flex items-center gap-2 border px-2.5 py-1 text-xs font-medium tabular-nums transition-all duration-300 ${
+                        className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-xs font-medium tabular-nums transition-all duration-300 ${
                           isActive
                             ? "border-pill bg-pill text-pill-ink shadow-2xs"
                             : isPassed
@@ -1129,13 +1131,13 @@ function About() {
                         {item.year}
                       </span>
                       <span
-                        className={`mt-2.5 font-display text-base font-medium transition-colors duration-200 ${
+                        className={`mt-2 font-display text-sm sm:text-base font-medium transition-colors duration-200 ${
                           isActive ? "text-ink" : "text-muted group-hover:text-ink"
                         }`}
                       >
                         {item.label}
                       </span>
-                      <span className="mt-0.5 text-xs text-muted">{item.place}</span>
+                      <span className="mt-0.5 text-[11px] text-muted">{item.place}</span>
                     </button>
                   );
                 })}
@@ -1144,13 +1146,13 @@ function About() {
 
             <div
               key={currentMilestone.year}
-              className="rise mt-6 flex flex-col justify-between gap-3 border-t border-line pt-5 sm:flex-row sm:items-center"
+              className="rise mt-5 flex flex-col justify-between gap-3 border-t border-line pt-4 sm:flex-row sm:items-center"
             >
               <div>
                 <p className="text-xs tracking-widest text-accent uppercase">
                   {currentMilestone.year} · {currentMilestone.place}
                 </p>
-                <p className="mt-1 max-w-3xl text-sm leading-relaxed text-ink sm:text-base">
+                <p className="mt-0.5 max-w-3xl text-xs sm:text-sm leading-relaxed text-ink">
                   {currentMilestone.summary}
                 </p>
               </div>
@@ -1161,7 +1163,7 @@ function About() {
                     setActiveStep((prev) => (prev - 1 + milestones.length) % milestones.length)
                   }
                   aria-label="Previous milestone"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
                 >
                   ←
                 </button>
@@ -1169,7 +1171,7 @@ function About() {
                   type="button"
                   onClick={() => setActiveStep((prev) => (prev + 1) % milestones.length)}
                   aria-label="Next milestone"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-line bg-surface text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-surface"
                 >
                   →
                 </button>
@@ -1184,10 +1186,10 @@ function About() {
 
 function Skills() {
   return (
-    <section id="skills" className="py-16 sm:py-24">
+    <section id="skills" className="py-12 sm:py-20">
       <RevealOnScroll className={wrap}>
         <p className="text-xs tracking-widest text-muted uppercase">03 — Skills</p>
-        <div className="mt-4 grid items-end gap-8 md:grid-cols-12">
+        <div className="mt-3 grid items-end gap-6 md:grid-cols-12">
           <div className="md:col-span-7">
             <SiteTitle as="h2" lines={["Pipeline,", "software", "& craft."]} />
           </div>
@@ -1195,7 +1197,7 @@ function Skills() {
             Core disciplines, production software, and languages I work with across 3D animation, lighting, and VFX pipelines.
           </p>
         </div>
-        <div className="mt-12 grid gap-12 md:grid-cols-3">
+        <div className="mt-10 grid gap-8 md:grid-cols-3">
           {skillGroups.map((group) => (
             <div key={group.title}>
               <h3 className="border-b border-ink pb-3 font-display text-xl font-medium">{group.title}</h3>
@@ -1203,7 +1205,7 @@ function Skills() {
                 {group.items.map((item, index) => (
                   <li
                     key={item.name}
-                    className="group border-b border-line py-3.5 transition-colors duration-200 hover:border-ink"
+                    className="group border-b border-line py-3 transition-colors duration-200 hover:border-ink"
                   >
                     <div className="flex items-baseline gap-3">
                       <span className="w-6 shrink-0 text-xs text-muted tabular-nums transition-colors duration-200 group-hover:text-accent">
@@ -1259,23 +1261,23 @@ function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-bg-deep py-16 sm:py-24">
+    <section id="contact" className="bg-bg-deep py-12 sm:py-20">
       <RevealOnScroll className={wrap}>
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs tracking-widest text-muted uppercase">04 — Contact</p>
-            <div className="mt-4">
+            <div className="mt-3">
               <SiteTitle as="h2" lines={["Let's", "create", "together."]} />
             </div>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
+            <p className="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-muted">
               Available for lighting, compositing, and 3D/VFX generalist opportunities. Fill out the form to open a pre-addressed Gmail draft directly.
             </p>
-            <dl className="mt-8 space-y-4 text-sm">
-              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+            <dl className="mt-6 space-y-3 text-sm">
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-3">
                 <dt className="text-muted">Location</dt>
                 <dd>Barcelona, Spain (Remote / On-site)</dd>
               </div>
-              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-3">
                 <dt className="text-muted">Email</dt>
                 <dd>
                   <a
@@ -1288,7 +1290,7 @@ function Contact() {
                   </a>
                 </dd>
               </div>
-              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
+              <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-3">
                 <dt className="text-muted">Profiles</dt>
                 <dd className="flex gap-4">
                   <a
@@ -1314,21 +1316,21 @@ function Contact() {
 
           <div className="border border-line bg-surface p-5 shadow-2xs sm:p-8 lg:col-span-7">
             {sent ? (
-              <div role="status" className="rise flex min-h-80 flex-col justify-between">
+              <div role="status" className="rise flex min-h-72 flex-col justify-between">
                 <div>
                   <p className="text-xs tracking-widest text-muted uppercase">Gmail Compose Opened</p>
-                  <h3 className="mt-4 font-display text-4xl leading-none font-medium">Ready to send, {sent.name}.</h3>
-                  <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+                  <h3 className="mt-3 font-display text-3xl sm:text-4xl leading-none font-medium">Ready to send, {sent.name}.</h3>
+                  <p className="mt-3 max-w-md text-xs sm:text-sm leading-relaxed text-muted">
                     A new Gmail tab has been opened with your {sent.intent.toLowerCase()} message pre-filled for{" "}
                     <span className="font-medium text-ink">aldepix.art@gmail.com</span>. If your browser blocked the pop-up, you can open it below.
                   </p>
                 </div>
-                <div className="mt-8 flex flex-wrap gap-3">
+                <div className="mt-6 flex flex-wrap gap-3">
                   <a
                     href={sent.gmailUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink"
+                    className="inline-flex min-h-10 items-center gap-2 bg-ink px-4 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink"
                   >
                     <span>Open Gmail again</span>
                     <span>↗</span>
@@ -1339,15 +1341,15 @@ function Contact() {
                       setSent(null);
                       setMessage("");
                     }}
-                    className="inline-flex min-h-11 cursor-pointer items-center border border-ink px-5 text-sm text-ink transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
+                    className="inline-flex min-h-10 cursor-pointer items-center border border-ink px-4 text-sm text-ink transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
                   >
                     Write another
                   </button>
                 </div>
               </div>
             ) : (
-              <form noValidate onSubmit={onSubmit} className="space-y-5">
-                <div className="grid gap-5 sm:grid-cols-2">
+              <form noValidate onSubmit={onSubmit} className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-sm">
                     <span>Name</span>
                     <input
@@ -1360,10 +1362,10 @@ function Contact() {
                       }}
                       aria-invalid={errors.name ? true : undefined}
                       aria-describedby={errors.name ? "name-error" : undefined}
-                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
+                      className="mt-1.5 min-h-10 w-full border border-line bg-bg px-3 text-sm text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                     />
                     {errors.name ? (
-                      <span id="name-error" role="alert" className="mt-2 block text-sm text-accent">
+                      <span id="name-error" role="alert" className="mt-1 block text-xs text-accent">
                         {errors.name}
                       </span>
                     ) : null}
@@ -1382,10 +1384,10 @@ function Contact() {
                       }}
                       aria-invalid={errors.email ? true : undefined}
                       aria-describedby={errors.email ? "email-error" : undefined}
-                      className="mt-2 min-h-11 w-full border border-line bg-bg px-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
+                      className="mt-1.5 min-h-10 w-full border border-line bg-bg px-3 text-sm text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                     />
                     {errors.email ? (
-                      <span id="email-error" role="alert" className="mt-2 block text-sm text-accent">
+                      <span id="email-error" role="alert" className="mt-1 block text-xs text-accent">
                         {errors.email}
                       </span>
                     ) : null}
@@ -1400,7 +1402,7 @@ function Contact() {
                       return (
                         <label
                           key={item}
-                          className={`inline-flex min-h-11 cursor-pointer items-center border px-3.5 text-sm transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent active:scale-[0.97] ${
+                          className={`inline-flex min-h-10 cursor-pointer items-center border px-3 text-xs sm:text-sm transition-all duration-200 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent active:scale-[0.97] ${
                             active
                               ? "border-pill bg-pill text-pill-ink shadow-2xs"
                               : "border-line hover:-translate-y-0.5 hover:border-ink"
@@ -1425,7 +1427,7 @@ function Contact() {
                   <span>Message</span>
                   <textarea
                     name="message"
-                    rows={6}
+                    rows={4}
                     value={message}
                     onChange={(event) => {
                       setMessage(event.target.value);
@@ -1433,10 +1435,10 @@ function Contact() {
                     }}
                     aria-invalid={errors.message ? true : undefined}
                     aria-describedby={errors.message ? "message-error" : undefined}
-                    className="mt-2 w-full resize-y border border-line bg-bg px-3 py-3 text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
+                    className="mt-1.5 w-full resize-y border border-line bg-bg px-3 py-2 text-sm text-ink transition-colors duration-200 focus:border-ink focus:outline-none"
                   />
                   {errors.message ? (
-                    <span id="message-error" role="alert" className="mt-2 block text-sm text-accent">
+                    <span id="message-error" role="alert" className="mt-1 block text-xs text-accent">
                       {errors.message}
                     </span>
                   ) : null}
@@ -1444,7 +1446,7 @@ function Contact() {
 
                 <button
                   type="submit"
-                  className="group inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
+                  className="group inline-flex min-h-10 cursor-pointer items-center gap-2 bg-ink px-4 text-sm text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
                 >
                   <span>Compose in Gmail</span>
                   <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -1463,12 +1465,12 @@ function Contact() {
 function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
     <footer className="border-t border-line">
-      <RevealOnScroll className={`${wrap} py-16 sm:py-20`}>
+      <RevealOnScroll className={`${wrap} py-12 sm:py-16`}>
         <SiteTitle as="h2" size="footer" lines={["Open for", "new", "projects."]} />
-        <div className="mt-12 grid gap-10 sm:grid-cols-3">
+        <div className="mt-10 grid gap-8 sm:grid-cols-3">
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Index</h3>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-3 space-y-2">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a
@@ -1484,7 +1486,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
           </div>
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Contact & Links</h3>
-            <ul className="mt-4 space-y-2 text-sm">
+            <ul className="mt-3 space-y-2 text-sm">
               <li>Alex del Pino Sempere</li>
               <li>Barcelona, Spain</li>
               <li>
@@ -1511,7 +1513,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
           </div>
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Specialization</h3>
-            <ul className="mt-4 space-y-2 text-sm text-muted">
+            <ul className="mt-3 space-y-2 text-sm text-muted">
               <li>3D VFX Generalist</li>
               <li>Lighting & Look Development</li>
               <li>Compositing & Scene Assembly</li>
@@ -1525,7 +1527,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
           <p>© 2026 Alex del Pino Sempere. All rights reserved.</p>
           <a
             href="#top"
-            className="group inline-flex min-h-11 items-center gap-1.5 transition-colors duration-200 hover:text-pill sm:min-h-0"
+            className="group inline-flex min-h-10 items-center gap-1.5 transition-colors duration-200 hover:text-pill sm:min-h-0"
           >
             <span>Back to top</span>
             <span className="transition-transform duration-200 group-hover:-translate-y-0.5">↑</span>
