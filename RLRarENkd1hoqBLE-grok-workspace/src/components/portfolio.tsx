@@ -294,12 +294,7 @@ function Cover({ id }: { id: string }) {
           <p className="font-display text-6xl leading-none sm:text-7xl">Afloat</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="relative z-10 space-y-2">
-          <div className="h-px bg-line" />
-          <div className="h-px bg-line" />
-          <div className="h-px bg-ink" />
-          <div className="h-px bg-line" />
-        </div>
+        <div />
       </div>
     );
   }
@@ -322,12 +317,7 @@ function Cover({ id }: { id: string }) {
           <p className="font-display text-6xl leading-none sm:text-7xl">El Vals Nocturn</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="relative z-10 space-y-2">
-          <div className="h-px bg-line" />
-          <div className="h-px bg-line" />
-          <div className="h-px bg-ink" />
-          <div className="h-px bg-line" />
-        </div>
+        <div />
       </div>
     );
   }
@@ -350,12 +340,7 @@ function Cover({ id }: { id: string }) {
           <p className="font-display text-6xl leading-none sm:text-7xl">El Destí Final</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="relative z-10 space-y-2">
-          <div className="h-px bg-line" />
-          <div className="h-px bg-line" />
-          <div className="h-px bg-ink" />
-          <div className="h-px bg-line" />
-        </div>
+        <div />
       </div>
     );
   }
@@ -378,12 +363,7 @@ function Cover({ id }: { id: string }) {
           <p className="font-display text-6xl leading-none sm:text-7xl">Bip Bob Splash</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="relative z-10 space-y-2">
-          <div className="h-px bg-line" />
-          <div className="h-px bg-line" />
-          <div className="h-px bg-ink" />
-          <div className="h-px bg-line" />
-        </div>
+        <div />
       </div>
     );
   }
@@ -406,12 +386,7 @@ function Cover({ id }: { id: string }) {
           <p className="font-display text-6xl leading-none sm:text-7xl">Atic Interior Lighting</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="relative z-10 space-y-2">
-          <div className="h-px bg-line" />
-          <div className="h-px bg-line" />
-          <div className="h-px bg-ink" />
-          <div className="h-px bg-line" />
-        </div>
+        <div />
       </div>
     );
   }
@@ -434,12 +409,7 @@ function Cover({ id }: { id: string }) {
           <p className="font-display text-6xl leading-none sm:text-7xl">Lighting Match Movie</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
-        <div className="relative z-10 space-y-2">
-          <div className="h-px bg-line" />
-          <div className="h-px bg-line" />
-          <div className="h-px bg-ink" />
-          <div className="h-px bg-line" />
-        </div>
+        <div />
       </div>
     );
   }
