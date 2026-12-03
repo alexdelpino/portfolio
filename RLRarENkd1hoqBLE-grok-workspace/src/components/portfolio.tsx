@@ -165,6 +165,37 @@ const skillGroups: { title: string; items: { name: string; note: string }[] }[] 
 const intents = ["Lighting / Comp", "3D Generalist", "VFX / FX", "Collaboration"] as const;
 type Intent = (typeof intents)[number];
 
+/**
+ * Component minimalista reutilitzable per quan no hi ha imatge disponible
+ */
+export function MinimalPlaceholder({ label = "Missing Render / Frame" }: { label?: string }) {
+  return (
+    <div className="flex h-full min-h-64 w-full flex-col items-center justify-center border border-line bg-bg-deep p-8 text-center">
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 36 36"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="text-muted"
+        aria-hidden="true"
+      >
+        <circle cx="18" cy="18" r="16.5" stroke="currentColor" strokeWidth="1.25" />
+        <circle cx="12.5" cy="14.5" r="1.25" fill="currentColor" />
+        <circle cx="23.5" cy="14.5" r="1.25" fill="currentColor" />
+        <path
+          d="M12.5 23.5C14 21.5 16 20.75 18 20.75C20 20.75 22 21.5 23.5 23.5"
+          stroke="currentColor"
+          strokeWidth="1.25"
+          strokeLinecap="round"
+        />
+      </svg>
+      <p className="mt-4 font-display text-lg font-medium text-ink">Nothing rendered here yet.</p>
+      <p className="mt-1 text-xs tracking-widest text-muted uppercase">{label}</p>
+    </div>
+  );
+}
+
 function SiteTitle({
   lines,
   as,
@@ -408,7 +439,7 @@ function Cover({ id }: { id: string }) {
   };
 
   const item = coverMap[id];
-  if (!item) return null;
+  if (!item) return <MinimalPlaceholder />;
 
   return (
     <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-ink p-5 sm:p-6">
@@ -504,7 +535,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     >
                       <Cover id={project.id} />
 
-                      {/* Botó amb segon estat de hover independent */}
                       <button
                         type="button"
                         onClick={(event) => {
@@ -519,7 +549,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                         </span>
                       </button>
 
-                      {/* Panell descriptiu lliscant en hover */}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden translate-y-full bg-ink/95 p-5 text-sm leading-relaxed text-surface backdrop-blur-xs transition-transform duration-300 ease-out group-hover:translate-y-0 md:block"
@@ -589,11 +618,15 @@ function ProjectDetail({
         </div>
 
         <div className="mt-10 overflow-hidden border border-line bg-ink shadow-sm">
-          <img
-            src={project.image}
-            alt={project.title}
-            className="max-h-[75vh] w-full object-cover"
-          />
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="max-h-[75vh] w-full object-cover"
+            />
+          ) : (
+            <MinimalPlaceholder label={project.title} />
+          )}
         </div>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
@@ -791,7 +824,16 @@ function Contact() {
   const [message, setMessage] = useState("");
   const [intent, setIntent] = useState<Intent>("Lighting / Comp");
   const [errors, setErrors] = useState<Errors>({});
-  const [sent, setSent] = useState<{ name: string; intent: Intent } | null>(null);
+  const [sent, setSent] = useState<{ name: string; intent: Intent; gmailUrl: string } | null>(null);
+
+  function buildGmailUrl(senderName: string, senderEmail: string, selectedIntent: Intent, bodyText: string) {
+    const to = "aldepix.art@gmail.com";
+    const subject = encodeURIComponent(`[Portfolio — ${selectedIntent}] Message from ${senderName}`);
+    const body = encodeURIComponent(
+      `Name: ${senderName}\nEmail: ${senderEmail}\nTopic: ${selectedIntent}\n\n${bodyText}`
+    );
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${subject}&body=${body}`;
+  }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -801,7 +843,10 @@ function Contact() {
     if (message.trim().length < 12) next.message = "A few more words — what do you need?";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    setSent({ name: name.trim(), intent });
+
+    const gmailUrl = buildGmailUrl(name.trim(), email.trim(), intent, message.trim());
+    window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    setSent({ name: name.trim(), intent, gmailUrl });
   }
 
   return (
@@ -814,7 +859,7 @@ function Contact() {
               <SiteTitle as="h2" lines={["Let's", "create", "together."]} />
             </div>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-              Available for lighting, compositing, and 3D/VFX generalist opportunities. Feel free to reach out for productions, reels, or collaborations.
+              Available for lighting, compositing, and 3D/VFX generalist opportunities. Fill out the form to open a pre-addressed Gmail draft directly.
             </p>
             <dl className="mt-8 space-y-4 text-sm">
               <div className="grid grid-cols-[7rem_1fr] gap-3 border-t border-line pt-4">
@@ -825,10 +870,12 @@ function Contact() {
                 <dt className="text-muted">Email</dt>
                 <dd>
                   <a
-                    href="mailto:aldepix.art@gmail.com"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=aldepix.art@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-accent transition-colors duration-200 hover:text-ink hover:underline"
                   >
-                    aldepix.art@gmail.com
+                    aldepix.art@gmail.com ↗
                   </a>
                 </dd>
               </div>
@@ -860,26 +907,34 @@ function Contact() {
             {sent ? (
               <div role="status" className="rise flex min-h-80 flex-col justify-between">
                 <div>
-                  <p className="text-xs tracking-widest text-muted uppercase">Received on this page</p>
-                  <h3 className="mt-4 font-display text-4xl leading-none font-medium">Noted, {sent.name}.</h3>
+                  <p className="text-xs tracking-widest text-muted uppercase">Gmail Compose Opened</p>
+                  <h3 className="mt-4 font-display text-4xl leading-none font-medium">Ready to send, {sent.name}.</h3>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-                    This preview keeps your {sent.intent.toLowerCase()} note in the browser only. For direct inquiries, email{" "}
-                    <a href="mailto:aldepix.art@gmail.com" className="text-accent underline">
-                      aldepix.art@gmail.com
-                    </a>
-                    .
+                    A new Gmail tab has been opened with your {sent.intent.toLowerCase()} message pre-filled for{" "}
+                    <span className="font-medium text-ink">aldepix.art@gmail.com</span>. If your browser blocked the pop-up, you can open it below.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSent(null);
-                    setMessage("");
-                  }}
-                  className="mt-8 inline-flex min-h-11 cursor-pointer items-center self-start bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
-                >
-                  Write another
-                </button>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={sent.gmailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-200 hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink"
+                  >
+                    <span>Open Gmail again</span>
+                    <span>↗</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSent(null);
+                      setMessage("");
+                    }}
+                    className="inline-flex min-h-11 cursor-pointer items-center border border-ink px-5 text-sm text-ink transition-all duration-200 hover:bg-ink hover:text-surface active:scale-[0.97]"
+                  >
+                    Write another
+                  </button>
+                </div>
               </div>
             ) : (
               <form noValidate onSubmit={onSubmit} className="space-y-5">
@@ -905,7 +960,7 @@ function Contact() {
                     ) : null}
                   </label>
                   <label className="block text-sm">
-                    <span>Email</span>
+                    <span>Your Email</span>
                     <input
                       name="email"
                       type="email"
@@ -982,8 +1037,10 @@ function Contact() {
                   type="submit"
                   className="group inline-flex min-h-11 cursor-pointer items-center gap-2 bg-ink px-5 text-sm text-surface transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink hover:shadow-sm active:translate-y-0 active:scale-[0.97]"
                 >
-                  <span>Send message</span>
-                  <span className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  <span>Compose in Gmail</span>
+                  <span className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    ↗
+                  </span>
                 </button>
               </form>
             )}
