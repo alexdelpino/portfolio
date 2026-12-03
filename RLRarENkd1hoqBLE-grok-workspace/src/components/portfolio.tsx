@@ -388,7 +388,7 @@ function Cover({ id }: { id: string }) {
           <span>View Project</span>
         </div>
         <div>
-          <p className="font-display text-6xl leading-none sm:text-7xl">LIGHTING MATCH MOVIE</p>
+          <p className="font-display text-6xl leading-none sm:text-7xl">Lighting Match Movie</p>
           <div className="mt-4 h-3 w-24 bg-pill" />
         </div>
         <div className="space-y-2">
