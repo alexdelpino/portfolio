@@ -748,33 +748,22 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
-              // Posicionament horitzontal i efecte d'escaleta vertical per als projectes secundaris
+              // Distribució totalment horitzontal:
+              // [Projecte -2 (a sota)] <- solapa 8% <- [Projecte -1 (per sobre)] <- ESPAI -> [CENTRAL] <- ESPAI -> [Projecte +1 (per sobre)] -> solapa 8% -> [Projecte +2 (a sota)]
               const translatePercent =
                 offset === 0
                   ? 0
                   : offset > 0
                     ? offset === 1
-                      ? 135
-                      : 146
+                      ? 136
+                      : 198
                     : offset === -1
-                      ? -135
-                      : -146;
+                      ? -136
+                      : -198;
 
-              // Esglaonament vertical (escaleta): els adjacents baixen/pugen lleugerament i els exteriors encara més
-              const translateYOffset =
-                offset === 0
-                  ? "-50%"
-                  : offset === 1
-                    ? "calc(-50% + 2.5rem)"
-                    : offset === -1
-                      ? "calc(-50% - 2.5rem)"
-                      : offset > 1
-                        ? "calc(-50% + 5rem)"
-                        : "calc(-50% - 5rem)";
-
-              const scale = isCenter ? 1 : isImmediateSide ? 0.82 : 0.68;
-              const opacity = isCenter ? 1 : isImmediateSide ? 0.65 : isVisibleSlot ? 0.2 : 0;
-              const zIndex = isCenter ? 30 : isImmediateSide ? 20 - Math.abs(offset) : 5;
+              const scale = isCenter ? 1 : isImmediateSide ? 0.84 : 0.78;
+              const opacity = isCenter ? 1 : isImmediateSide ? 0.85 : isVisibleSlot ? 0.45 : 0;
+              const zIndex = isCenter ? 30 : isImmediateSide ? 20 : 10;
 
               return (
                 <article
@@ -787,7 +776,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     if (isCenter) setIsCenterHovered(false);
                   }}
                   style={{
-                    transform: `translate3d(calc(-50% + ${translatePercent}%), ${translateYOffset}, 0) scale(${scale})`,
+                    transform: `translate3d(calc(-50% + ${translatePercent}%), -50%, 0) scale(${scale})`,
                     opacity,
                     zIndex,
                     pointerEvents: isVisibleSlot ? "auto" : "none",
@@ -825,7 +814,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                       className={`relative overflow-hidden border bg-ink transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                         isCenter
                           ? "aspect-[4/3] border-ink shadow-2xl"
-                          : "aspect-[3/4] border-line shadow-md group-hover:border-ink"
+                          : "aspect-[3/4] border-line shadow-lg group-hover:border-ink"
                       }`}
                     >
                       <Cover project={project} isActive={isCenter} />
