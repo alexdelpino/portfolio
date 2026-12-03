@@ -748,8 +748,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
-              // Distribució totalment horitzontal:
-              // [Projecte -2 (a sota)] <- solapa 8% <- [Projecte -1 (per sobre)] <- ESPAI -> [CENTRAL] <- ESPAI -> [Projecte +1 (per sobre)] -> solapa 8% -> [Projecte +2 (a sota)]
               const translatePercent =
                 offset === 0
                   ? 0
@@ -857,7 +855,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
 
                     <div
                       className={`mt-4 transition-opacity duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                        isCenter ? "opacity-100" : "opacity-65 group-hover:opacity-95"
+                        isCenter ? "opacity-100" : "opacity-0 pointer-events-none"
                       }`}
                     >
                       <div className="flex items-baseline justify-between gap-3">
