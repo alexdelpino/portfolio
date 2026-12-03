@@ -284,7 +284,7 @@ function Cover({ id }: { id: string }) {
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
-        <div className="absolute inset-0 bg-surface/75" />
+        <div className="absolute inset-0 bg-surface/25" />
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>Project Coordinator / Lead Lighting Artist</span>
@@ -307,7 +307,7 @@ function Cover({ id }: { id: string }) {
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
-        <div className="absolute inset-0 bg-surface/75" />
+        <div className="absolute inset-0 bg-surface/25" />
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>Lighting & Environment</span>
@@ -330,7 +330,7 @@ function Cover({ id }: { id: string }) {
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
-        <div className="absolute inset-0 bg-surface/75" />
+        <div className="absolute inset-0 bg-surface/25" />
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>3D Generalist / VFX</span>
@@ -353,7 +353,7 @@ function Cover({ id }: { id: string }) {
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
-        <div className="absolute inset-0 bg-surface/75" />
+        <div className="absolute inset-0 bg-surface/25" />
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>VFX / FX</span>
@@ -376,7 +376,7 @@ function Cover({ id }: { id: string }) {
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
-        <div className="absolute inset-0 bg-surface/75" />
+        <div className="absolute inset-0 bg-surface/25" />
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>SET DRESSING / CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
@@ -399,7 +399,7 @@ function Cover({ id }: { id: string }) {
           alt=""
           className="absolute inset-0 h-full w-full scale-105 object-cover blur-none"
         />
-        <div className="absolute inset-0 bg-surface/75" />
+        <div className="absolute inset-0 bg-surface/25" />
 
         <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-muted uppercase">
           <span>CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
