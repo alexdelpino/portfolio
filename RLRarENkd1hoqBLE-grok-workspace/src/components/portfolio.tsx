@@ -806,10 +806,10 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                         }
                       }
                     }}
-                    className="w-full cursor-pointer text-left"
+                    className="relative w-full cursor-pointer text-left"
                   >
                     <div
-                      className={`relative overflow-hidden border bg-ink transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                      className={`relative w-full overflow-hidden border bg-ink transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
                         isCenter
                           ? "aspect-[4/3] border-ink shadow-2xl"
                           : "aspect-[3/4] border-line shadow-lg group-hover:border-ink"
@@ -854,16 +854,12 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     </div>
 
                     <div
-                      className={`mt-4 transition-opacity duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
-                        isCenter ? "opacity-100" : "opacity-0 pointer-events-none"
+                      className={`absolute inset-x-0 top-full mt-4 transition-opacity duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                        isCenter ? "opacity-100" : "pointer-events-none opacity-0"
                       }`}
                     >
                       <div className="flex items-baseline justify-between gap-3">
-                        <h3
-                          className={`font-display text-2xl font-medium transition-colors duration-300 ${
-                            isCenter ? "text-accent" : "text-ink"
-                          }`}
-                        >
+                        <h3 className="font-display text-2xl font-medium text-accent transition-colors duration-300">
                           {project.title}
                         </h3>
                         <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
@@ -878,7 +874,7 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             })}
           </div>
 
-          <div className={`${wrap} mt-6 flex items-center justify-between`}>
+          <div className={`${wrap} mt-16 flex items-center justify-between`}>
             <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
               {visible.map((project, index) => {
                 const active = index === safeActiveIndex;
