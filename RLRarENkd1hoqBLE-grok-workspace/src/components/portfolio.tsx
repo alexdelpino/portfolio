@@ -60,17 +60,17 @@ const projects: Project[] = [
     id: "atic",
     title: "",
     category: "Lighting & Compositing",
-    year: "2023",
+    year: "June 2025",
     client: "La Salle",
     role: "ATIC INTERIOR LIGHTING",
     blurb:
       "Interior lighting and compositing exercise transforming an attic into a Coco-inspired scene. Balanced purple TV light with warm candlelight, refining the color and atmosphere to match the film's mood.",
   },
   {
-    id: "radio",
-    title: "Quiet Radio",
+    id: "matchMovie",
+    title: "",
     category: "Lighting & Compositing",
-    year: "2023",
+    year: "January 2025",
     client: "La Salle",
     role: "LIGHTING MATCH MOVIE",
     blurb:
@@ -359,54 +359,47 @@ function Cover({ id }: { id: string }) {
       </div>
     );
   }
-  if (id === "market") {
+  if (id === "atic") {
     return (
       <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
-        <div className="flex justify-between text-xs tracking-widest text-muted uppercase">
-          <span>Receipt</span>
-          <span>No. 218</span>
+        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+          <span>SET DRESSING / CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
+          <span>View Project</span>
         </div>
-        <ul className="space-y-3 font-display text-xl sm:text-2xl">
-          <li className="flex justify-between gap-4 border-b border-line pb-2">
-            <span>Rye</span>
-            <span className="tabular-nums">3.40</span>
-          </li>
-          <li className="flex justify-between gap-4 border-b border-line pb-2">
-            <span>Citrus</span>
-            <span className="tabular-nums">1.80</span>
-          </li>
-          <li className="flex justify-between gap-4">
-            <span>Notes</span>
-            <span className="tabular-nums">0.00</span>
-          </li>
-        </ul>
-        <p className="text-xs tracking-widest text-muted uppercase">North Market</p>
+        <div>
+          <p className="font-display text-6xl leading-none sm:text-7xl">Atic Interior Lighting</p>
+          <div className="mt-4 h-3 w-24 bg-pill" />
+        </div>
+        <div className="space-y-2">
+          <div className="h-px bg-line" />
+          <div className="h-px bg-line" />
+          <div className="h-px bg-ink" />
+          <div className="h-px bg-line" />
+        </div>
       </div>
     );
   }
 
-  return (
-    <div className="absolute inset-0 flex flex-col justify-between bg-ink p-5 text-surface sm:p-6">
-      <div className="flex justify-between text-xs tracking-widest text-pill uppercase">
-        <span>88.4</span>
-        <span>Overnight</span>
+  if (id === "matchMovie") {
+    return (
+      <div className="absolute inset-0 flex flex-col justify-between bg-surface p-5 sm:p-6">
+        <div className="flex items-center justify-between text-xs tracking-widest text-muted uppercase">
+          <span>CHARACTER LIGHTING / LOOKDEV / COMPOSITING</span>
+          <span>View Project</span>
+        </div>
+        <div>
+          <p className="font-display text-6xl leading-none sm:text-7xl">lIGHTING MATCH MOVIE</p>
+          <div className="mt-4 h-3 w-24 bg-pill" />
+        </div>
+        <div className="space-y-2">
+          <div className="h-px bg-line" />
+          <div className="h-px bg-line" />
+          <div className="h-px bg-ink" />
+          <div className="h-px bg-line" />
+        </div>
       </div>
-      <div className="flex h-28 items-end gap-2 sm:h-36">
-        <span className="w-3 bg-pill h-8" />
-        <span className="h-16 w-3 bg-surface" />
-        <span className="h-10 w-3 bg-pill" />
-        <span className="h-24 w-3 bg-surface" />
-        <span className="h-14 w-3 bg-pill" />
-        <span className="h-20 w-3 bg-surface" />
-        <span className="h-6 w-3 bg-pill" />
-        <span className="h-16 w-3 bg-surface" />
-        <span className="h-12 w-3 bg-pill" />
-        <span className="h-8 w-3 bg-surface" />
-      </div>
-      <p className="font-display text-2xl">Quiet Radio</p>
-    </div>
-  );
-}
+    );
+  }
 
 function Work() {
   const [filter, setFilter] = useState<Filter>("All");
