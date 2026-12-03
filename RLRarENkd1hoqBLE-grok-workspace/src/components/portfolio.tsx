@@ -516,8 +516,9 @@ function Cover({ id, isActive }: { id: string; isActive: boolean }) {
         }`}
       />
 
-      <div className="relative z-10 flex items-center justify-between text-xs tracking-widest text-surface/90 uppercase">
-        <span className="line-clamp-1 pr-24">{item.role}</span>
+      {/* Capçalera completament lliure perquè es llegeixi bé el rol sense cap botó a sobre */}
+      <div className="relative z-10 text-xs leading-snug tracking-widest text-surface/95 uppercase">
+        <span>{item.role}</span>
       </div>
 
       <div
@@ -537,11 +538,6 @@ function Cover({ id, isActive }: { id: string; isActive: boolean }) {
   );
 }
 
-/**
- * Calcula la posició circular relativa (-floor(n/2) ... +floor(n/2))
- * perquè el projecte actiu sempre estigui al centre (offset = 0)
- * i la resta es distribueixin en bucle a esquerra (< 0) i dreta (> 0).
- */
 function getCircularOffset(index: number, activeIndex: number, total: number): number {
   if (total <= 1) return 0;
   let diff = (index - activeIndex) % total;
@@ -552,14 +548,6 @@ function getCircularOffset(index: number, activeIndex: number, total: number): n
   return diff;
 }
 
-/**
- * Secció Work amb escenari centrat en bucle infinit:
- * - Sempre en auto mentre hi hagi projectes.
- * - Si el ratolí està a sobre del projecte central que s'està visualitzant, queda pausat.
- * - Si l'usuari toca qualsevol control (fletxes, targeta lateral, punts, arrossegament),
- *   fa una pausa de 3.5 segons i reprèn l'auto automàticament.
- * - Si una categoria encara no té projectes, mostra un estat net "Still work in progress".
- */
 function Work({ onSelectProject }: { onSelectProject: (project: Project) => void }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [activeIndex, setActiveIndex] = useState(0);
@@ -574,7 +562,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
   const total = visible.length;
   const safeActiveIndex = total > 0 ? activeIndex % total : 0;
 
-  // Sempre en auto a menys que el ratolí estigui sobre el projecte central o l'usuari hagi interactuat fa < 3.5s
   const isAutoPlaying = total > 1 && !isCenterHovered && !isUserPaused;
 
   const pauseTemporarily = useCallback(() => {
@@ -593,7 +580,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
     };
   }, []);
 
-  // Cicle automàtic continu cada 4 segons
   useEffect(() => {
     if (!isAutoPlaying) return;
 
@@ -740,12 +726,11 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         </div>
       ) : (
         <>
-          {/* Escenari centrat en bucle infinit: projecte actiu al centre (offset 0) i la resta als laterals */}
           <div
             onMouseDown={handlePointerDown}
             onMouseMove={handlePointerMove}
             onMouseUp={handlePointerUp}
-            className="relative mt-10 h-[31rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[35rem]"
+            className="relative mt-10 h-[32.5rem] w-full cursor-grab select-none active:cursor-grabbing sm:h-[36.5rem]"
           >
             {visible.map((project, index) => {
               const offset = getCircularOffset(index, safeActiveIndex, total);
@@ -814,26 +799,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                         </span>
                       ) : null}
 
-                      <button
-                        type="button"
-                        tabIndex={isCenter ? 0 : -1}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          pauseTemporarily();
-                          onSelectProject(project);
-                        }}
-                        className={`group/btn absolute top-4 right-4 z-20 inline-flex cursor-pointer items-center gap-1.5 bg-surface px-3 py-1.5 text-xs font-medium tracking-widest text-ink uppercase shadow-sm transition-all duration-300 ease-out hover:scale-105 hover:bg-pill hover:text-pill-ink active:scale-[0.97] ${
-                          isCenter
-                            ? "translate-y-0 opacity-100"
-                            : "pointer-events-none -translate-y-1 opacity-0"
-                        }`}
-                      >
-                        <span>View Project</span>
-                        <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
-                          →
-                        </span>
-                      </button>
-
                       {/* Descripció desplegada automàticament en el projecte central */}
                       <div
                         className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out sm:p-5 ${
@@ -847,24 +812,41 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                       </div>
                     </div>
 
+                    {/* Zona inferior fora de la imatge: títol, metadades i botó View Project */}
                     <div
-                      className={`mt-4 transition-opacity duration-500 ${
+                      className={`mt-4 flex items-center justify-between gap-3 transition-opacity duration-500 ${
                         isCenter ? "opacity-100" : "opacity-65 group-hover:opacity-95"
                       }`}
                     >
-                      <div className="flex items-baseline justify-between gap-3">
+                      <div className="min-w-0">
                         <h3
-                          className={`font-display text-2xl font-medium transition-colors duration-300 ${
+                          className={`truncate font-display text-2xl font-medium transition-colors duration-300 ${
                             isCenter ? "text-accent" : "text-ink"
                           }`}
                         >
                           {project.title}
                         </h3>
-                        <span className="shrink-0 text-xs text-muted tabular-nums">{project.year}</span>
+                        <p className="mt-1 truncate text-xs tracking-wide text-muted">
+                          {String(index + 1).padStart(2, "0")} — {project.category} · {project.year}
+                        </p>
                       </div>
-                      <p className="mt-1 text-xs tracking-wide text-muted">
-                        {String(index + 1).padStart(2, "0")} — {project.category} — {project.client}
-                      </p>
+
+                      {isCenter ? (
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            pauseTemporarily();
+                            onSelectProject(project);
+                          }}
+                          className="group/btn inline-flex shrink-0 cursor-pointer items-center gap-1.5 bg-ink px-3.5 py-2 text-xs font-medium tracking-widest text-surface uppercase shadow-2xs transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-pill hover:text-pill-ink active:translate-y-0 active:scale-[0.97]"
+                        >
+                          <span>View Project</span>
+                          <span className="transition-transform duration-200 group-hover/btn:translate-x-0.5">
+                            →
+                          </span>
+                        </button>
+                      ) : null}
                     </div>
                   </div>
                 </article>
@@ -872,7 +854,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
             })}
           </div>
 
-          {/* Indicadors inferiors clicables + estat Auto / Paused */}
           <div className={`${wrap} mt-4 flex items-center justify-between`}>
             <div className="flex items-center gap-2" role="tablist" aria-label="Select project slide">
               {visible.map((project, index) => {
@@ -1020,78 +1001,91 @@ function ProjectDetail({
   );
 }
 
+/**
+ * Secció About optimitzada: més compacta, visual i personal
+ */
 function About() {
   return (
-    <section id="about" className="bg-bg-deep py-16 sm:py-24">
+    <section id="about" className="bg-bg-deep py-14 sm:py-20">
       <RevealOnScroll className={wrap}>
-        <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
-        <div className="mt-4">
-          <SiteTitle as="h2" lines={["Shaping light,", "atmosphere", "& mood."]} />
-        </div>
-        <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <div className="group relative aspect-[4/5] overflow-hidden border border-line bg-ink shadow-sm lg:col-span-5">
-            <img
-              src="/images/me.png"
-              alt="Alex del Pino Sempere"
-              className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-5 text-xs font-medium tracking-widest text-ink uppercase">
-              <span className="bg-surface/85 px-2.5 py-1 backdrop-blur-xs">Alex del Pino</span>
-              <span className="bg-pill px-2.5 py-1 text-pill-ink">3D & VFX</span>
-            </div>
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />
-          </div>
-          <div className="lg:col-span-7">
-            <blockquote className="font-display text-2xl leading-snug font-medium sm:text-3xl">
-              Light defines the story before a single word is spoken. Everything else is integration.
-            </blockquote>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted">
-              <p>
-                I&apos;m Alex del Pino Sempere, a 3D Animation & VFX Generalist based in Barcelona,
-                currently completing my degree at La Salle Ramon Llull University. My work focuses on
-                cinematic lighting, compositing, and look development, bridging technical scene
-                assembly with visual storytelling.
-              </p>
-              <p>
-                From building colorscripts and leading lighting direction on animated shortfilms to
-                crafting FX simulations and final Nuke composites, I enjoy taking shots from raw 3D
-                renders to cohesive, atmospheric frames.
-              </p>
-              <p>
-                Comfortable working across Maya, Houdini/Solaris, Blender, and Nuke. Open to
-                junior/mid roles and collaborative productions in animation and VFX.
-              </p>
-            </div>
-            <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-line pt-6">
-              <div>
-                <dt className="text-xs tracking-widest text-muted uppercase">Focus</dt>
-                <dd className="mt-1 font-display text-xl">Lighting & Comp</dd>
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* Columna esquerra: Retrat + nota personal + dades ràpides */}
+          <div className="lg:col-span-4">
+            <div className="group relative aspect-[4/4.5] overflow-hidden border border-line bg-ink shadow-sm">
+              <img
+                src="/images/me.png"
+                alt="Alex del Pino Sempere"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-4 text-[11px] font-medium tracking-widest text-ink uppercase">
+                <span className="bg-surface/90 px-2.5 py-1 backdrop-blur-xs">Alex del Pino</span>
+                <span className="bg-pill px-2.5 py-1 text-pill-ink">BCN · 3D & VFX</span>
               </div>
-              <div>
-                <dt className="text-xs tracking-widest text-muted uppercase">Base</dt>
-                <dd className="mt-1 font-display text-xl">Barcelona</dd>
+              <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent p-4 pt-12 text-surface">
+                <p className="font-display text-sm italic text-surface/95">
+                  &ldquo;Obsessed with how a single light source can shift the entire emotion of a frame.&rdquo;
+                </p>
               </div>
-              <div>
-                <dt className="text-xs tracking-widest text-muted uppercase">Education</dt>
-                <dd className="mt-1 font-display text-xl">La Salle</dd>
+            </div>
+
+            <dl className="mt-4 grid grid-cols-3 border border-line bg-surface/60 text-center">
+              <div className="border-r border-line px-2 py-3">
+                <dt className="text-[10px] tracking-widest text-muted uppercase">Focus</dt>
+                <dd className="mt-0.5 font-display text-base font-medium">Lighting</dd>
+              </div>
+              <div className="border-r border-line px-2 py-3">
+                <dt className="text-[10px] tracking-widest text-muted uppercase">Base</dt>
+                <dd className="mt-0.5 font-display text-base font-medium">Barcelona</dd>
+              </div>
+              <div className="px-2 py-3">
+                <dt className="text-[10px] tracking-widest text-muted uppercase">Studio</dt>
+                <dd className="mt-0.5 font-display text-base font-medium">La Salle</dd>
               </div>
             </dl>
-            <ol className="mt-8 space-y-0">
-              {[
-                ["2020–22", "Technological Bachelor at Gresol International American School."],
-                ["2023", "Started Degree in Animation & VFX at La Salle Ramon Llull University."],
-                ["2024–25", "Worked across FX simulations, scene assembly, lighting, and compositing."],
-                ["2025–26", "Project Coordinator & Lead Lighting Artist on Afloat shortfilm."],
-              ].map(([year, line]) => (
-                <li
-                  key={year}
-                  className="grid grid-cols-[5rem_1fr] gap-4 border-t border-line py-3 text-sm transition-colors duration-200 hover:bg-surface/40"
-                >
-                  <span className="tabular-nums text-muted">{year}</span>
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ol>
+          </div>
+
+          {/* Columna dreta: Títol, història personal i recorregut en graella compacta */}
+          <div className="lg:col-span-8">
+            <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
+            <div className="mt-3">
+              <SiteTitle as="h2" lines={["Shaping light,", "atmosphere", "& mood."]} />
+            </div>
+
+            <blockquote className="mt-6 border-l-2 border-pill pl-4 font-display text-xl leading-snug font-medium text-ink sm:text-2xl">
+              Light defines the story before a single word is spoken. Everything else is integration.
+            </blockquote>
+
+            <div className="mt-5 grid gap-4 text-sm leading-relaxed text-muted sm:grid-cols-2 sm:text-base">
+              <p>
+                I&apos;m <strong className="font-medium text-ink">Alex del Pino Sempere</strong>, a 3D Animation & VFX Generalist finishing my degree at La Salle Ramon Llull University in Barcelona. I bridge technical scene assembly with visual storytelling—turning raw 3D renders into cohesive, atmospheric shots.
+              </p>
+              <p>
+                Whether crafting colorscripts and leading lighting direction on shortfilms like <em className="text-ink">Afloat</em>, or dialing in fluid FX and Nuke composites, I thrive across Maya, Houdini/Solaris, Blender, and Nuke. Open to junior/mid roles and creative collaborations.
+              </p>
+            </div>
+
+            {/* Recorregut compacte en 2 columnes */}
+            <div className="mt-7 border-t border-line pt-5">
+              <p className="mb-3 text-xs tracking-widest text-muted uppercase">Background & Milestones</p>
+              <ol className="grid gap-3 sm:grid-cols-2">
+                {[
+                  ["2020–22", "Technological Bachelor at Gresol International American School."],
+                  ["2023", "Started Degree in Animation & VFX at La Salle Ramon Llull University."],
+                  ["2024–25", "FX simulations, scene assembly, lighting & Nuke compositing across shorts."],
+                  ["2025–26", "Project Coordinator & Lead Lighting Artist on Afloat shortfilm."],
+                ].map(([year, line]) => (
+                  <li
+                    key={year}
+                    className="border border-line bg-surface/50 p-3 text-xs leading-relaxed transition-colors duration-200 hover:border-ink hover:bg-surface"
+                  >
+                    <span className="inline-block bg-pill/85 px-1.5 py-0.5 font-medium tabular-nums text-pill-ink">
+                      {year}
+                    </span>
+                    <p className="mt-1.5 text-ink">{line}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </RevealOnScroll>
