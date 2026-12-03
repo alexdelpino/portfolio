@@ -21,7 +21,7 @@ const projects: Project[] = [
     title: "",
     category: "Projects",
     year: "September 2025 - Present",
-    client: "",
+    client: "La Salle",
     role: "AFLOAT SHORTFILM FINAL DEGREE PROJECT",
     blurb:
       "3D animated shortfilm developed as the final degree project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
@@ -31,7 +31,7 @@ const projects: Project[] = [
     title: "",
     category: "Projects",
     year: "January 2025 - June 2025",
-    client: "la Salle",
+    client: "La Salle",
     role: "EL VALS NOCTURN SHORTFILM",
     blurb:
       "3D animation shortfilm project focused on environment building and cinematic lighting. Developed the lighting for environments and scenes, working on the visual composition and atmosphere of the final shots.",
@@ -41,7 +41,7 @@ const projects: Project[] = [
     title: "",
     category: "Projects",
     year: "September 2024 - January 2025",
-    client: "la Salle",
+    client: "La Salle",
     role: "EL DESTÍ FINAL TEASER",
     blurb:
       "3D/VFX project where I worked across scene assembly, lighting and compositing. Responsible for bringing the different elements together and developing the final painterly look of the scenes.",
@@ -51,7 +51,7 @@ const projects: Project[] = [
     title: "",
     category: "Projects",
     year: "May 2024 - June 2024",
-    client: "la Salle",
+    client: "La Salle",
     role: "BIP BOB SPLASH TEASER",
     blurb:
       "VFX project focused on liquid simulations for a cocktail bar environment. Worked on blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
@@ -61,8 +61,8 @@ const projects: Project[] = [
     title: "",
     category: "Lighting & Compositing",
     year: "2023",
-    client: "la Salle",
-    role: "ATIC INTERIOR LIGHTIGN",
+    client: "La Salle",
+    role: "ATIC INTERIOR LIGHTING",
     blurb:
       "Interior lighting and compositing exercise transforming an attic into a Coco-inspired scene. Balanced purple TV light with warm candlelight, refining the color and atmosphere to match the film's mood.",
   },
@@ -71,8 +71,8 @@ const projects: Project[] = [
     title: "Quiet Radio",
     category: "Lighting & Compositing",
     year: "2023",
-    client: "Studio piece",
-    role: "Concept",
+    client: "La Salle",
+    role: "LIGHTING MATCH MOVIE",
     blurb:
       "An overnight station with no host. A prototype for listening without a feed, a queue, or a recommendation.",
   },
