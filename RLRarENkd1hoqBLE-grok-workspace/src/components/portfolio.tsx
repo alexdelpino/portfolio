@@ -736,7 +736,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
         </div>
       ) : (
         <>
-          {/* Escenari amb transformació centrada verticalment i horitzontalment (top-1/2 -translate-y-1/2) */}
           <div
             onMouseDown={handlePointerDown}
             onMouseMove={handlePointerMove}
@@ -749,8 +748,18 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
               const isImmediateSide = Math.abs(offset) === 1;
               const isVisibleSlot = Math.abs(offset) <= 2;
 
-              // Separem més els laterals perquè no xokin amb el central
-              const translatePercent = offset === 0 ? 0 : offset * 115;
+              // Separem més el central del costat directe (±135%), però acostem els exteriors entre si (±148%)
+              const translatePercent =
+                offset === 0
+                  ? 0
+                  : offset > 0
+                    ? offset === 1
+                      ? 135
+                      : 148
+                    : offset === -1
+                      ? -135
+                      : -148;
+
               const scale = isCenter ? 1 : isImmediateSide ? 0.82 : 0.68;
               const opacity = isCenter ? 1 : isImmediateSide ? 0.65 : isVisibleSlot ? 0.2 : 0;
               const zIndex = isCenter ? 30 : isImmediateSide ? 20 - Math.abs(offset) : 5;
@@ -800,7 +809,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                     }}
                     className="w-full cursor-pointer text-left"
                   >
-                    {/* Targeta central 4:3 (horitzontal) i laterals 3:4 (verticals) amb solapament entre elles */}
                     <div
                       className={`relative overflow-hidden border bg-ink transition-all duration-700 ${
                         isCenter
@@ -816,7 +824,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                         </span>
                       ) : null}
 
-                      {/* Botó View Project amb el color interactiu de la foto */}
                       {isCenter ? (
                         <div className="pointer-events-none absolute top-[48%] left-5 z-25 translate-y-2 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:left-6">
                           <span
@@ -832,7 +839,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                         </div>
                       ) : null}
 
-                      {/* Descripció desplegada automàticament en el projecte central */}
                       <div
                         className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-ink/95 p-4 text-xs leading-relaxed text-surface backdrop-blur-xs transition-transform duration-500 ease-out sm:p-5 ${
                           isCenter ? "translate-y-0" : "translate-y-full"
@@ -848,7 +854,6 @@ function Work({ onSelectProject }: { onSelectProject: (project: Project) => void
                       </div>
                     </div>
 
-                    {/* Títol i metadades inferiors */}
                     <div
                       className={`mt-4 transition-opacity duration-500 ${
                         isCenter ? "opacity-100" : "opacity-65 group-hover:opacity-95"
