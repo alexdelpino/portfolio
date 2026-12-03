@@ -64,7 +64,7 @@ const projects: Project[] = [
     client: "la Salle",
     role: "ATIC INTERIOR LIGHTIGN",
     blurb:
-      "Interior lighting and compositing exercise transforming an attic environment into a scene inspired by Coco. Balanced the contrast between purple TV screen light and warm candlelight, refining the color and atmosphere to match the film's visual mood.",
+      "Interior lighting and compositing exercise transforming an attic into a Coco-inspired scene. Balanced purple TV light with warm candlelight, refining the color and atmosphere to match the film's mood.",
   },
   {
     id: "radio",
