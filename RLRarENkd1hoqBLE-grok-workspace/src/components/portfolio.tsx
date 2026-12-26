@@ -298,7 +298,7 @@ export function Portfolio() {
     <div id="top" className="min-h-screen text-ink">
       <header className="sticky top-0 z-40 bg-[#141210]/80 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
-          <a href="#top" onClick={() => setOpenId(null)} className="font-display text-xl">Alex del Pino <span className="ml-1 align-middle text-[11px] font-sans font-bold tracking-[0.25em] text-accent uppercase">Lighting / Comp</span></a>
+          <a href="#top" onClick={() => setOpenId(null)} className="font-display text-xl">Alex del Pino<span className="text-accent">.</span> <span className="ml-1 align-middle text-[11px] font-sans font-bold tracking-[0.25em] text-muted uppercase">Lighting / Comp</span></a>
           <nav aria-label="Page" className="flex items-center gap-5 text-sm font-semibold sm:gap-8">
             <a href="#work" onClick={() => setOpenId(null)} className="hover:text-accent">Projects</a>
             <a href="#about" onClick={() => setOpenId(null)} className="hidden hover:text-accent sm:inline">About me</a>
@@ -416,7 +416,7 @@ export function Portfolio() {
               <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680} loading="lazy" decoding="async" className="w-36 shrink-0 self-start border border-line object-cover object-top sm:w-44" />
               <div>
                 <p className="text-lg leading-relaxed">
-                  I&apos;m Alex, a lighting &amp; compositing artist. I lead the lighting on
+                  I&apos;m Alex. I care about how a shot feels — and light is how I get there. I lead the lighting on
                   <em> Afloat</em> at La Salle and I&apos;m growing into Houdini FX.
                   Now I&apos;m looking for a 150-hour internship in Barcelona, animation first.
                 </p>
@@ -457,8 +457,8 @@ export function Portfolio() {
 
       <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-10 sm:px-10 text-sm text-muted sm:px-8">
-          <p>© 2026 Alex del Pino Sempere</p>
-          <p className="font-display italic">Lighting &amp; Compositing · Barcelona</p>
+          <p>© 2026 Alex del Pino Sempere · @aldepix</p>
+          <p className="font-display italic">I light animated worlds<span className="text-accent">.</span></p>
           <a href={`mailto:${EMAIL}`} className="font-semibold hover:text-ink">{EMAIL}</a>
         </div>
       </footer>
