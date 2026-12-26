@@ -16,7 +16,7 @@ export const Route = createRootRoute({
         content:
           "Lighting & compositing artist in Barcelona. Lead lighting on Afloat; Maya, Houdini/Solaris/USD and Nuke. Open to a 150-hour internship.",
       },
-      { name: "theme-color", content: "#f2e7d8" },
+      { name: "theme-color", content: "#17121f" },
       { property: "og:title", content: `${APP_NAME} — Lighting & Compositing` },
       { property: "og:description", content: "Lighting & compositing artist in Barcelona. Lead lighting on Afloat; Maya, Houdini/Solaris/USD and Nuke. Open to a 150-hour internship." },
       { property: "og:image", content: "/og.jpg" },
@@ -33,7 +33,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&family=Gloock&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Spline+Sans+Mono:wght@400;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Outfit:wght@400..700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },

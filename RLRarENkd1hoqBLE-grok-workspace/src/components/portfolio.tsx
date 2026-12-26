@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 const REEL_ID = "El22b4yI3Ik";
 const REEL = `https://www.youtube.com/watch?v=${REEL_ID}`;
@@ -131,22 +131,8 @@ const projects: Project[] = [
   },
 ];
 
-/* ============================================================
-   App-like portfolio. Design guide (applied religiously):
-   Palette 70/30/10 — 70 beige cream, 30 coffee brown panels,
-   10 soft sky blue accent. No pure black / white.
-   Spacing scale: 4 8 12 16 24 32 48 64. Radius: 12 / 20 / 28 / pill.
-   Type: Gloock display, Bricolage Grotesque body, Spline mono labels.
-   Screens: 01 Hello → 02 Work → 03 Proof → 04 About → 05 Contact.
-   ============================================================ */
+/* Traditional vertical portfolio: cream editorial + Apple clarity. */
 
-const SECTIONS = [
-  { id: "hello", n: "01", label: "Hello" },
-  { id: "work", n: "02", label: "Work" },
-  { id: "proof", n: "03", label: "Reel & skills" },
-  { id: "about", n: "04", label: "About" },
-  { id: "contact", n: "05", label: "Contact" },
-] as const;
 
 const SKILLS: [string, number][] = [
   ["Maya · Arnold", 9], ["Nuke", 8], ["Houdini · Karma", 7],
@@ -201,74 +187,49 @@ function ProjectOverlay({ project, index, onClose, onOpen }: {
   );
 }
 
+
 export function Portfolio() {
-  const [page, setPage] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
-  const [intro, setIntro] = useState(true);
-  const touchX = useRef<number | null>(null);
   const openIndex = projects.findIndex((p) => p.id === openId);
 
-  const go = (i: number) => setPage(Math.min(SECTIONS.length - 1, Math.max(0, i)));
-
   useEffect(() => {
-    const t = window.setTimeout(() => setIntro(false), 1900);
     const m = window.location.hash.match(/^#project-(.+)$/);
-    if (m && projects.some((p) => p.id === m[1])) { setOpenId(m[1]); setPage(1); }
-    return () => window.clearTimeout(t);
+    if (m && projects.some((p) => p.id === m[1])) setOpenId(m[1]);
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (openId) {
-        if (e.key === "Escape") setOpenId(null);
-        if (e.key === "ArrowRight") setOpenId(projects[(openIndex + 1) % projects.length].id);
-        if (e.key === "ArrowLeft") setOpenId(projects[(openIndex - 1 + projects.length) % projects.length].id);
-        return;
-      }
-      if (e.key === "ArrowRight" || e.key === "PageDown") go(page + 1);
-      if (e.key === "ArrowLeft" || e.key === "PageUp") go(page - 1);
+      if (!openId) return;
+      if (e.key === "Escape") closeProject();
+      if (e.key === "ArrowRight") setOpenId(projects[(openIndex + 1) % projects.length].id);
+      if (e.key === "ArrowLeft") setOpenId(projects[(openIndex - 1 + projects.length) % projects.length].id);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [page, openId, openIndex]);
+  }, [openId, openIndex]);
 
   const openProject = (id: string) => { setOpenId(id); window.history.replaceState(null, "", `#project-${id}`); };
   const closeProject = () => { setOpenId(null); window.history.replaceState(null, "", window.location.pathname); };
 
   return (
-    <div className="app"
-      onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
-      onTouchEnd={(e) => {
-        if (touchX.current === null || openId) return;
-        const dx = e.changedTouches[0].clientX - touchX.current;
-        if (Math.abs(dx) > 56) go(page + (dx < 0 ? 1 : -1));
-        touchX.current = null;
-      }}>
-      {intro ? (
-        <div className="intro" aria-hidden="true" onClick={() => setIntro(false)}>
-          <p className="kicker kicker-sky">Alex del Pino · Barcelona</p>
-          <p className="intro-title"><span>Warm light.</span><br /><span>Animated worlds.</span><span className="intro-sweep" /></p>
-        </div>
-      ) : null}
-
+    <div className="page">
       <header className="topbar">
-        <button type="button" className="brand" onClick={() => go(0)}>Alex del Pino<span className="brand-dot">.</span></button>
+        <a className="brand" href="#top">Alex del Pino<span className="brand-dot">.</span></a>
         <nav aria-label="Sections" className="menu">
-          {SECTIONS.map((s, i) => (
-            <button key={s.id} type="button" onClick={() => go(i)} aria-current={page === i ? "page" : undefined}
-              className={page === i ? "menu-item active" : "menu-item"}>
-              <span className="menu-n">{s.n}</span> {s.label}
-            </button>
-          ))}
+          <a href="#work">Work</a><a href="#reel">Reel</a><a href="#about">About</a><a href="#contact">Contact</a>
         </nav>
-        <a className="btn btn-small btn-primary" href="/cv.pdf" download>CV ↓</a>
+        <a className="btn btn-small btn-primary" href="/cv.pdf" download>Download CV</a>
       </header>
 
-      <div className="progress" aria-hidden="true"><span style={{ width: `${((page + 1) / SECTIONS.length) * 100}%` }} /></div>
-
-      <main className="track" style={{ transform: `translateX(-${page * 100}vw)` }}>
-        {/* 01 HELLO — poster hero, cleaned anti-AI */}
-        <section className="screen screen-hero" aria-label="Hello">
+      <main id="top">
+        {/* HERO — poster composition he loved, cleaned */}
+        <section className="hero" aria-label="Alex del Pino, lighting and compositing artist">
           <span className="corner corner-tl">Lighting</span>
           <span className="corner corner-tr">Compositing</span>
           <span className="corner corner-bl">Barcelona</span>
@@ -288,72 +249,70 @@ export function Portfolio() {
             </div>
             <p className="hero-para">I light animated worlds and lead the lighting on <em>Afloat</em>, our final-degree short.
               Open to a 150-hour internship in Barcelona, animation first.</p>
-            <div className="cta-row cta-center hero-cta">
-              <button type="button" className="btn btn-hero-primary" onClick={() => go(1)}>See the work →</button>
-              <button type="button" className="btn btn-hero-ghost" onClick={() => go(2)}>Watch the reel</button>
+            <div className="cta-row">
+              <a className="btn btn-hero-primary" href="#work">See the work</a>
+              <a className="btn btn-hero-ghost" href="#reel">Watch the reel</a>
               <a className="btn btn-hero-ghost" href="/cv.pdf" download>CV ↓</a>
             </div>
           </div>
         </section>
 
-        {/* 02 WORK — is he good? */}
-        <section className="screen" aria-label="Work">
-          <div className="screen-inner">
-            <div className="screen-head">
-              <p className="kicker">02 · Work — selected projects</p>
-              <h2>Six shots, <em>lit by me.</em></h2>
-              <p className="sub">Tap any project for the full story.</p>
-            </div>
-            <div className="work-grid">
+        {/* 01 WORK — familiar grid, images first */}
+        <section id="work" className="section" aria-label="Work">
+          <div className="wrap">
+            <p className="kicker reveal">01 · Work</p>
+            <h2 className="reveal">Six shots, <em>lit by me.</em></h2>
+            <p className="sub reveal">Click any project to see what I did on it.</p>
+            <div className="masonry">
               {projects.map((p, i) => (
-                <button key={p.id} type="button" className="work-card" style={{ animationDelay: `${i * 70}ms` }}
+                <button key={p.id} type="button" className={`work-card reveal reveal-${i % 3}`}
                   onClick={() => openProject(p.id)} aria-label={`Open ${p.title}`}>
                   <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" style={{ objectPosition: p.imagePosition }} />
                   <span className="work-meta"><strong>{p.title}</strong><small>{p.role} · {p.year}</small></span>
-                  <span className="work-arrow" aria-hidden="true">↗</span>
                 </button>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 03 PROOF — reel + skills + experience */}
-        <section className="screen screen-brown" aria-label="Reel and skills">
-          <div className="screen-inner">
-            <div className="screen-head">
-              <p className="kicker kicker-sky">03 · Proof — reel, skills, experience</p>
-              <h2>Does it <em>fit?</em></h2>
+        {/* 02 REEL — one message, big image, two buttons (Apple) */}
+        <section id="reel" className="section section-dark" aria-label="Reel and skills">
+          <div className="wrap center">
+            <p className="kicker kicker-sky reveal">02 · Reel</p>
+            <h2 className="reveal">The reel. <em>One minute.</em></h2>
+            <p className="sub sub-light reveal">Lighting and compositing, shot by shot.</p>
+            <div className="reveal"><ReelPlayer /></div>
+            <div className="cta-row reveal">
+              <a className="btn btn-primary" href={REEL} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a className="btn btn-ghost-light" href="/cv.pdf" download>Download CV</a>
             </div>
-            <div className="proof-grid">
-              <ReelPlayer />
-              <div className="proof-side">
-                <div className="skills">
-                  {SKILLS.map(([name, v]) => (
-                    <div key={name} className="skill"><span>{name}</span>
-                      <span className="dots" aria-label={`${v} of 10`}>
-                        {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < v ? "on" : ""} />)}
-                      </span></div>
-                  ))}
-                </div>
-                <ul className="timeline">
-                  <li><strong>2025 — now</strong> Lead Lighting Artist, <em>Afloat</em> (La Salle)</li>
-                  <li><strong>2023 — 2027</strong> Animation &amp; VFX degree, La Salle URL</li>
-                  <li><strong>2024 — 2025</strong> Shorts &amp; teasers: <em>El Vals Nocturn</em>, <em>Bip Bob</em>, <em>El Destí Final</em></li>
-                </ul>
+            <div className="proof-grid reveal">
+              <div className="skills">
+                {SKILLS.map(([name, v]) => (
+                  <div key={name} className="skill"><span>{name}</span>
+                    <span className="dots" aria-label={`${v} of 10`}>
+                      {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < v ? "on" : ""} />)}
+                    </span></div>
+                ))}
               </div>
+              <ul className="timeline">
+                <li><strong>2025 — now</strong> Lead Lighting Artist, <em>Afloat</em> (La Salle)</li>
+                <li><strong>2023 — 2027</strong> Animation &amp; VFX degree, La Salle URL</li>
+                <li><strong>2024 — 2025</strong> Shorts &amp; teasers: <em>El Vals Nocturn</em>, <em>Bip Bob</em>, <em>El Destí Final</em></li>
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* 04 ABOUT — a bit more about him, no scroll needed */}
-        <section className="screen" aria-label="About">
-          <div className="screen-inner about-grid">
-            <div className="about-photo rise">
+        {/* 03 ABOUT */}
+        <section id="about" className="section" aria-label="About">
+          <div className="wrap about-grid">
+            <div className="about-photo reveal">
               <img src="/images/afloat.png" alt="Afloat colorscript, work in progress" loading="lazy" decoding="async" style={{ objectPosition: "82% 50%" }} />
               <p className="media-cap"><em>Afloat</em> colorscript · work in progress · premiere Sep 2027</p>
             </div>
-            <div className="rise rise-2">
-              <p className="kicker">04 · About — a bit more</p>
+            <div className="reveal">
+              <p className="kicker">03 · About</p>
               <h2>Hello! I&rsquo;m <em>Alex.</em></h2>
               <p className="lead">I care about how a shot <em>feels</em> — and light is how I get there.
                 Warm Mediterranean light is my reference: I chase the feeling of late-afternoon sun
@@ -369,15 +328,15 @@ export function Portfolio() {
           </div>
         </section>
 
-        {/* 05 CONTACT — strong final */}
-        <section className="screen screen-brown contact-screen" aria-label="Contact">
-          <div className="screen-inner contact-inner">
-            <p className="kicker kicker-sky">05 · Contact</p>
-            <h2 className="contact-title">Let&rsquo;s light<br /><em>the next shot.</em></h2>
-            <p className="lead lead-light">Looking for a 150-hour internship in Barcelona, animation first.
+        {/* 04 CONTACT — strong final */}
+        <section id="contact" className="section section-dark contact" aria-label="Contact">
+          <div className="wrap center">
+            <p className="kicker kicker-sky reveal">04 · Contact</p>
+            <h2 className="contact-title reveal">Let&rsquo;s light<br /><em>the next shot.</em></h2>
+            <p className="lead lead-light reveal">Looking for a 150-hour internship in Barcelona, animation first.
               If my light fits your world, say hello.</p>
-            <a className="btn btn-big" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <div className="cta-row cta-center">
+            <a className="btn btn-big reveal" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <div className="cta-row reveal">
               <a className="btn btn-ghost-light" href="/cv.pdf" download>Download CV ↓</a>
               <a className="btn btn-ghost-light" href={REEL} target="_blank" rel="noopener noreferrer">Reel ↗</a>
               <a className="btn btn-ghost-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -387,18 +346,6 @@ export function Portfolio() {
           </div>
         </section>
       </main>
-
-      <footer className="bottombar">
-        <button type="button" className="arrow" onClick={() => go(page - 1)} disabled={page === 0} aria-label="Previous section">←</button>
-        <div className="dots-nav" role="tablist" aria-label="Section navigation">
-          {SECTIONS.map((s, i) => (
-            <button key={s.id} type="button" role="tab" aria-selected={page === i} aria-label={s.label}
-              className={page === i ? "dot-nav active" : "dot-nav"} onClick={() => go(i)} />
-          ))}
-        </div>
-        <span className="page-label">{SECTIONS[page].n} / 05 · {SECTIONS[page].label}{page < SECTIONS.length - 1 ? " · swipe or →" : ""}</span>
-        <button type="button" className="arrow" onClick={() => go(page + 1)} disabled={page === SECTIONS.length - 1} aria-label="Next section">→</button>
-      </footer>
 
       {openId && openIndex >= 0 ? (
         <ProjectOverlay project={projects[openIndex]} index={openIndex} onClose={closeProject} onOpen={openProject} />
