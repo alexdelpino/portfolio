@@ -1010,13 +1010,13 @@ function About() {
       <RevealOnScroll className={wrap}>
         <div className="grid items-end gap-4 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="text-xs tracking-widest text-muted uppercase">02 — About</p>
+            <p className="text-xs tracking-widest text-muted uppercase">About</p>
             <div className="mt-2">
-              <SiteTitle as="h2" lines={["Shaping light,", "atmosphere", "& mood."]} />
+              <SiteTitle as="h2" lines={["About"]} />
             </div>
           </div>
           <blockquote className="border-l-2 border-pill pl-4 font-display text-lg sm:text-xl leading-snug font-medium text-ink md:col-span-5">
-            Light defines the story before a single word is spoken. Everything else is integration.
+            Lighting direction on Afloat, final degree short film at La Salle.
           </blockquote>
         </div>
 
@@ -1188,13 +1188,13 @@ function Skills() {
   return (
     <section id="skills" className="py-12 sm:py-20">
       <RevealOnScroll className={wrap}>
-        <p className="text-xs tracking-widest text-muted uppercase">03 — Skills</p>
+        <p className="text-xs tracking-widest text-muted uppercase">Skills</p>
         <div className="mt-3 grid items-end gap-6 md:grid-cols-12">
           <div className="md:col-span-7">
-            <SiteTitle as="h2" lines={["Pipeline,", "software", "& craft."]} />
+            <SiteTitle as="h2" lines={["Skills"]} />
           </div>
           <p className="text-sm leading-relaxed text-muted md:col-span-5">
-            Core disciplines, production software, and languages organized cleanly across 3D animation and VFX pipelines.
+            What I work with, day to day.
           </p>
         </div>
         <div className="mt-10 grid gap-8 lg:grid-cols-3">
@@ -1258,9 +1258,9 @@ function Contact() {
       <RevealOnScroll className={wrap}>
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs tracking-widest text-muted uppercase">04 — Contact</p>
+            <p className="text-xs tracking-widest text-muted uppercase">Contact</p>
             <div className="mt-3">
-              <SiteTitle as="h2" lines={["Let's", "create", "together."]} />
+              <SiteTitle as="h2" lines={["Contact"]} />
             </div>
             <p className="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-muted">
               Available for lighting, compositing, and 3D/VFX generalist opportunities. Fill out the form to open a pre-addressed Gmail draft directly.
@@ -1459,7 +1459,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
   return (
     <footer className="border-t border-line">
       <RevealOnScroll className={`${wrap} py-12 sm:py-16`}>
-        <SiteTitle as="h2" size="footer" lines={["Open for", "new", "projects."]} />
+        <SiteTitle as="h2" size="footer" lines={["Open to internships"]} />
         <div className="mt-10 grid gap-8 sm:grid-cols-3">
           <div>
             <h3 className="text-xs tracking-widest text-muted uppercase">Index</h3>
