@@ -11,20 +11,21 @@
   --color-deep: #0b445b;
   --color-sky: #729ba5;
   --color-pale: #d7e6ea;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Outfit", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Gloock", Georgia, serif;
+  --font-sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-font-smoothing: antialiased; }
-  body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.65; font-size: 17px; letter-spacing: -0.005em; text-wrap: pretty; }
+  body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.55; font-size: 15px; letter-spacing: -0.005em; text-wrap: pretty; }
   h1,h2,h3 { font-family: var(--font-display); font-weight: 540; letter-spacing: -0.03em; text-wrap: balance; }
   button:not(:disabled) { cursor: pointer; }
   ::selection { background: #1e6d8c; color: #f3ead9; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 }
 
-.kicker { font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-muted); }
+.kicker { font-family: var(--font-mono); font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--color-muted); }
 .kicker-light { color: #a9c6cf; }
 .hairline { border-top: 1px solid var(--color-line); }
 .italic-accent { font-style: italic; color: var(--color-accent); }
@@ -42,7 +43,7 @@
   background: var(--color-bg); animation: intro-out 450ms ease 1200ms both; }
 .intro-inner { text-align: center; padding: 0 1.5rem; }
 .intro-name { position: relative; overflow: hidden; font-family: var(--font-display); font-weight: 600;
-  letter-spacing: -0.03em; line-height: 1.02; font-size: clamp(2.6rem, 9vw, 6rem); color: #cbbd9d; }
+  letter-spacing: -0.03em; line-height: 1.02; font-size: clamp(2rem, 6vw, 4rem); color: #cbbd9d; }
 .intro-name > span:not(.intro-sweep) { animation: intro-lit 1100ms cubic-bezier(.2,0,0,1) both; }
 .intro-name > span:nth-child(2) { animation-delay: 180ms; }
 .intro-name > span:nth-child(3) { animation-delay: 360ms; }
