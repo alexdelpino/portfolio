@@ -141,12 +141,79 @@ const ACCENTS = ["#f0b35e","#6ec3df","#f28bb4","#b7a3f7","#7fd6c2","#f0835a"];
 const DISCIPLINES = ["Lighting", "Compositing", "FX", "Modeling", "Texturing", "Pipeline"];
 const TOOLS = ["Maya", "Arnold", "Houdini · Solaris · Karma", "Nuke", "Blender", "RenderMan", "Substance Painter", "USD"];
 
+
+type Lang = "en" | "ca" | "es";
+const T: Record<Lang, Record<string,string>> = {
+ en:{work:"Work",reel:"Reel",about:"About",contact:"Contact",downloadCv:"Download CV",portfolio:"Portfolio",
+  headline:"3D / VFX Artist",headlineSub:"· Lighting & Compositing at the center",
+  heroPara:"Lighting and compositing are my center, with FX, modeling, texturing and pipeline around them. I lead the lighting on Afloat and I'm open to a 150-hour internship in Barcelona, animation first.",
+  seeWork:"See the work",watchReel:"Watch the reel",workKicker:"01 · Work",workTitle:"Six shots,",workTitleEm:"lit by me.",
+  workSub:"Click any project to see what I did on it.",reelKicker:"02 · Reel",reelTitle:"The reel.",reelTitleEm:"One minute.",
+  reelSub:"Lighting and compositing, shot by shot.",watchYt:"Watch on YouTube",disciplines:"Disciplines",tools:"Tools",
+  tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Animation & VFX degree, La Salle URL",tl3:"Shorts & teasers: El Vals Nocturn, Bip Bob, El Destí Final",
+  aboutKicker:"03 · About",aboutTitle:"Hello! I'm",aboutLead:"I care about how a shot feels — and light is how I get there. Warm Mediterranean light is my reference: I chase the feeling of late-afternoon sun and put it into animated shots. Off the clock I'm probably watching films for the lighting as much as the story.",
+  based:"Based",basedV:"Barcelona area",looking:"Looking for",lookingV:"150h internship, animation first",center:"Center",centerV:"Lighting & compositing",also:"Also",
+  contactKicker:"04 · Contact",contactTitle:"Let's light",contactTitleEm:"the next shot.",
+  contactLead:"Looking for a 150-hour internship in Barcelona, animation first. If my light fits your world, say hello.",
+  footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting & Compositing · Barcelona",
+  aboutProject:"About this project",whatIDid:"What I did",viewArt:"View on ArtStation",placeholder:"Placeholder",
+  ph1:"Placeholder — breakdown / detail frame to add",ph2:"Placeholder — final frame / comp pass to add",
+  reelCap:"Reel · Watch",playReel:"Play the reel",close:"Close project",prev:"Previous project",next:"Next project",image:"Image",projectImages:"Project images",open:"Open",sections:"Sections",projects:"Projects"},
+ ca:{work:"Projectes",reel:"Reel",about:"Sobre mi",contact:"Contacte",downloadCv:"Descarrega el CV",portfolio:"Portafoli",
+  headline:"Artista 3D / VFX",headlineSub:"· Lighting i compositing al centre",
+  heroPara:"El lighting i el compositing són el meu centre, amb FX, modeling, texturing i pipeline al voltant. Lidero el lighting d'Afloat i busco unes pràctiques de 150 hores a Barcelona, animació primer.",
+  seeWork:"Veure els projectes",watchReel:"Veure la reel",workKicker:"01 · Projectes",workTitle:"Sis plans,",workTitleEm:"il·luminats per mi.",
+  workSub:"Clica qualsevol projecte per veure què hi he fet.",reelKicker:"02 · Reel",reelTitle:"La reel.",reelTitleEm:"Un minut.",
+  reelSub:"Lighting i compositing, pla a pla.",watchYt:"Veure a YouTube",disciplines:"Disciplines",tools:"Eines",
+  tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Grau d'Animació i VFX, La Salle URL",tl3:"Curts i teasers: El Vals Nocturn, Bip Bob, El Destí Final",
+  aboutKicker:"03 · Sobre mi",aboutTitle:"Hola! Sóc l'",aboutLead:"M'importa com se sent un pla — i la llum és com hi arribo. La llum càlida mediterrània és la meva referència: persegueixo la sensació del sol de mitja tarda i la poso als plans animats. Fora de l'horari, probablement miro pel·lícules tant pel lighting com per la història.",
+  based:"Base",basedV:"Zona de Barcelona",looking:"Busco",lookingV:"Pràctiques de 150 h, animació primer",center:"Centre",centerV:"Lighting i compositing",also:"També",
+  contactKicker:"04 · Contacte",contactTitle:"Il·luminem",contactTitleEm:"el proper pla.",
+  contactLead:"Busco unes pràctiques de 150 hores a Barcelona, animació primer. Si la meva llum encaixa amb el teu món, digues hola.",
+  footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting i compositing · Barcelona",
+  aboutProject:"Sobre aquest projecte",whatIDid:"Què hi he fet",viewArt:"Veure a ArtStation",placeholder:"Placeholder",
+  ph1:"Placeholder — breakdown / detall per afegir",ph2:"Placeholder — pla final / comp per afegir",
+  reelCap:"Reel · Veure",playReel:"Reprodueix la reel",close:"Tanca el projecte",prev:"Projecte anterior",next:"Projecte següent",image:"Imatge",projectImages:"Imatges del projecte",open:"Obre",sections:"Seccions",projects:"Projectes"},
+ es:{work:"Proyectos",reel:"Reel",about:"Sobre mí",contact:"Contacto",downloadCv:"Descargar CV",portfolio:"Portafolio",
+  headline:"Artista 3D / VFX",headlineSub:"· Lighting y compositing en el centro",
+  heroPara:"El lighting y el compositing son mi centro, con FX, modeling, texturing y pipeline alrededor. Lidero el lighting de Afloat y busco unas prácticas de 150 horas en Barcelona, animación primero.",
+  seeWork:"Ver los proyectos",watchReel:"Ver la reel",workKicker:"01 · Proyectos",workTitle:"Seis planos,",workTitleEm:"iluminados por mí.",
+  workSub:"Haz clic en cualquier proyecto para ver qué hice en él.",reelKicker:"02 · Reel",reelTitle:"La reel.",reelTitleEm:"Un minuto.",
+  reelSub:"Lighting y compositing, plano a plano.",watchYt:"Ver en YouTube",disciplines:"Disciplinas",tools:"Herramientas",
+  tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Grado de Animación y VFX, La Salle URL",tl3:"Cortos y teasers: El Vals Nocturn, Bip Bob, El Destí Final",
+  aboutKicker:"03 · Sobre mí",aboutTitle:"¡Hola! Soy",aboutLead:"Me importa cómo se siente un plano — y la luz es cómo llego ahí. La luz cálida mediterránea es mi referencia: persigo la sensación del sol de media tarde y la pongo en los planos animados. Fuera de horario, probablemente miro películas tanto por el lighting como por la historia.",
+  based:"Base",basedV:"Zona de Barcelona",looking:"Busco",lookingV:"Prácticas de 150 h, animación primero",center:"Centro",centerV:"Lighting y compositing",also:"También",
+  contactKicker:"04 · Contacto",contactTitle:"Iluminemos",contactTitleEm:"el próximo plano.",
+  contactLead:"Busco unas prácticas de 150 horas en Barcelona, animación primero. Si mi luz encaja con tu mundo, di hola.",
+  footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting y compositing · Barcelona",
+  aboutProject:"Sobre este proyecto",whatIDid:"Qué hice",viewArt:"Ver en ArtStation",placeholder:"Placeholder",
+  ph1:"Placeholder — breakdown / detalle por añadir",ph2:"Placeholder — plano final / comp por añadir",
+  reelCap:"Reel · Ver",playReel:"Reproducir la reel",close:"Cerrar el proyecto",prev:"Proyecto anterior",next:"Proyecto siguiente",image:"Imagen",projectImages:"Imágenes del proyecto",open:"Abrir",sections:"Secciones",projects:"Proyectos"},
+};
+const DISC_I18N: Record<Lang,string[]> = {en:DISCIPLINES,ca:["Lighting","Compositing","FX","Modeling","Texturing","Pipeline"],es:["Lighting","Compositing","FX","Modeling","Texturing","Pipeline"]};
+type ProjI18n={kind:string;year:string;role:string;blurb:string;details:string[];note?:string};
+const P_I18N: Record<string,Partial<Record<Lang,ProjI18n>>> = {
+ atic:{ca:{kind:"Lighting i compositing",year:"Juny 2025",role:"Set dressing, lighting, compositing",blurb:"Un àtic reil·luminat com un interior inspirat en Coco: llum lila de TV contra llum càlida d'espelmes, ajustat a referència a Nuke.",details:["Set dressing i lighting d'ambient, inspirat en Coco.","Rebot lila de TV contra llum càlida d'espelmes.","Glow, bloom i color ajustats a Nuke."]},
+       es:{kind:"Lighting y compositing",year:"Junio 2025",role:"Set dressing, lighting, compositing",blurb:"Un ático reiluminado como un interior inspirado en Coco: luz morada de TV contra luz cálida de velas, ajustado a referencia en Nuke.",details:["Set dressing y lighting de ambiente, inspirado en Coco.","Rebote morado de TV contra luz cálida de velas.","Glow, bloom y color ajustados en Nuke."]}},
+ valsNocturn:{ca:{kind:"Curtmetratge · La Salle",year:"Gener — juny 2025",role:"Lighting i Environment",blurb:"Lighting d'entorns i escenes per a un curt nocturn: llum de lluna contra pràctics càlids, acabat a Nuke.",details:["Entorns nocturns interiors i exteriors il·luminats.","Llum de lluna equilibrada amb pràctics càlids.","Comps finals amb boira i sensació de lent."]},
+       es:{kind:"Cortometraje · La Salle",year:"Enero — junio 2025",role:"Lighting y Environment",blurb:"Lighting de entornos y escenas para un corto nocturno: luz de luna contra prácticos cálidos, acabado en Nuke.",details:["Entornos nocturnos interiores y exteriores iluminados.","Luz de luna equilibrada con prácticos cálidos.","Comps finales con niebla y sensación de lente."]}},
+ matchMovie:{ca:{kind:"Lighting i compositing",year:"Gener 2025",role:"Character lighting i compositing",blurb:"Lighting de personatge i look development ajustats a un fotograma de pel·lícula, acabat amb gra i halació a Nuke.",details:["Lighting i paleta ajustats a un fotograma de pel·lícula.","SSS de pell i ratios de rim ajustats al plate.","Gra, halació i grade a Nuke."]},
+       es:{kind:"Lighting y compositing",year:"Enero 2025",role:"Character lighting y compositing",blurb:"Lighting de personaje y look development ajustados a un fotograma de película, acabado con grano y halación en Nuke.",details:["Lighting y paleta ajustados a un fotograma de película.","SSS de piel y ratios de rim ajustados al plate.","Grano, halación y grade en Nuke."]}},
+ afloat:{ca:{kind:"Curtmetratge · La Salle",year:"Setembre 2025 — actualitat",role:"Lead Lighting Artist",blurb:"Lidero el lighting: colorscript, llum de personatges i entorns, i el pipeline des del qual l'equip renderitza i composita.",details:["Colorscript i direcció general de lighting.","Muntatge Solaris/USD i rigs mestres de lighting.","Plantilles de Nuke que unifiquen atmosfera i grade."],note:"En producció a La Salle. Estrena prevista el setembre de 2027 a Phenomena Experience. Encara es mostra: colorscript, en progrés."},
+       es:{kind:"Cortometraje · La Salle",year:"Septiembre 2025 — actualidad",role:"Lead Lighting Artist",blurb:"Lidero el lighting: colorscript, luz de personajes y entornos, y el pipeline desde el que el equipo renderiza y composita.",details:["Colorscript y dirección general de lighting.","Montaje Solaris/USD y rigs maestros de lighting.","Plantillas de Nuke que unifican atmósfera y grade."],note:"En producción en La Salle. Estreno previsto en septiembre de 2027 en Phenomena Experience. Aún se muestra: colorscript, en progreso."}},
+ bipBob:{ca:{kind:"Teaser · La Salle",year:"Maig — juny 2024",role:"VFX / FX",blurb:"Simulació de líquids per a un teaser de bar de còctels a Blender, integrada i composada als plans finals.",details:["Simulacions de splash de còctel a Blender.","Shaders de vidre i líquid sota llum de bar.","Passes compostos per a highlights i claredat."]},
+       es:{kind:"Teaser · La Salle",year:"Mayo — junio 2024",role:"VFX / FX",blurb:"Simulación de líquidos para un teaser de bar de cócteles en Blender, integrada y compuesta en los planos finales.",details:["Simulaciones de splash de cóctel en Blender.","Shaders de vidrio y líquido bajo luz de bar.","Passes compuestos para highlights y claridad."]}},
+ destiFinal:{ca:{kind:"Teaser · La Salle",year:"Setembre 2024 — gener 2025",role:"Generalista 3D / VFX",blurb:"Muntatge d'escenes, lighting i compositing entre departaments, desenvolupant el look pictòric final del teaser.",details:["Assets de diversos departaments muntats en render layers.","Shading pictòric i tractament de comp a Nuke.","FX integrat als plans finals."]},
+       es:{kind:"Teaser · La Salle",year:"Septiembre 2024 — enero 2025",role:"Generalista 3D / VFX",blurb:"Montaje de escenas, lighting y compositing entre departamentos, desarrollando el look pictórico final del teaser.",details:["Assets de varios departamentos montados en render layers.","Shading pictórico y tratamiento de comp en Nuke.","FX integrado en los planos finales."]}},
+};
+function localize(p:Project,lang:Lang):Project{const t=P_I18N[p.id]?.[lang];return t?{...p,...t}:p;}
+
 function Arrow({ dir = "ne" }: { dir?: "ne" | "down" | "right" }) {
   const d = dir === "down" ? "M12 4v14m0 0 6-6m-6 6-6-6" : dir === "right" ? "M4 12h14m0 0-6-6m6 6-6 6" : "M6 18 18 6m0 0H9m9 0v9";
   return (<svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>);
 }
 
-function ReelPlayer() {
+function ReelPlayer({ t }: { t: Record<string,string> }) {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="reel">
@@ -157,41 +224,41 @@ function ReelPlayer() {
           title="Alex del Pino — Lighting & Compositing Reel"
           allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
       ) : (
-        <button type="button" onClick={() => setPlaying(true)} aria-label="Play the reel" className="reel-play">
+        <button type="button" onClick={() => setPlaying(true)} aria-label={t.playReel} className="reel-play">
           <img src={REEL_POSTER} alt="" width={1280} height={720} loading="lazy" decoding="async" />
           <span className="play-dot" aria-hidden="true">▶</span>
-          <span className="reel-cap">Reel · Watch</span>
+          <span className="reel-cap">{t.reelCap}</span>
         </button>
       )}
     </div>
   );
 }
 
-function ProjectOverlay({ project, index, onClose, onOpen }: {
-  project: Project; index: number; onClose: () => void; onOpen: (id: string) => void;
+function ProjectOverlay({ project, index, onClose, onOpen, t }: {
+  project: Project; index: number; onClose: () => void; onOpen: (id: string) => void; t: Record<string,string>;
 }) {
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const [slide, setSlide] = useState(0);
   const slides = [
     { src: project.image, pos: project.imagePosition, cap: project.imageAlt, placeholder: false },
-    { src: project.image, pos: "20% 20%", cap: "Placeholder — breakdown / detail frame to add", placeholder: true },
-    { src: project.image, pos: "80% 80%", cap: "Placeholder — final frame / comp pass to add", placeholder: true },
+    { src: project.image, pos: "20% 20%", cap: t.ph1, placeholder: true },
+    { src: project.image, pos: "80% 80%", cap: t.ph2, placeholder: true },
   ];
   const cur = slides[slide];
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={project.title}>
-      <button type="button" className="overlay-side overlay-side-l" onClick={() => onOpen(prev.id)} aria-label={`Previous project: ${prev.title}`}><span>←</span><small>{prev.title}</small></button>
+      <button type="button" className="overlay-side overlay-side-l" onClick={() => onOpen(prev.id)} aria-label={`${t.prev}: ${prev.title}`}><span>←</span><small>{prev.title}</small></button>
       <div className="overlay-card">
-        <button type="button" className="overlay-close" onClick={onClose} aria-label="Close project">✕</button>
+        <button type="button" className="overlay-close" onClick={onClose} aria-label={t.close}>✕</button>
         <div className="slideshow">
           <img key={slide} src={cur.src} alt={cur.cap} style={{ objectPosition: cur.pos }} className="overlay-img slide-in" />
-          {cur.placeholder ? <span className="slide-tag">Placeholder</span> : null}
+          {cur.placeholder ? <span className="slide-tag">{t.placeholder}</span> : null}
           <p className="slide-cap">{cur.cap}</p>
-          <div className="slide-thumbs" role="tablist" aria-label="Project images">
+          <div className="slide-thumbs" role="tablist" aria-label={t.projectImages}>
             {slides.map((sl, i) => (
               <button key={i} type="button" role="tab" aria-selected={slide === i} className={slide === i ? "thumb on" : "thumb"}
-                onClick={() => setSlide(i)} aria-label={`Image ${i + 1}`}>
+                onClick={() => setSlide(i)} aria-label={`${t.image} ${i + 1}`}>
                 <img src={sl.src} alt="" style={{ objectPosition: sl.pos }} />
               </button>
             ))}
@@ -202,21 +269,31 @@ function ProjectOverlay({ project, index, onClose, onOpen }: {
           <h3>{project.title}</h3>
           <p className="overlay-role">{project.role}</p>
           <div className="overlay-cols">
-            <div><h4>About this project</h4><p>{project.blurb}</p>{project.note ? <p className="overlay-note">{project.note}</p> : null}</div>
-            <div><h4>What I did</h4><ul>{project.details.map((d) => <li key={d}>✓ {d}</li>)}</ul></div>
+            <div><h4>{t.aboutProject}</h4><p>{project.blurb}</p>{project.note ? <p className="overlay-note">{project.note}</p> : null}</div>
+            <div><h4>{t.whatIDid}</h4><ul>{project.details.map((d) => <li key={d}>✓ {d}</li>)}</ul></div>
           </div>
           <div className="chip-row">{project.tools.map((t) => <span key={t} className="chip">{t}</span>)}</div>
           <div className="overlay-actions">
-            <a className="btn btn-primary" href={project.artstationUrl} target="_blank" rel="noopener noreferrer">View on ArtStation <Arrow /></a>
+            <a className="btn btn-primary" href={project.artstationUrl} target="_blank" rel="noopener noreferrer">{t.viewArt} <Arrow /></a>
           </div>
         </div>
       </div>
-      <button type="button" className="overlay-side overlay-side-r" onClick={() => onOpen(next.id)} aria-label={`Next project: ${next.title}`}><span>→</span><small>{next.title}</small></button>
+      <button type="button" className="overlay-side overlay-side-r" onClick={() => onOpen(next.id)} aria-label={`${t.next}: ${next.title}`}><span>→</span><small>{next.title}</small></button>
     </div>
   );
 }
 
 export function Portfolio() {
+  const [lang, setLang] = useState<Lang>("en");
+  const t = T[lang];
+  const L = projects.map((p) => localize(p, lang));
+  useEffect(() => {
+    const saved = window.localStorage.getItem("portfolio-lang") as Lang | null;
+    if (saved && T[saved]) setLang(saved);
+    else { const b = navigator.language.slice(0,2); if (b === "ca" || b === "es") setLang(b); }
+  }, []);
+  const chooseLang = (l: Lang) => { setLang(l); window.localStorage.setItem("portfolio-lang", l); document.documentElement.lang = l; };
+  const onDarkMove = (e: React.MouseEvent<HTMLElement>) => { const el = e.currentTarget; const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); };
   const [openId, setOpenId] = useState<string | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
   const onHeroMove = (e: React.MouseEvent) => { const el = heroRef.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); };
@@ -250,11 +327,16 @@ export function Portfolio() {
   return (
     <div className="page">
       <header className="topbar">
-        <a className="brand" href="#top">Alex del Pino <span className="brand-sub">Portfolio</span></a>
-        <nav aria-label="Sections" className="menu">
-          <a href="#work">Work</a><a href="#reel">Reel</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a className="brand" href="#top">Alex del Pino <span className="brand-sub">{t.portfolio}</span></a>
+        <nav aria-label={t.sections} className="menu">
+          <a href="#work">{t.work}</a><a href="#reel">{t.reel}</a><a href="#about">{t.about}</a><a href="#contact">{t.contact}</a>
         </nav>
-        <a className="btn btn-small btn-header" href="/cv.pdf" download>Download CV</a>
+        <div className="lang-switch" role="group" aria-label="Language / Idioma">
+          {(["ca","es","en"] as Lang[]).map((l) => (
+            <button key={l} type="button" className={lang === l ? "lang-btn on" : "lang-btn"} onClick={() => chooseLang(l)} aria-pressed={lang === l}>{l.toUpperCase()}</button>
+          ))}
+        </div>
+        <a className="btn btn-small btn-header" href="/cv.pdf" download>{t.downloadCv}</a>
       </header>
 
       <main id="top">
@@ -266,24 +348,23 @@ export function Portfolio() {
           <span className="corner corner-bl">Barcelona</span>
           <span className="corner corner-br">FX · Pipeline</span>
           <div className="hero-inner">
-            <p className="hero-headline">3D / VFX Artist <span>· Lighting &amp; Compositing at the center</span></p>
+            <p className="hero-headline">{t.headline} <span>{t.headlineSub}</span></p>
             <h1 className="hero-title">Alex<br />Del Pino</h1>
-            <div className="hero-cards" role="list" aria-label="Projects">
-              {projects.map((proj, i) => (
+            <div className="hero-cards" role="list" aria-label={t.projects}>
+              {L.map((proj, i) => (
                 <button key={proj.id} type="button" role="listitem" className="hero-card"
-                  style={{ ["--accent" as string]: ACCENTS[i % ACCENTS.length], animationDelay: `${i * 0.45}s` }}
-                  onClick={() => openProject(proj.id)} aria-label={`Open ${proj.title}`}>
+                  style={{ ["--accent" as string]: ACCENTS[i % ACCENTS.length], animationDelay: `${i * 0.65}s` }}
+                  onClick={() => openProject(proj.id)} aria-label={`${t.open} ${proj.title}`}>
                   <img src={proj.image} alt={proj.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async"
                     style={{ objectPosition: proj.imagePosition }} />
                   <span className="hero-card-meta"><small>{proj.kind}</small>{proj.title}</span>
                 </button>
               ))}
             </div>
-            <p className="hero-para">Lighting and compositing are my center, with FX, modeling, texturing and pipeline around them.
-              I lead the lighting on <em>Afloat</em> and I&rsquo;m open to a 150-hour internship in Barcelona, animation first.</p>
+<p className="hero-para">{t.heroPara}</p>
             <div className="cta-row">
-              <a className="btn btn-hero-primary" href="#work">See the work</a>
-              <a className="btn btn-hero-ghost" href="#reel">Watch the reel</a>
+              <a className="btn btn-hero-primary" href="#work">{t.seeWork}</a>
+              <a className="btn btn-hero-ghost" href="#reel">{t.watchReel}</a>
               <a className="btn btn-hero-ghost" href="/cv.pdf" download>CV <Arrow dir="down" /></a>
             </div>
           </div>
@@ -292,13 +373,13 @@ export function Portfolio() {
         {/* 01 WORK — familiar grid, images first */}
         <section id="work" className="section" aria-label="Work">
           <div className="wrap wrap-wide">
-            <p className="kicker reveal">01 · Work</p>
-            <h2 className="reveal">Six shots, <em>lit by me.</em></h2>
-            <p className="sub reveal">Click any project to see what I did on it.</p>
+            <p className="kicker reveal">{t.workKicker}</p>
+            <h2 className="reveal">{t.workTitle} <em>{t.workTitleEm}</em></h2>
+            <p className="sub reveal">{t.workSub}</p>
             <div className="masonry">
-              {projects.map((p, i) => (
+              {L.map((p, i) => (
                 <button key={p.id} type="button" className={`work-card reveal reveal-${i % 3}`}
-                  onClick={() => openProject(p.id)} aria-label={`Open ${p.title}`}>
+                  onClick={() => openProject(p.id)} aria-label={`${t.open} ${p.title}`}>
                   <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" style={{ objectPosition: p.imagePosition }} />
                   <span className="work-meta"><strong>{p.title}</strong><span className="work-role">{p.role}</span><span className="work-date">{p.year}</span></span>
                 </button>
@@ -308,27 +389,28 @@ export function Portfolio() {
         </section>
 
         {/* 02 REEL — one message, big image, two buttons (Apple) */}
-        <section id="reel" className="section section-dark" aria-label="Reel and skills">
+        <section id="reel" className="section section-dark" aria-label={t.reel} onMouseMove={onDarkMove}>
+          <div className="dark-cross" aria-hidden="true" />
           <div className="wrap center">
-            <p className="kicker kicker-sky reveal">02 · Reel</p>
-            <h2 className="reveal">The reel. <em>One minute.</em></h2>
-            <p className="sub sub-light reveal">Lighting and compositing, shot by shot.</p>
-            <div className="reveal"><ReelPlayer /></div>
+            <p className="kicker kicker-sky reveal">{t.reelKicker}</p>
+            <h2 className="reveal">{t.reelTitle} <em>{t.reelTitleEm}</em></h2>
+            <p className="sub sub-light reveal">{t.reelSub}</p>
+            <div className="reveal"><ReelPlayer t={t} /></div>
             <div className="cta-row reveal">
-              <a className="btn btn-primary" href={REEL} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-              <a className="btn btn-ghost-light" href="/cv.pdf" download>Download CV</a>
+              <a className="btn btn-primary" href={REEL} target="_blank" rel="noopener noreferrer">{t.watchYt}</a>
+              <a className="btn btn-ghost-light" href="/cv.pdf" download>{t.downloadCv}</a>
             </div>
             <div className="proof-grid reveal">
               <div className="skills">
-                <p className="proof-label">Disciplines</p>
-                <ol className="discipline-list">{DISCIPLINES.map((d) => <li key={d}>{d}</li>)}</ol>
-                <p className="proof-label">Tools</p>
+                <p className="proof-label">{t.disciplines}</p>
+                <ol className="discipline-list">{DISC_I18N[lang].map((d) => <li key={d}>{d}</li>)}</ol>
+                <p className="proof-label">{t.tools}</p>
                 <div className="chip-row chip-row-dark">{TOOLS.map((t) => <span key={t} className="chip">{t}</span>)}</div>
               </div>
               <ul className="timeline">
-                <li><strong>2025 — now</strong> Lead Lighting Artist, <em>Afloat</em> (La Salle)</li>
-                <li><strong>2023 — 2027</strong> Animation &amp; VFX degree, La Salle URL</li>
-                <li><strong>2024 — 2025</strong> Shorts &amp; teasers: <em>El Vals Nocturn</em>, <em>Bip Bob</em>, <em>El Destí Final</em></li>
+                <li><strong>2025 —</strong> {t.tl1}</li>
+                <li><strong>2023 — 2027</strong> {t.tl2}</li>
+                <li><strong>2024 — 2025</strong> {t.tl3}</li>
               </ul>
             </div>
           </div>
@@ -339,46 +421,42 @@ export function Portfolio() {
           <div className="wrap about-grid">
             <div className="about-photo reveal">
               <img src="/images/afloat.png" alt="Afloat colorscript, work in progress" loading="lazy" decoding="async" style={{ objectPosition: "82% 50%" }} />
-              <p className="media-cap"><strong>Not my photo yet</strong> — <em>Afloat</em> colorscript, work in progress. My photo goes here soon.</p>
             </div>
             <div className="reveal">
-              <p className="kicker">03 · About</p>
-              <h2>Hello! I&rsquo;m <em>Alex.</em></h2>
-              <p className="lead">I care about how a shot <em>feels</em> — and light is how I get there.
-                Warm Mediterranean light is my reference: I chase the feeling of late-afternoon sun
-                and put it into animated shots. Off the clock I&rsquo;m probably watching films
-                for the lighting as much as the story.</p>
+              <p className="kicker">{t.aboutKicker}</p>
+              <h2>{t.aboutTitle} <em>Alex.</em></h2>
+              <p className="lead">{t.aboutLead}</p>
               <div className="fact-grid">
-                <div><small>Based</small><strong>Barcelona area</strong></div>
-                <div><small>Looking for</small><strong>150h internship, animation first</strong></div>
-                <div><small>Center</small><strong>Lighting &amp; compositing</strong></div>
-                <div><small>Also</small><strong>FX · Modeling · Texturing · Pipeline</strong></div>
+                <div><small>{t.based}</small><strong>{t.basedV}</strong></div>
+                <div><small>{t.looking}</small><strong>{t.lookingV}</strong></div>
+                <div><small>{t.center}</small><strong>{t.centerV}</strong></div>
+                <div><small>{t.also}</small><strong>FX · Modeling · Texturing · Pipeline</strong></div>
               </div>
             </div>
           </div>
         </section>
 
         {/* 04 CONTACT — strong final */}
-        <section id="contact" className="section section-dark contact" aria-label="Contact">
+        <section id="contact" className="section section-dark contact" aria-label={t.contact} onMouseMove={onDarkMove}>
+          <div className="dark-cross" aria-hidden="true" />
           <div className="wrap center">
-            <p className="kicker kicker-sky reveal">04 · Contact</p>
-            <h2 className="contact-title reveal">Let&rsquo;s light<br /><em>the next shot.</em></h2>
-            <p className="lead lead-light reveal">Looking for a 150-hour internship in Barcelona, animation first.
-              If my light fits your world, say hello.</p>
+            <p className="kicker kicker-sky reveal">{t.contactKicker}</p>
+            <h2 className="contact-title reveal">{t.contactTitle}<br /><em>{t.contactTitleEm}</em></h2>
+            <p className="lead lead-light reveal">{t.contactLead}</p>
             <a className="btn btn-big reveal" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <div className="cta-row reveal">
-              <a className="btn btn-ghost-light" href="/cv.pdf" download>Download CV <Arrow dir="down" /></a>
-              <a className="btn btn-ghost-light" href={REEL} target="_blank" rel="noopener noreferrer">Reel <Arrow /></a>
+              <a className="btn btn-ghost-light" href="/cv.pdf" download>{t.downloadCv} <Arrow dir="down" /></a>
+              <a className="btn btn-ghost-light" href={REEL} target="_blank" rel="noopener noreferrer">{t.reel} <Arrow /></a>
               <a className="btn btn-ghost-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
               <a className="btn btn-ghost-light" href={ARTSTATION} target="_blank" rel="noopener noreferrer">ArtStation <Arrow /></a>
             </div>
-            <p className="footer-line">Alex del Pino · @aldepix · 3D / VFX · Lighting &amp; Compositing · Barcelona</p>
+            <p className="footer-line">{t.footer}</p>
           </div>
         </section>
       </main>
 
       {openId && openIndex >= 0 ? (
-        <ProjectOverlay key={openId} project={projects[openIndex]} index={openIndex} onClose={closeProject} onOpen={openProject} />
+        <ProjectOverlay key={openId + lang} t={t} project={L[openIndex]} index={openIndex} onClose={closeProject} onOpen={openProject} />
       ) : null}
     </div>
   );
