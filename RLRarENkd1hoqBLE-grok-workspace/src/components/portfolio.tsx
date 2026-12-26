@@ -8,6 +8,8 @@ const REEL_POSTER = "/images/aticInteriorLighting.png";
 const EMAIL = "aldepix.art@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/aldepix/";
 const ARTSTATION = "https://www.artstation.com/aldepix";
+const INSTAGRAM = "https://www.instagram.com/aldepix/";
+const X_PROFILE = "https://x.com/aldepix";
 
 type Project = {
   id: string; title: string; kind: string; year: string; role: string;
@@ -292,9 +294,30 @@ export function Portfolio() {
     if (saved && T[saved]) setLang(saved);
     else { const b = navigator.language.slice(0,2); if (b === "ca" || b === "es") setLang(b); }
   }, []);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setIntro(false); setEntered(true); return; }
+    document.body.style.overflow = "hidden";
+    const started = Date.now();
+    const tick = window.setInterval(() => setProgress((v) => Math.min(90, v + Math.random() * 14)), 120);
+    const preload = projects.map((pr) => new Promise<void>((res) => { const im = new Image(); im.onload = () => res(); im.onerror = () => res(); im.src = pr.image; }));
+    const done = Promise.all(preload);
+    const timeout = new Promise<void>((res) => window.setTimeout(res, 2600));
+    Promise.race([done, timeout]).then(() => {
+      const wait = Math.max(0, 950 - (Date.now() - started));
+      window.setTimeout(() => {
+        window.clearInterval(tick); setProgress(100);
+        window.setTimeout(() => { setIntro(false); setEntered(true); document.body.style.overflow = ""; }, 320);
+      }, wait);
+    });
+    return () => { window.clearInterval(tick); document.body.style.overflow = ""; };
+  }, []);
   const chooseLang = (l: Lang) => { setLang(l); window.localStorage.setItem("portfolio-lang", l); document.documentElement.lang = l; };
   const onDarkMove = (e: React.MouseEvent<HTMLElement>) => { const el = e.currentTarget; const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); };
   const [openId, setOpenId] = useState<string | null>(null);
+  const [intro, setIntro] = useState(true);
+  const [entered, setEntered] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const scrollRef = useRef(0);
   const heroRef = useRef<HTMLElement | null>(null);
   const onHeroMove = (e: React.MouseEvent) => { const el = heroRef.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); };
   const openIndex = projects.findIndex((p) => p.id === openId);
@@ -321,11 +344,33 @@ export function Portfolio() {
     return () => window.removeEventListener("keydown", onKey);
   }, [openId, openIndex]);
 
-  const openProject = (id: string) => { setOpenId(id); window.history.replaceState(null, "", `#project-${id}`); };
-  const closeProject = () => { setOpenId(null); window.history.replaceState(null, "", window.location.pathname); };
+  const openProject = (id: string) => {
+    if (!openId) scrollRef.current = window.scrollY;
+    setOpenId(id); window.history.replaceState(null, "", `#project-${id}`);
+  };
+  const closeProject = () => {
+    setOpenId(null); window.history.replaceState(null, "", window.location.pathname);
+    const y = scrollRef.current;
+    requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
+  };
+  useEffect(() => {
+    if (!openId) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prevOverflow; };
+  }, [openId]);
 
   return (
     <div className="page">
+      {intro ? (
+        <div className="intro" role="status" aria-label="Loading portfolio">
+          <div className="intro-cross" aria-hidden="true" />
+          <p className="intro-kicker">3D / VFX · Lighting &amp; Compositing</p>
+          <p className="intro-name">Alex<br />Del Pino</p>
+          <div className="intro-bar" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
+          <p className="intro-pct">{Math.round(progress)}%</p>
+        </div>
+      ) : null}
       <header className="topbar">
         <a className="brand" href="#top">Alex del Pino <span className="brand-sub">{t.portfolio}</span></a>
         <nav aria-label={t.sections} className="menu">
@@ -341,7 +386,7 @@ export function Portfolio() {
 
       <main id="top">
         {/* HERO — poster composition he loved, cleaned */}
-        <section className="hero" ref={heroRef} onMouseMove={onHeroMove} aria-label="Alex del Pino, 3D and VFX artist">
+        <section className={entered ? "hero entered" : "hero"} ref={heroRef} onMouseMove={onHeroMove} aria-label="Alex del Pino, 3D and VFX artist">
           <div className="hero-cross" aria-hidden="true" />
           <span className="corner corner-tl">Lighting</span>
           <span className="corner corner-tr">Compositing</span>
@@ -353,11 +398,11 @@ export function Portfolio() {
             <div className="hero-cards" role="list" aria-label={t.projects}>
               {L.map((proj, i) => (
                 <button key={proj.id} type="button" role="listitem" className="hero-card"
-                  style={{ ["--accent" as string]: ACCENTS[i % ACCENTS.length], animationDelay: `${i * 0.65}s` }}
+                  style={{ ["--accent" as string]: ACCENTS[i % ACCENTS.length], ["--i" as string]: i }}
                   onClick={() => openProject(proj.id)} aria-label={`${t.open} ${proj.title}`}>
                   <img src={proj.image} alt={proj.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async"
                     style={{ objectPosition: proj.imagePosition }} />
-                  <svg className="hero-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="97" rx="9" pathLength="100" /></svg>
+                  <span className="hero-ring" aria-hidden="true" />
                   <span className="hero-card-meta"><small>{proj.kind}</small>{proj.title}</span>
                 </button>
               ))}
@@ -445,10 +490,10 @@ export function Portfolio() {
             <h2 className="contact-title reveal">{t.contactTitle}<br /><em>{t.contactTitleEm}</em></h2>
             <p className="lead lead-light reveal">{t.contactLead}</p>
             <a className="btn btn-big reveal" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <div className="cta-row reveal">
-              <a className="btn btn-ghost-light" href="/cv.pdf" download>{t.downloadCv} <Arrow dir="down" /></a>
-              <a className="btn btn-ghost-light" href={REEL} target="_blank" rel="noopener noreferrer">{t.reel} <Arrow /></a>
+            <div className="cta-row social-row reveal">
+              <a className="btn btn-ghost-light" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram <Arrow /></a>
               <a className="btn btn-ghost-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
+              <a className="btn btn-ghost-light" href={X_PROFILE} target="_blank" rel="noopener noreferrer">X <Arrow /></a>
               <a className="btn btn-ghost-light" href={ARTSTATION} target="_blank" rel="noopener noreferrer">ArtStation <Arrow /></a>
             </div>
             <p className="footer-line">{t.footer}</p>
