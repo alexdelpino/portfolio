@@ -19,6 +19,8 @@ type Project = {
   tools: string[];
   details: string[];
   note?: string;
+  /* Fill with the exact ArtStation project permalink when published. */
+  artstationUrl: string;
 };
 
 /*
@@ -30,6 +32,7 @@ type Project = {
 const projects: Project[] = [
   {
     id: "atic",
+    artstationUrl: "https://www.artstation.com/aldepix",
     title: "Atic Interior Lighting",
     kind: "Lighting & compositing",
     year: "June 2025",
@@ -48,6 +51,7 @@ const projects: Project[] = [
   },
   {
     id: "valsNocturn",
+    artstationUrl: "https://www.artstation.com/aldepix",
     title: "El Vals Nocturn",
     kind: "Short film · La Salle",
     year: "January — June 2025",
@@ -66,6 +70,7 @@ const projects: Project[] = [
   },
   {
     id: "matchMovie",
+    artstationUrl: "https://www.artstation.com/aldepix",
     title: "Lighting Match Movie",
     kind: "Lighting & compositing",
     year: "January 2025",
@@ -84,6 +89,7 @@ const projects: Project[] = [
   },
   {
     id: "afloat",
+    artstationUrl: "https://www.artstation.com/aldepix",
     title: "Afloat",
     kind: "Short film · La Salle",
     year: "September 2025 — present",
@@ -103,6 +109,7 @@ const projects: Project[] = [
   },
   {
     id: "bipBob",
+    artstationUrl: "https://www.artstation.com/aldepix",
     title: "Bip Bob Splash",
     kind: "Teaser · La Salle",
     year: "May — June 2024",
@@ -121,6 +128,7 @@ const projects: Project[] = [
   },
   {
     id: "destiFinal",
+    artstationUrl: "https://www.artstation.com/aldepix",
     title: "El Destí Final",
     kind: "Teaser · La Salle",
     year: "September 2024 — January 2025",
@@ -246,6 +254,7 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
           </figure>
         </Reveal>
         <Reveal className={flip ? "lg:col-span-5 lg:order-1" : "lg:col-span-5"}>
+          <div className="rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8">
           <p className="text-lg leading-relaxed text-ink">{project.blurb}</p>
           <dl className="mt-7 space-y-3 border-t border-line pt-5 text-sm">
             <div className="flex justify-between gap-6"><dt className="text-muted">Role</dt><dd className="text-right font-medium">{project.role}</dd></div>
@@ -260,6 +269,11 @@ function ProjectSpread({ project, index }: { project: Project; index: number }) 
               </li>
             ))}
           </ul>
+          <a href={project.artstationUrl} target="_blank" rel="noopener noreferrer"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90">
+            View on ArtStation ↗
+          </a>
+          </div>
         </Reveal>
       </div>
     </article>
@@ -423,6 +437,17 @@ export function Portfolio() {
                   </a>
                 ))}
               </nav>
+              <div className="card-row mt-10 flex snap-x gap-4 overflow-x-auto pb-4" aria-label="Project gallery">
+                {projects.map((project) => (
+                  <a key={project.id} href={`#project-${project.id}`} className="group w-40 shrink-0 snap-start sm:w-52">
+                    <span className="block overflow-hidden rounded-xl ring-1 ring-line">
+                      <img src={project.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: project.imagePosition }}
+                        className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </span>
+                    <span className="mt-2 block truncate text-sm font-medium group-hover:text-accent">{project.title}</span>
+                  </a>
+                ))}
+              </div>
             </Reveal>
             <div className="mt-6">
               {projects.map((project, i) => <ProjectSpread key={project.id} project={project} index={i} />)}
@@ -501,6 +526,17 @@ export function Portfolio() {
                   </a>
                 ))}
               </nav>
+              <div className="card-row mt-10 flex snap-x gap-4 overflow-x-auto pb-4" aria-label="Project gallery">
+                {projects.map((project) => (
+                  <a key={project.id} href={`#project-${project.id}`} className="group w-40 shrink-0 snap-start sm:w-52">
+                    <span className="block overflow-hidden rounded-xl ring-1 ring-line">
+                      <img src={project.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: project.imagePosition }}
+                        className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </span>
+                    <span className="mt-2 block truncate text-sm font-medium group-hover:text-accent">{project.title}</span>
+                  </a>
+                ))}
+              </div>
             </Reveal>
           </section>
         </div>
