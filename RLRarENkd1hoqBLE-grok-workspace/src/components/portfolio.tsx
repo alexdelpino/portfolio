@@ -212,7 +212,7 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
+    <main className="mx-auto w-full max-w-7xl px-6 pt-16 pb-32 sm:px-10 sm:pt-24">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <button type="button" onClick={onClose} className="btn px-5 py-2.5">← All my projects</button>
         <p className="kicker">{index + 1} / {projects.length}</p>
@@ -296,8 +296,8 @@ export function Portfolio() {
 
   return (
     <div id="top" className="min-h-screen text-ink">
-      <header className="sticky top-0 z-40 border-b border-line bg-[#141210]/90 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+      <header className="sticky top-0 z-40 bg-[#141210]/80 backdrop-blur-xl">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4 sm:px-10">
           <a href="#top" onClick={() => setOpenId(null)} className="font-display text-xl">Alex del Pino <span className="ml-1 align-middle text-[11px] font-sans font-bold tracking-[0.25em] text-accent uppercase">Lighting / Comp</span></a>
           <nav aria-label="Page" className="flex items-center gap-5 text-sm font-semibold sm:gap-8">
             <a href="#work" onClick={() => setOpenId(null)} className="hover:text-accent">Projects</a>
@@ -313,13 +313,9 @@ export function Portfolio() {
       ) : (
       <main className="w-full">
         {/* MISE composition, original cream editorial tone */}
-        <section className="relative overflow-hidden pt-10 pb-16 sm:pt-14">
+        <section className="relative overflow-hidden pt-16 pb-24 sm:pt-24 sm:pb-32">
           <span aria-hidden="true" className="bubble" style={{ width: 150, height: 150, right: "6%", top: 30 }} />
-          <span aria-hidden="true" className="bubble" style={{ width: 74, height: 74, right: "17%", top: 130, animationDelay: "1.4s" }} />
-          <span aria-hidden="true" className="bubble" style={{ width: 52, height: 52, left: "5%", top: 180, animationDelay: "2.2s" }} />
-          <p aria-hidden="true" className="absolute top-8 left-5 text-[11px] font-bold tracking-[0.3em] text-muted uppercase sm:left-8">— Lighting</p>
-          <p aria-hidden="true" className="absolute top-8 right-5 text-[11px] font-bold tracking-[0.3em] text-muted uppercase sm:right-8">Compositing —</p>
-          <div className="relative mx-auto w-full max-w-6xl px-5 text-center sm:px-8">
+          <div className="relative mx-auto w-full max-w-7xl px-6 text-center sm:px-10">
             <p className="rise kicker">Lighting &amp; Compositing Artist · Growing into Houdini FX · Barcelona</p>
             <h1 className="rise rise-2 hero-name mt-2 text-[21vw] uppercase sm:text-[11rem]">Alex<br />del Pino</h1>
           </div>
@@ -328,10 +324,10 @@ export function Portfolio() {
             onPointerMove={(e) => { if (!drag.current || !rowRef.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 6) drag.current.moved = true; rowRef.current.scrollLeft = drag.current.left - dx; }}
             onPointerUp={() => { window.setTimeout(() => { drag.current = null; }, 0); }}
             onClickCapture={(e) => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation(); } }}
-            className="card-row relative z-10 -mt-[3.5vw] flex snap-x snap-mandatory scroll-mt-24 items-start gap-4 overflow-x-auto px-5 pt-4 pb-8 sm:-mt-14 sm:gap-6 sm:px-[7vw]" aria-label="Projects">
+            className="card-row relative z-10 -mt-[3.5vw] flex snap-x snap-mandatory scroll-mt-24 items-start gap-6 overflow-x-auto px-6 pt-6 pb-10 sm:-mt-14 sm:gap-8 sm:px-[8vw]" aria-label="Projects">
             {projects.map((project, i) => (
               <button key={project.id} type="button" onClick={() => openProject(project.id)}
-                className={`project-card w-44 shrink-0 snap-center cursor-pointer sm:w-60 ${i % 3 === 1 ? "mt-12 sm:mt-20" : i % 3 === 2 ? "mt-5 sm:mt-10" : ""}`}>
+                className={`project-card w-52 shrink-0 snap-center cursor-pointer sm:w-72 ${i % 3 === 1 ? "mt-12 sm:mt-20" : i % 3 === 2 ? "mt-5 sm:mt-10" : ""}`}>
                 <img src={project.image} alt={project.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async" draggable={false}
                   className="aspect-[3/4] w-full object-cover" style={{ objectPosition: project.imagePosition }} />
                 <span className="card-label">
@@ -341,7 +337,7 @@ export function Portfolio() {
               </button>
             ))}
           </div>
-          <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <div className="relative mx-auto w-full max-w-7xl px-6 sm:px-10">
             <p className="rise rise-3 mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed text-muted">
               I light and composite animated worlds — mood, atmosphere and the final frame.
               Lead Lighting on <em className="text-ink">Afloat</em> at La Salle, now looking for a
@@ -353,7 +349,7 @@ export function Portfolio() {
               <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">ArtStation ↗</a>
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">LinkedIn ↗</a>
             </div>
-            <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-ink pt-8 text-sm sm:grid-cols-4">
+            <dl className="mt-20 grid grid-cols-2 gap-8 border-t border-line pt-10 text-sm sm:grid-cols-4">
               <div><dt className="kicker">Currently</dt><dd className="mt-1.5 font-semibold">Lead Lighting, Afloat</dd></div>
               <div><dt className="kicker">Looking for</dt><dd className="mt-1.5 font-semibold">150-hour internship</dd></div>
               <div><dt className="kicker">Based in</dt><dd className="mt-1.5 font-semibold">Barcelona area</dd></div>
@@ -362,15 +358,15 @@ export function Portfolio() {
           </div>
         </section>
 
-        <section id="projects" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
+        <section id="projects" className="mx-auto w-full max-w-7xl scroll-mt-24 px-6 py-24 sm:px-10 sm:py-36">
           <Reveal>
             <p className="kicker">01 · My projects</p>
             <h2 className="mt-3 text-5xl sm:text-7xl">The <span className="italic-accent">projects</span></h2>
           </Reveal>
-          <div className="mt-16 space-y-20">
+          <div className="mt-24 space-y-28 sm:space-y-36">
             {projects.map((project, i) => (
               <Reveal key={project.id}>
-                <article className="grid items-center gap-8 md:grid-cols-12">
+                <article className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
                   <a href={`#project-${project.id}`} onClick={(e) => { e.preventDefault(); openProject(project.id); }}
                     className={`group block md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}>
                     <span className="frame block">
@@ -403,16 +399,16 @@ export function Portfolio() {
         </section>
 
         <section className="cinema">
-          <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="mx-auto w-full max-w-7xl px-6 py-24 sm:px-10 sm:py-32">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="text-4xl sm:text-6xl">The <span className="italic text-[#c9a45c]">reel</span></h2>
               <p className="kicker !text-[#a79e8d]">50 seconds, sound on</p>
             </div>
-            <div className="mt-10"><ReelPlayer /></div>
+            <div className="mt-14"><ReelPlayer /></div>
           </div>
         </section>
 
-        <section id="about" className="mx-auto w-full max-w-3xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
+        <section id="about" className="mx-auto w-full max-w-3xl scroll-mt-24 px-6 py-24 sm:px-10 sm:py-32">
           <Reveal>
             <p className="kicker">02 · About me</p>
             <h2 className="mt-3 text-4xl sm:text-5xl">Behind the <span className="italic-accent">light</span></h2>
@@ -436,8 +432,8 @@ export function Portfolio() {
         </section>
 
         {/* ending */}
-        <section id="contact" className="scroll-mt-24 border-t border-ink bg-[#1e1b17]">
-          <div className="mx-auto w-full max-w-6xl px-5 py-20 text-center sm:px-8 sm:py-28">
+        <section id="contact" className="scroll-mt-24 bg-[#1a1714]">
+          <div className="mx-auto w-full max-w-7xl px-6 py-28 text-center sm:px-10 sm:py-40">
             <Reveal>
               <p className="kicker">03 · Contact me</p>
               <h2 className="mx-auto mt-4 max-w-3xl text-5xl leading-[1.02] sm:text-7xl">
@@ -460,7 +456,7 @@ export function Portfolio() {
       )}
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-muted sm:px-8">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-6 py-10 sm:px-10 text-sm text-muted sm:px-8">
           <p>© 2026 Alex del Pino Sempere</p>
           <p className="font-display italic">Lighting &amp; Compositing · Barcelona</p>
           <a href={`mailto:${EMAIL}`} className="font-semibold hover:text-ink">{EMAIL}</a>
