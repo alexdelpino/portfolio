@@ -130,3 +130,6 @@ a:hover .polaroid, a:focus-visible .polaroid { transform: rotate(0deg) translate
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .polaroid { transition: none; }
 }
+.card-row{scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.card-row::-webkit-scrollbar{display:none}
+.card-row:active{cursor:grabbing}

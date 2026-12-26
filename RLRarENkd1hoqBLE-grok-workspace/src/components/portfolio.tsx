@@ -392,7 +392,26 @@ export function Portfolio() {
               </span>
             </div>
 
-            <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-7 border-t-2 border-ink pt-8 text-sm sm:grid-cols-4">
+            
+            <div id="work" className="rise rise-4 card-row -mx-8 mt-14 flex snap-x gap-5 overflow-x-auto px-8 pt-6 pb-8 sm:-mx-14 sm:px-14">
+              {projects.map((project, i) => (
+                <a key={project.id} href={`#project-${project.id}`}
+                  onClick={(e) => { e.preventDefault(); openProject(project.id); }}
+                  className="group w-44 shrink-0 snap-start sm:w-52"
+                  style={{ marginTop: `${[0,26,10,34,14,28][i]}px` }}>
+                  <span className="polaroid tape block" style={{ transform: `rotate(${i % 2 === 0 ? -1.6 : 1.4}deg)` }}>
+                    <img src={project.image} alt={project.imageAlt} loading={i<3?"eager":"lazy"} decoding="async" draggable={false}
+                      style={{ objectPosition: project.imagePosition }}
+                      className="aspect-[3/4] w-full object-cover" />
+                    <span className="mt-2.5 flex items-baseline justify-between px-1 pb-1">
+                      <span className="font-hand text-2xl leading-none">{project.title}</span>
+                      <span className="text-xs font-bold text-accent">{String(i+1).padStart(2,"0")}</span>
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-7 border-t-2 border-ink pt-8 text-sm sm:grid-cols-4">
               <div><dt className="font-hand text-2xl text-accent">currently</dt><dd className="mt-0.5 font-semibold">Lead Lighting, Afloat</dd></div>
               <div><dt className="font-hand text-2xl text-accent">looking for</dt><dd className="mt-0.5 font-semibold">150-hour internship</dd></div>
               <div><dt className="font-hand text-2xl text-accent">based in</dt><dd className="mt-0.5 font-semibold">Barcelona area</dd></div>
@@ -401,6 +420,49 @@ export function Portfolio() {
           </div>
         </section>
 
+        <div className="margin-line mx-auto w-full max-w-6xl px-8 sm:px-14">
+          <section className="scroll-mt-24 py-16 sm:py-24">
+            <Reveal>
+              <p className="font-hand text-3xl text-accent">01 — the projects, explained</p>
+              <h2 className="mt-2 text-5xl sm:text-7xl">What each one <span className="underlined">is<Squiggle /></span></h2>
+            </Reveal>
+            <div className="mt-16 space-y-20">
+              {projects.map((project, i) => (
+                <Reveal key={project.id}>
+                  <article className={`grid items-center gap-8 md:grid-cols-12 ${i % 2 ? "" : ""}`}>
+                    <a href={`#project-${project.id}`} onClick={(e) => { e.preventDefault(); openProject(project.id); }}
+                      className={`group block md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}>
+                      <span className="polaroid tape block" style={{ transform: `rotate(${i % 2 ? 1 : -1}deg)` }}>
+                        <span className="block overflow-hidden">
+                          <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async"
+                            style={{ objectPosition: ["20% 80%","80% 20%","15% 15%","30% 70%","70% 30%","85% 75%"][i], transform: "scale(1.65)" }}
+                            className="aspect-[16/10] w-full object-cover" />
+                        </span>
+                        <span className="mt-2.5 block px-1 pb-1 font-hand text-2xl leading-none text-muted">detail crop — full frame inside →</span>
+                      </span>
+                    </a>
+                    <div className={`md:col-span-5 ${i % 2 ? "md:order-1" : ""}`}>
+                      <p className="text-sm font-bold tracking-[0.2em] text-accent uppercase">{String(i+1).padStart(2,"0")} · {project.kind} · {project.year}</p>
+                      <h3 className="mt-2 text-4xl sm:text-5xl">{project.title}</h3>
+                      <p className="mt-3 font-semibold"><span className="hl">{project.role}</span></p>
+                      <p className="mt-4 leading-relaxed text-muted">{project.blurb}</p>
+                      <ul className="mt-5 space-y-2 text-[15px] text-muted">
+                        {project.details.map((d) => (
+                          <li key={d} className="flex gap-2"><span className="font-hand text-2xl leading-none text-accent">✓</span><span>{d}</span></li>
+                        ))}
+                      </ul>
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <a href={`#project-${project.id}`} onClick={(e) => { e.preventDefault(); openProject(project.id); }} className="btn px-6 py-2.5 text-sm">Open project →</a>
+                        <a href={project.artstationUrl} target="_blank" rel="noopener noreferrer" className="btn px-6 py-2.5 text-sm">ArtStation ↗</a>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+</div>
         {/* cinema: the reel */}
         <section className="cinema">
           <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
@@ -413,37 +475,6 @@ export function Portfolio() {
         </section>
 
         <div className="margin-line mx-auto w-full max-w-6xl px-8 sm:px-14">
-          <section id="work" className="scroll-mt-24 py-16 sm:py-24">
-            <Reveal>
-              <p className="font-hand text-3xl text-accent">01 — selected work, pinned to the page</p>
-              <h2 className="mt-2 text-5xl sm:text-7xl">The <span className="underlined">projects<Squiggle /></span></h2>
-            </Reveal>
-            <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 min-[480px]:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project, i) => (
-                <Reveal key={project.id}>
-                  <a href={`#project-${project.id}`}
-                    onClick={(e) => { e.preventDefault(); openProject(project.id); }}
-                    className="group block">
-                    <span className="polaroid tape block" style={{ transform: `rotate(${i % 2 === 0 ? -1.1 : 1}deg)` }}>
-                      <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async"
-                        style={{ objectPosition: project.imagePosition }}
-                        className="aspect-[4/3] w-full object-cover" />
-                      <span className="mt-3 flex items-baseline justify-between gap-3 px-1">
-                        <span className="font-hand text-[1.7rem] leading-none">{project.title}</span>
-                        <span className="shrink-0 text-xs font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
-                      </span>
-                      <span className="mt-1 block px-1 pb-1 text-sm text-muted">{project.kind} · {project.year}</span>
-                    </span>
-                    <span className="mt-4 flex items-baseline justify-between gap-3 px-1 text-sm">
-                      <span className="font-semibold group-hover:text-accent">{project.role}</span>
-                      <span className="shrink-0 font-hand text-2xl text-accent">open →</span>
-                    </span>
-                  </a>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
           <section id="about" className="cutline scroll-mt-24 py-16 sm:py-24">
             <Reveal>
               <p className="font-hand text-3xl text-accent">02 — about me, briefly</p>
