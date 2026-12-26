@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #e6e0d4;
-  --color-bg-deep: #d9d2c4;
-  --color-surface: #f3efe6;
-  --color-ink: #2a2723;
-  --color-muted: #534e46;
-  --color-line: #c9c2b4;
-  --color-pill: #b7d6e8;
-  --color-pill-ink: #163544;
-  --color-accent: #1f5168;
-  --font-display: "Fraunces", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
-  --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+  --color-bg: #fbfbfd;
+  --color-bg-deep: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-line: #d2d2d7;
+  --color-pill: #0071e3;
+  --color-pill-ink: #ffffff;
+  --color-accent: #0066cc;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
 }
 
 @layer base {
@@ -35,7 +35,23 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+
+  header {
+    background: rgb(251 251 253 / 0.8);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  [class*="tracking-widest"] {
+    letter-spacing: 0.02em;
+  }
+
+  img {
+    border-radius: 18px;
   }
 
   button:not(:disabled),
