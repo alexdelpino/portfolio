@@ -231,52 +231,100 @@ function ReelPlayer() {
 }
 
 
-function ProjectSpread({ project, index }: { project: Project; index: number }) {
-  const flip = index % 2 === 1;
+
+function ProjectDetail({ project, index, onClose, onOpen }: {
+  project: Project; index: number; onClose: () => void; onOpen: (id: string) => void;
+}) {
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
   return (
-    <article id={`project-${project.id}`} className="scroll-mt-28 border-t border-line py-14 first:border-t-0 sm:py-20">
-      <Reveal>
-        <div className="flex items-baseline justify-between gap-4">
-          <p className="text-sm font-semibold tracking-[0.25em] text-accent uppercase">
-            {String(index + 1).padStart(2, "0")} — {project.kind}
-          </p>
-          <p className="shrink-0 text-sm text-muted">{project.year}</p>
+    <main className="mx-auto w-full max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <button type="button" onClick={onClose}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 py-2.5 font-medium transition-colors hover:border-accent hover:text-accent">
+          ← All projects
+        </button>
+        <p className="text-sm text-muted tabular-nums">{index + 1} / {projects.length}</p>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => onOpen(prev.id)} aria-label={`Previous project: ${prev.title}`}
+            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent">← Prev</button>
+          <button type="button" onClick={() => onOpen(next.id)} aria-label={`Next project: ${next.title}`}
+            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent">Next →</button>
         </div>
-        <h3 className="mt-3 font-display text-4xl tracking-wide uppercase sm:text-6xl">{project.title}</h3>
-      </Reveal>
-      <div className={`mt-8 grid items-start gap-8 lg:grid-cols-12 lg:gap-12`}>
-        <Reveal className={flip ? "lg:col-span-7 lg:order-2" : "lg:col-span-7"}>
-          <figure>
-            <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async"
-              style={{ objectPosition: project.imagePosition }}
-              className="aspect-[16/10] w-full rounded-2xl object-cover ring-1 ring-line" />
-            {project.note ? <figcaption className="mt-3 text-sm text-muted">{project.note}</figcaption> : null}
-          </figure>
-        </Reveal>
-        <Reveal className={flip ? "lg:col-span-5 lg:order-1" : "lg:col-span-5"}>
-          <div className="rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8">
-          <p className="text-lg leading-relaxed text-ink">{project.blurb}</p>
-          <dl className="mt-7 space-y-3 border-t border-line pt-5 text-sm">
-            <div className="flex justify-between gap-6"><dt className="text-muted">Role</dt><dd className="text-right font-medium">{project.role}</dd></div>
-            <div className="flex justify-between gap-6"><dt className="text-muted">Tools</dt><dd className="text-right font-medium">{project.tools.join(" · ")}</dd></div>
-          </dl>
-          <h4 className="mt-8 text-sm font-semibold tracking-[0.2em] text-muted uppercase">What I did</h4>
-          <ul className="mt-4 space-y-3">
+      </div>
+
+      <p className="mt-12 text-sm font-semibold tracking-[0.25em] text-accent uppercase">
+        {String(index + 1).padStart(2, "0")} — {project.kind}
+      </p>
+      <h1 className="mt-3 font-display text-5xl leading-[0.95] tracking-wide uppercase sm:text-7xl">{project.title}</h1>
+      <p className="mt-4 text-muted">{project.year} · {project.role}</p>
+
+      <figure className="mt-10">
+        <img src={project.image} alt={project.imageAlt} decoding="async"
+          style={{ objectPosition: project.imagePosition }}
+          className="aspect-[16/10] w-full rounded-2xl object-cover ring-1 ring-line" />
+        {project.note ? <figcaption className="mt-3 text-sm text-muted">{project.note}</figcaption> : null}
+      </figure>
+
+      <div className="mt-12 grid items-start gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="text-2xl leading-relaxed text-ink">{project.blurb}</p>
+          <h2 className="mt-12 text-sm font-semibold tracking-[0.2em] text-muted uppercase">What I did</h2>
+          <ul className="mt-5 border-t border-line">
             {project.details.map((d, i) => (
-              <li key={d} className="grid grid-cols-[2rem_1fr] gap-2 leading-relaxed text-muted">
+              <li key={d} className="grid grid-cols-[3rem_1fr] gap-3 border-b border-line py-5 text-lg leading-relaxed text-muted">
                 <span className="font-display text-accent tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <span>{d}</span>
               </li>
             ))}
           </ul>
+        </div>
+        <aside className="rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8 lg:col-span-5">
+          <dl className="space-y-4 text-sm">
+            <div className="flex justify-between gap-6"><dt className="text-muted">Role</dt><dd className="text-right font-medium">{project.role}</dd></div>
+            <div className="flex justify-between gap-6 border-t border-line pt-4"><dt className="text-muted">Kind</dt><dd className="text-right font-medium">{project.kind}</dd></div>
+            <div className="flex justify-between gap-6 border-t border-line pt-4"><dt className="text-muted">When</dt><dd className="text-right font-medium">{project.year}</dd></div>
+            <div className="flex justify-between gap-6 border-t border-line pt-4"><dt className="text-muted">Tools</dt><dd className="text-right font-medium">{project.tools.join(" · ")}</dd></div>
+          </dl>
           <a href={project.artstationUrl} target="_blank" rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90">
+            className="mt-8 flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90">
             View on ArtStation ↗
           </a>
-          </div>
-        </Reveal>
+        </aside>
       </div>
-    </article>
+
+      <nav aria-label="All projects" className="mt-20 border-t border-line pt-10">
+        <h2 className="font-display text-3xl tracking-wide uppercase">Browse all projects</h2>
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {projects.map((p, i) => (
+            <button key={p.id} type="button" onClick={() => onOpen(p.id)} aria-current={p.id === project.id || undefined}
+              className="group text-left">
+              <span className={`block overflow-hidden rounded-xl ring-2 ${p.id === project.id ? "ring-accent" : "ring-line"}`}>
+                <img src={p.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: p.imagePosition }}
+                  className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              </span>
+              <span className={`mt-2 block text-sm font-medium ${p.id === project.id ? "text-accent" : "group-hover:text-accent"}`}>
+                {String(i + 1).padStart(2, "0")} {p.title}{p.id === project.id ? " · Viewing" : ""}
+              </span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">
+          <button type="button" onClick={() => onOpen(prev.id)}
+            className="rounded-2xl border border-line p-6 text-left transition-colors hover:border-accent">
+            <span className="text-sm text-muted">← Previous project</span>
+            <span className="mt-2 block font-display text-2xl tracking-wide uppercase">{prev.title}</span>
+            <span className="mt-1 block text-sm text-muted">{prev.role} · {prev.year}</span>
+          </button>
+          <button type="button" onClick={() => onOpen(next.id)}
+            className="rounded-2xl border border-line p-6 text-left transition-colors hover:border-accent sm:text-right">
+            <span className="text-sm text-muted">Next project →</span>
+            <span className="mt-2 block font-display text-2xl tracking-wide uppercase">{next.title}</span>
+            <span className="mt-1 block text-sm text-muted">{next.role} · {next.year}</span>
+          </button>
+        </div>
+      </nav>
+    </main>
   );
 }
 
@@ -297,28 +345,58 @@ const toolGroups = [
 export function Portfolio() {
   const rowRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const openIndex = projects.findIndex((p) => p.id === openId);
+
+  const openProject = (id: string) => {
+    setOpenId(id);
+    window.history.replaceState(null, "", `#project-${id}`);
+    window.scrollTo({ top: 0 });
+  };
+  const closeProject = () => {
+    setOpenId(null);
+    window.history.replaceState(null, "", "#work");
+    window.setTimeout(() => document.getElementById("work")?.scrollIntoView(), 50);
+  };
 
   useEffect(() => {
-    const id = window.location.hash.replace("#", "");
-    if (id.startsWith("project-")) {
-      window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 80);
-    }
+    const fromHash = () => {
+      const id = window.location.hash.replace("#project-", "");
+      if (projects.some((p) => p.id === id)) setOpenId(id);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
   }, []);
+
+  useEffect(() => {
+    if (openIndex < 0) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeProject();
+      if (e.key === "ArrowRight") openProject(projects[(openIndex + 1) % projects.length].id);
+      if (e.key === "ArrowLeft") openProject(projects[(openIndex - 1 + projects.length) % projects.length].id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   return (
     <div id="top" className="min-h-screen bg-bg text-ink">
       <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-md">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-          <a href="#top" className="font-display text-lg tracking-wide uppercase">Alex del Pino</a>
+          <a href="#top" onClick={() => setOpenId(null)} className="font-display text-lg tracking-wide uppercase">Alex del Pino</a>
           <nav aria-label="Page" className="flex items-center gap-5 text-sm sm:gap-8">
-            <a href="#work" className="text-muted transition-colors hover:text-ink">Work</a>
-            <a href="#about" className="hidden text-muted transition-colors hover:text-ink sm:inline">About</a>
-            <a href="#contact" className="text-muted transition-colors hover:text-ink">Contact</a>
+            <a href="#work" onClick={() => setOpenId(null)} className="text-muted transition-colors hover:text-ink">Work</a>
+            <a href="#about" onClick={() => setOpenId(null)} className="hidden text-muted transition-colors hover:text-ink sm:inline">About</a>
+            <a href="#contact" onClick={() => setOpenId(null)} className="text-muted transition-colors hover:text-ink">Contact</a>
             <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="rounded-full bg-ink px-4 py-2 font-medium text-bg transition-opacity hover:opacity-85">CV ↓</a>
           </nav>
         </div>
       </header>
 
+      {openIndex >= 0 ? (
+        <ProjectDetail project={projects[openIndex]} index={openIndex} onClose={closeProject} onOpen={openProject} />
+      ) : (
       <main className="w-full">
 <section className="poster-glow relative overflow-hidden pt-10 pb-14 sm:pt-14">
             <span aria-hidden="true" className="bubble floaty top-16 right-[8%] hidden h-40 w-40 sm:block" />
@@ -345,6 +423,7 @@ export function Portfolio() {
                 <a
                   key={project.id}
                   href={`#project-${project.id}`}
+                  onClick={(e) => { e.preventDefault(); openProject(project.id); }}
                   className={`group relative w-44 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[1.6rem] text-left shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] ring-1 ring-white/15 transition-transform duration-500 hover:-translate-y-2 sm:w-60 ${i % 3 === 1 ? "mt-10 sm:mt-16" : i % 3 === 2 ? "mt-4 sm:mt-8" : ""}`}
                 >
                   <img src={project.image} alt={project.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="aspect-[3/4.4] w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: project.imagePosition }} />
@@ -429,64 +508,99 @@ export function Portfolio() {
             <Reveal>
               <p className="text-sm font-semibold tracking-[0.25em] text-accent uppercase">Selected work</p>
               <h2 className="mt-3 font-display text-5xl tracking-wide uppercase sm:text-7xl">The projects</h2>
-              <p className="mt-4 max-w-xl text-lg text-muted">Six pieces, explained here — no clicking through pages. What each one is, and exactly what I did on it.</p>
-              <nav aria-label="Project index" className="mt-8 flex flex-wrap gap-2">
-                {projects.map((project, i) => (
-                  <a key={project.id} href={`#project-${project.id}`} className="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:border-accent hover:text-ink">
-                    {String(i + 1).padStart(2, "0")} {project.title}
-                  </a>
-                ))}
-              </nav>
-              <div className="card-row mt-10 flex snap-x gap-4 overflow-x-auto pb-4" aria-label="Project gallery">
-                {projects.map((project) => (
-                  <a key={project.id} href={`#project-${project.id}`} className="group w-40 shrink-0 snap-start sm:w-52">
-                    <span className="block overflow-hidden rounded-xl ring-1 ring-line">
-                      <img src={project.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: project.imagePosition }}
-                        className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    </span>
-                    <span className="mt-2 block truncate text-sm font-medium group-hover:text-accent">{project.title}</span>
-                  </a>
-                ))}
-              </div>
+              <p className="mt-4 text-lg text-muted">Lighting, compositing and FX.</p>
             </Reveal>
-            <div className="mt-6">
-              {projects.map((project, i) => <ProjectSpread key={project.id} project={project} index={i} />)}
+            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
+              {projects.map((project, i) => (
+                <Reveal key={project.id}>
+                  <a href={`#project-${project.id}`}
+                    onClick={(e) => { e.preventDefault(); openProject(project.id); }}
+                    className="group block">
+                    <span className="relative block overflow-hidden rounded-2xl ring-1 ring-line">
+                      <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async"
+                        style={{ objectPosition: project.imagePosition }}
+                        className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <span className="absolute top-3 left-3 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="absolute right-4 bottom-4 left-4">
+                        <span className="block font-display text-lg tracking-wide text-white uppercase sm:text-2xl">{project.title}</span>
+                        <span className="mt-1 block text-xs text-white/80 sm:text-sm">{project.kind}</span>
+                      </span>
+                    </span>
+                    <span className="mt-3 flex items-baseline justify-between gap-3 text-sm">
+                      <span className="font-medium group-hover:text-accent">{project.role}</span>
+                      <span className="shrink-0 text-muted">Open →</span>
+                    </span>
+                  </a>
+                </Reveal>
+              ))}
             </div>
           </section>
 
           <section id="about" className="scroll-mt-24 border-t border-line py-16 sm:py-24">
             <Reveal>
               <p className="text-sm font-semibold tracking-[0.25em] text-accent uppercase">About</p>
-              <h2 className="mt-3 font-display text-5xl tracking-wide uppercase sm:text-7xl">Light first.</h2>
+              <h2 className="mt-3 font-display text-5xl leading-[0.95] tracking-wide uppercase sm:text-7xl">
+                Behind<br />the light
+              </h2>
             </Reveal>
-            <div className="mt-12 grid items-start gap-10 md:grid-cols-12">
-              <Reveal className="md:col-span-4">
-                <div className="overflow-hidden rounded-2xl bg-[#1b1035] ring-1 ring-line">
-                  <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
-                </div>
-                <p className="mt-3 text-sm text-muted">Alex del Pino Sempere</p>
-              </Reveal>
-              <div className="md:col-span-8">
-                <Reveal>
-                  <p className="max-w-2xl text-xl leading-relaxed text-ink">
-                    Lighting &amp; compositing artist with a generalist 3D base, growing into
-                    Houdini FX. I lead the lighting on <em>Afloat</em> at La Salle, and I care
-                    about one thing above all: the final frame, and how light tells the story.
-                  </p>
-                </Reveal>
-                <Reveal>
-                  <dl className="mt-10 border-t border-line">
+
+            <div className="mt-14 grid items-start gap-12 md:grid-cols-12">
+              <Reveal className="md:col-span-5">
+                <figure className="md:sticky md:top-28">
+                  <div className="overflow-hidden rounded-2xl bg-[#1b1035] ring-1 ring-line">
+                    <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
+                  </div>
+                  <figcaption className="mt-4 flex items-baseline justify-between gap-4">
+                    <span className="font-display text-xl tracking-wide uppercase">Alex del Pino</span>
+                    <span className="text-sm text-muted">Barcelona area</span>
+                  </figcaption>
+                  <dl className="mt-6 border-t border-line">
                     {facts.map(([k, v]) => (
-                      <div key={k} className="grid gap-1 border-b border-line py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                        <dt className="text-sm font-medium text-accent">{k}</dt>
+                      <div key={k} className="grid gap-0.5 border-b border-line py-3.5">
+                        <dt className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">{k}</dt>
                         <dd className="font-medium">{v}</dd>
                       </div>
                     ))}
                   </dl>
-                </Reveal>
+                </figure>
+              </Reveal>
+
+              <div className="md:col-span-7">
                 <Reveal>
-                  <h3 className="mt-12 text-sm font-semibold tracking-[0.2em] text-muted uppercase">Tools</h3>
-                  <dl className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+                  <p className="text-2xl leading-snug text-ink sm:text-3xl">
+                    I&apos;m a lighting &amp; compositing artist. I build the mood of a shot —
+                    where the light falls, what it hides, and how the final frame feels.
+                  </p>
+                  <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+                    At La Salle I lead the lighting direction on the short film <em className="text-ink">Afloat</em>:
+                    colorscript, character and environment light, and the Solaris/USD pipeline
+                    the team renders and composites from. Around that centre sits a generalist
+                    3D base, and a growing specialism in Houdini FX.
+                  </p>
+                </Reveal>
+
+                <Reveal>
+                  <div className="mt-14 border-t border-line">
+                    {[
+                      ["01", "Light", "Mood, atmosphere and story, lit in Maya and Houdini/Solaris with Arnold, RenderMan and Karma."],
+                      ["02", "Composite", "The final image in Nuke: integration, grain, glow and grade, matched to reference."],
+                      ["03", "Grow into FX", "Simulations in Houdini, lit and composited by the same hand that made them."],
+                    ].map(([n, t, d]) => (
+                      <div key={n} className="grid gap-2 border-b border-line py-7 sm:grid-cols-[4rem_10rem_1fr] sm:gap-6">
+                        <span className="font-display text-accent tabular-nums">{n}</span>
+                        <h3 className="font-display text-2xl tracking-wide uppercase">{t}</h3>
+                        <p className="leading-relaxed text-muted">{d}</p>
+                      </div>
+                    ))}
+                  </div>
+                </Reveal>
+
+                <Reveal>
+                  <h3 className="mt-14 text-sm font-semibold tracking-[0.2em] text-muted uppercase">Tools</h3>
+                  <dl className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
                     {toolGroups.map(([k, v]) => (
                       <div key={k} className="border-t border-line pt-4">
                         <dt className="font-medium">{k}</dt>
@@ -494,7 +608,7 @@ export function Portfolio() {
                       </div>
                     ))}
                   </dl>
-                  <p className="mt-8 text-sm text-muted">Catalan and Spanish, native. English for technical communication in production.</p>
+                  <p className="mt-10 text-sm text-muted">Catalan and Spanish, native. English for technical communication in production.</p>
                 </Reveal>
               </div>
             </div>
@@ -528,7 +642,7 @@ export function Portfolio() {
               </nav>
               <div className="card-row mt-10 flex snap-x gap-4 overflow-x-auto pb-4" aria-label="Project gallery">
                 {projects.map((project) => (
-                  <a key={project.id} href={`#project-${project.id}`} className="group w-40 shrink-0 snap-start sm:w-52">
+                  <a key={project.id} href={`#project-${project.id}`} onClick={(e) => { e.preventDefault(); openProject(project.id); }} className="group w-40 shrink-0 snap-start sm:w-52">
                     <span className="block overflow-hidden rounded-xl ring-1 ring-line">
                       <img src={project.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: project.imagePosition }}
                         className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -541,6 +655,7 @@ export function Portfolio() {
           </section>
         </div>
       </main>
+      )}
 
       <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-muted sm:px-8">
