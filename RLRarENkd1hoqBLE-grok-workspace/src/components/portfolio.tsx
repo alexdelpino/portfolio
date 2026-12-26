@@ -338,6 +338,7 @@ function ProjectDetail({
   onSelect: (project: Project) => void;
 }) {
   const index = projects.findIndex((item) => item.id === project.id);
+  const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
 
   useEffect(() => {
@@ -347,14 +348,41 @@ function ProjectDetail({
   return (
     <main className="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <section className="rise pt-8 pb-16 sm:pt-12">
-        <button
-          type="button"
-          onClick={onBack}
-          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-5 text-sm font-medium transition-colors hover:border-ink"
-        >
-          <span className="transition-transform duration-200 group-hover:-translate-x-0.5">←</span>
-          All work
-        </button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={onBack}
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-5 text-sm font-medium transition-colors hover:border-ink"
+          >
+            <span className="transition-transform duration-200 group-hover:-translate-x-0.5">←</span>
+            All work
+          </button>
+          <nav aria-label="Project" className="flex items-center gap-2 text-sm">
+            <button
+              type="button"
+              onClick={() => onSelect(previous)}
+              aria-label={`Previous project: ${previous.title}`}
+              className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-4 font-medium transition-colors hover:border-ink"
+            >
+              <span className="transition-transform duration-200 group-hover:-translate-x-0.5">←</span>
+              <span className="hidden sm:inline">{previous.title}</span>
+              <span className="sm:hidden">Previous</span>
+            </button>
+            <span className="px-1 text-muted tabular-nums">
+              {index + 1} / {projects.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => onSelect(next)}
+              aria-label={`Next project: ${next.title}`}
+              className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-4 font-medium transition-colors hover:border-ink"
+            >
+              <span className="hidden sm:inline">{next.title}</span>
+              <span className="sm:hidden">Next</span>
+              <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+            </button>
+          </nav>
+        </div>
 
         <p className="mt-10 text-sm font-medium text-accent">
           {project.role} · {project.kind}
@@ -413,23 +441,77 @@ function ProjectDetail({
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-5 border-t border-line pt-8 sm:flex-row sm:items-center">
-          <div>
-            <p className="text-sm text-muted">Next project</p>
-            <p className="mt-1 font-display text-3xl font-medium tracking-tight">{next.title}</p>
-            <p className="mt-1 text-sm text-muted">
-              {next.role} · {next.year}
+        <nav aria-label="All projects" className="mt-16 border-t border-line pt-8">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="font-display text-3xl font-medium tracking-tight">Browse all projects</h2>
+              <p className="mt-1 text-sm text-muted">Jump straight to any project, or step through them in order.</p>
+            </div>
+            <p className="text-sm text-muted tabular-nums">
+              {index + 1} of {projects.length} · use ← → keys
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onSelect(next)}
-            className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-ink px-6 font-medium text-bg transition-opacity hover:opacity-85"
-          >
-            View {next.title}
-            <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-          </button>
-        </div>
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {projects.map((item) => {
+              const isCurrent = item.id === project.id;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(item)}
+                    aria-current={isCurrent ? "page" : undefined}
+                    className={`group block w-full cursor-pointer overflow-hidden rounded-xl text-left ring-1 transition ${
+                      isCurrent ? "ring-2 ring-accent" : "ring-line hover:ring-ink"
+                    }`}
+                  >
+                    <span className="relative block overflow-hidden">
+                      <img
+                        src={item.image}
+                        alt=""
+                        loading="lazy"
+                        style={{ objectPosition: item.imagePosition }}
+                        className={`aspect-[16/10] w-full object-cover transition duration-500 ${
+                          isCurrent ? "" : "group-hover:scale-[1.03]"
+                        }`}
+                      />
+                      {isCurrent ? (
+                        <span className="absolute top-2 left-2 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-white">
+                          Viewing
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="block px-3 py-2.5">
+                      <span className={`block truncate text-sm font-medium ${isCurrent ? "text-accent" : ""}`}>
+                        {item.title}
+                      </span>
+                      <span className="mt-0.5 block truncate text-xs text-muted">{item.role}</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => onSelect(previous)}
+              className="group cursor-pointer rounded-xl border border-line px-5 py-4 text-left transition-colors hover:border-ink"
+            >
+              <span className="text-sm text-muted">← Previous project</span>
+              <span className="mt-1 block font-display text-2xl font-medium tracking-tight">{previous.title}</span>
+              <span className="mt-1 block text-sm text-muted">{previous.role} · {previous.year}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelect(next)}
+              className="group cursor-pointer rounded-xl border border-line px-5 py-4 text-right transition-colors hover:border-ink"
+            >
+              <span className="text-sm text-muted">Next project →</span>
+              <span className="mt-1 block font-display text-2xl font-medium tracking-tight">{next.title}</span>
+              <span className="mt-1 block text-sm text-muted">{next.role} · {next.year}</span>
+            </button>
+          </div>
+        </nav>
       </section>
     </main>
   );
@@ -455,6 +537,10 @@ export function Portfolio() {
     if (!selected) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setSelected(null);
+      const index = projects.findIndex((item) => item.id === selected.id);
+      if (event.key === "ArrowRight") setSelected(projects[(index + 1) % projects.length]);
+      if (event.key === "ArrowLeft")
+        setSelected(projects[(index - 1 + projects.length) % projects.length]);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
