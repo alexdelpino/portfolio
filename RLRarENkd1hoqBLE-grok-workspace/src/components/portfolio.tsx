@@ -297,7 +297,7 @@ export function Portfolio() {
 
       {/* Dark pill header, Rhea-style */}
       <header className="sticky top-3 z-40 px-3 sm:px-6">
-        <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 rounded-full bg-[#0b445b] px-5 py-3 text-[#f3ead9] shadow-[0_16px_40px_rgba(11,68,91,0.25)] sm:px-7">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 rounded-full bg-[#0b445b] px-5 py-3 text-[#f3ead9] shadow-[0_16px_40px_rgba(11,68,91,0.25)] sm:px-7">
           <a href="#top" onClick={() => setOpenId(null)} className="flex items-center gap-2 font-semibold">
             <Coral className="h-6 w-6 text-[#a9c6cf]" />
             <span className="hidden sm:inline">ALEX DEL PINO</span><span className="sm:hidden">ADP</span>
@@ -314,7 +314,7 @@ export function Portfolio() {
       {openIndex >= 0 ? (
         <ProjectDetail project={projects[openIndex]} index={openIndex} onClose={closeProject} onOpen={openProject} />
       ) : (
-      <main className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         {/* Poster discipline strip */}
         <div aria-hidden="true" className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y-2 border-ink/70 py-3 text-[11px] font-bold tracking-[.18em] uppercase sm:text-xs">
           {["Lighting","Compositing","Houdini FX","3D Generalist","Animation","VFX"].map((w) => (
@@ -322,56 +322,83 @@ export function Portfolio() {
           ))}
         </div>
 
-        {/* Hero collage */}
-        <section className="pt-12 pb-10 sm:pt-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-6">
-              <p className="font-display text-2xl font-semibold"><span className="sparkle">✦</span> Hello! I&apos;m Alex</p>
-              <p className="mt-4 flex flex-wrap gap-2">
-                <span className="chip chip-blue">Lighting</span>
-                <span className="chip">Compositing</span>
-                <span className="chip chip-blue">Houdini FX</span>
-              </p>
-              <h1 className="mt-6 text-[3.4rem] leading-[0.95] font-semibold uppercase sm:text-7xl">
-                I light<br /><span className="text-warm">animated</span><br />worlds
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                I&apos;m Alex del Pino, lead lighting artist on <em className="text-ink">Afloat</em> at La Salle,
-                growing into Houdini FX. Warm light, atmosphere and a final frame that feels right.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#work" className="btn btn-primary px-7 py-3">View my work →</a>
-                <a href="#reel" className="btn px-7 py-3">▶ Watch reel</a>
+        {/* Vision first: what he wants to do, not who he is */}
+        <section className="pt-8 pb-6 sm:pt-10">
+          <Reveal>
+            <p className="kicker"><span className="sparkle">✦</span> The direction</p>
+            <h1 className="mt-4 max-w-5xl text-[2.6rem] leading-[1.02] font-normal sm:text-6xl">
+              Warm Mediterranean light, <span className="italic-accent">put into animated worlds</span> — and the craft to make it move.
+            </h1>
+            <div className="mt-6 grid gap-6 border-t border-line pt-5 text-[15px] leading-relaxed text-muted sm:grid-cols-3">
+              <p><strong className="text-ink">Light first.</strong> Lighting &amp; compositing for animation cinema and advertising, where a shot feels right before it looks impressive.</p>
+              <p><strong className="text-ink">Growing into FX.</strong> Houdini simulations — water, atmosphere, small physical moments — built on a generalist 3D base.</p>
+              <p><strong className="text-ink">Next step.</strong> A 150-hour internship in Barcelona, animation first, learning inside a real production pipeline.</p>
+            </div>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <a href="#work" className="btn btn-primary px-5 py-2.5 text-sm">See the work ↓</a>
+              <a href="#reel" className="btn px-5 py-2.5 text-sm">▶ Reel</a>
+              <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="btn px-5 py-2.5 text-sm">CV ↓</a>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* Featured work */}
+        <section id="work" className="scroll-mt-28 pt-10">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className="kicker"><span className="sparkle">✦</span> Featured work</h2>
+                <p className="mt-3 font-display text-3xl leading-tight sm:text-4xl">Six shots, <span className="italic-accent">lit with intent</span>.</p>
               </div>
-              <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6 text-center sm:text-left">
-                {[["6", "projects"], ["150h", "internship sought"], ["2027", "Afloat premiere"]].map(([a,b]) => (
-                  <div key={b}><dt className="font-display text-3xl">{a}</dt><dd className="text-xs tracking-wide text-muted uppercase">{b}</dd></div>
-                ))}
-              </dl>
-            </Reveal>
-            <Reveal className="lg:col-span-6" delay={120}>
-              <div className="relative">
-                <div aria-hidden="true" className="absolute -top-6 right-6 h-56 w-56 rounded-full bg-[#a9c6cf]/80 sm:h-72 sm:w-72" />
-                <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680} loading="eager" decoding="async"
-                  className="relative ml-auto aspect-[4/5] w-3/4 rounded-[2rem] object-cover object-top shadow-[0_24px_60px_rgba(11,68,91,0.22)]" />
-                <img src="/images/aticInteriorLighting.png" alt="" width={640} height={400} loading="eager" decoding="async"
-                  className="absolute -bottom-8 left-0 w-1/2 rounded-2xl border-4 border-[#f3ead9] object-cover shadow-xl" />
-                <p className="absolute right-0 -bottom-8 max-w-[12rem] rounded-2xl bg-[#0b445b] px-4 py-3 text-sm text-[#f3ead9]">
-                  Designing light that makes shots <em className="text-[#a9c6cf]">feel</em> right.
-                </p>
-              </div>
+              <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="btn px-6 py-2.5 text-sm">View all on ArtStation ↗</a>
+            </div>
+          </Reveal>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, i) => (
+              <li key={project.id}><Reveal delay={(i % 3) * 80}>
+                <button type="button" onClick={() => openProject(project.id)}
+                  className="group block w-full overflow-hidden rounded-2xl border border-line bg-paper text-left shadow-[0_10px_36px_rgba(11,68,91,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(11,68,91,0.14)]">
+                  <span className="relative block overflow-hidden">
+                    <img src={project.image} alt={project.imageAlt} width={900} height={600} loading={i < 3 ? "eager" : "lazy"} decoding="async"
+                      style={{ objectPosition: project.imagePosition }}
+                      className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#f3ead9]/92 text-[#0b445b] shadow">→</span>
+                  </span>
+                  <span className="block px-4 py-3.5">
+                    <span className="font-display text-xl leading-tight group-hover:text-accent">{project.title}</span>
+                    <span className="mt-1 block text-sm text-muted">{project.kind} · {project.year.split("—")[0].trim()}</span>
+                    <span className="mt-2 block text-sm font-semibold text-accent">{project.role}</span>
+                  </span>
+                </button>
+              </Reveal></li>
+            ))}
+          </ul>
+          {/* Placeholder slot for a future piece */}
+          <div className="mt-6 rounded-2xl border-2 border-dashed border-line bg-paper/50 px-5 py-8 text-center">
+            <p className="kicker">Placeholder</p>
+            <p className="mt-2 text-muted">Next shot goes here — VFX piece in progress, January 2027.</p>
+          </div>
+        </section>
+
+        {/* Reel */}
+        <section id="reel" className="scroll-mt-28 pt-10">
+          <div className="rounded-3xl bg-[#0a3549] px-6 py-8 text-[#f3ead9] sm:px-8">
+            <Reveal>
+              <h2 className="kicker kicker-light">Reel</h2>
+              <p className="mt-3 font-display text-3xl leading-tight sm:text-4xl">Light, in <span className="italic text-[#8fc3d4]">motion</span>.</p>
+              <div className="mt-6"><ReelPlayer /></div>
             </Reveal>
           </div>
         </section>
 
         {/* About panel */}
-        <section id="about" className="scroll-mt-28 pt-14">
+        <section id="about" className="scroll-mt-28 pt-10">
           <Reveal>
-            <div className="grid overflow-hidden rounded-[2rem] bg-[#1e6d8c] text-[#f3ead9] lg:grid-cols-12">
+            <div className="grid overflow-hidden rounded-3xl bg-[#1e6d8c] text-[#f3ead9] lg:grid-cols-12">
               <img src="/images/afloat.png" alt="Afloat colorscript" width={1000} height={700} loading="lazy" decoding="async"
-                className="h-64 w-full object-cover object-[82%_50%] lg:col-span-4 lg:h-full" />
-              <div className="px-7 py-10 sm:px-10 lg:col-span-5">
-                <h2 className="text-3xl font-semibold uppercase sm:text-4xl">Hi, I&apos;m Alex del Pino</h2>
+                className="h-44 w-full object-cover object-[82%_50%] lg:col-span-4 lg:h-full" />
+              <div className="px-5 py-10 sm:px-7 lg:col-span-5">
+                <h2 className="text-2xl font-semibold uppercase sm:text-3xl">Hi, I&apos;m Alex del Pino</h2>
                 <p className="mt-4 leading-relaxed text-[#d7e6ea]">
                   Lighting &amp; compositing artist near Barcelona. I care about how a shot feels,
                   and light is how I get there. Off the clock I&apos;m probably watching films
@@ -379,7 +406,7 @@ export function Portfolio() {
                 </p>
                 <a href="#contact" className="mt-6 inline-block rounded-full border border-[#f3ead9]/60 px-5 py-2 text-sm font-semibold hover:bg-[#f3ead9] hover:text-[#0b445b]">More about me →</a>
               </div>
-              <ul className="space-y-4 px-7 py-10 text-[15px] font-medium sm:px-10 lg:col-span-3">
+              <ul className="space-y-4 px-5 py-10 text-[15px] font-medium sm:px-7 lg:col-span-3">
                 <li>◎ Based near Barcelona</li>
                 <li>◎ Looking for a 150h internship</li>
                 <li>◎ Open to animation first</li>
@@ -390,14 +417,14 @@ export function Portfolio() {
         </section>
 
         {/* What I do */}
-        <section className="pt-16">
+        <section className="pt-10">
           <Reveal><h2 className="kicker"><span className="sparkle">✦</span> What I do</h2></Reveal>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {services.map(([icon, title, text], i) => (
               <li key={title}><Reveal delay={i * 80}>
-                <div className="h-full rounded-3xl border border-line bg-paper px-6 py-7 shadow-[0_10px_30px_rgba(11,68,91,0.06)]">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1e6d8c] text-xl text-[#faf4e6]">{icon}</span>
-                  <h3 className="mt-5 text-xl font-semibold tracking-wide uppercase">{title}</h3>
+                <div className="h-full rounded-2xl border border-line bg-paper px-5 py-5 shadow-[0_10px_30px_rgba(11,68,91,0.06)]">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1e6d8c] text-xl text-[#faf4e6]">{icon}</span>
+                  <h3 className="mt-3 text-lg font-semibold tracking-wide uppercase">{title}</h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-muted">{text}</p>
                 </div>
               </Reveal></li>
@@ -406,9 +433,9 @@ export function Portfolio() {
         </section>
 
         {/* Skills + experience dark panel */}
-        <section className="pt-16">
+        <section className="pt-10">
           <Reveal>
-            <div className="grid gap-12 rounded-[2rem] bg-[#0b445b] px-7 py-12 text-[#f3ead9] sm:px-12 lg:grid-cols-3">
+            <div className="grid gap-12 rounded-3xl bg-[#0b445b] px-5 py-8 text-[#f3ead9] sm:px-8 lg:grid-cols-3">
               <div>
                 <h2 className="kicker kicker-light"><span aria-hidden="true">✦</span> Experience</h2>
                 <ul className="mt-7 space-y-7">
@@ -458,62 +485,13 @@ export function Portfolio() {
           </Reveal>
         </section>
 
-        {/* Featured work */}
-        <section id="work" className="scroll-mt-28 pt-16">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="kicker"><span className="sparkle">✦</span> Featured work</h2>
-                <p className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Six shots, <span className="italic-accent">lit with intent</span>.</p>
-              </div>
-              <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="btn px-6 py-2.5 text-sm">View all on ArtStation ↗</a>
-            </div>
-          </Reveal>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, i) => (
-              <li key={project.id}><Reveal delay={(i % 3) * 80}>
-                <button type="button" onClick={() => openProject(project.id)}
-                  className="group block w-full overflow-hidden rounded-3xl border border-line bg-paper text-left shadow-[0_10px_36px_rgba(11,68,91,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_48px_rgba(11,68,91,0.14)]">
-                  <span className="relative block overflow-hidden">
-                    <img src={project.image} alt={project.imageAlt} width={900} height={600} loading={i < 3 ? "eager" : "lazy"} decoding="async"
-                      style={{ objectPosition: project.imagePosition }}
-                      className="aspect-[3/2] w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-                    <span className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#f3ead9]/92 text-[#0b445b] shadow">→</span>
-                  </span>
-                  <span className="block px-6 py-5">
-                    <span className="font-display text-2xl leading-tight group-hover:text-accent">{project.title}</span>
-                    <span className="mt-1 block text-sm text-muted">{project.kind} · {project.year.split("—")[0].trim()}</span>
-                    <span className="mt-2 block text-sm font-semibold text-accent">{project.role}</span>
-                  </span>
-                </button>
-              </Reveal></li>
-            ))}
-          </ul>
-          {/* Placeholder slot for a future piece */}
-          <div className="mt-6 rounded-3xl border-2 border-dashed border-line bg-paper/50 px-7 py-8 text-center">
-            <p className="kicker">Placeholder</p>
-            <p className="mt-2 text-muted">Next shot goes here — VFX piece in progress, January 2027.</p>
-          </div>
-        </section>
-
-        {/* Reel */}
-        <section id="reel" className="scroll-mt-28 pt-16">
-          <div className="rounded-[2rem] bg-[#0a3549] px-6 py-12 text-[#f3ead9] sm:px-12">
-            <Reveal>
-              <h2 className="kicker kicker-light">Reel</h2>
-              <p className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Light, in <span className="italic text-[#8fc3d4]">motion</span>.</p>
-              <div className="mt-10"><ReelPlayer /></div>
-            </Reveal>
-          </div>
-        </section>
-
         {/* Kind words placeholder */}
-        <section className="pt-16">
+        <section className="pt-10">
           <Reveal>
             <h2 className="kicker"><span className="sparkle">✦</span> Kind words</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {[1,2,3].map((n) => (
-                <figure key={n} className="rounded-3xl border-2 border-dashed border-line bg-paper/60 px-6 py-7">
+                <figure key={n} className="rounded-2xl border-2 border-dashed border-line bg-paper/60 px-6 py-7">
                   <p className="kicker">Placeholder</p>
                   <blockquote className="mt-3 leading-relaxed text-muted">“A short quote from a teacher or teammate will live here.”</blockquote>
                   <figcaption className="mt-4 text-sm font-semibold">Name · Role</figcaption>
@@ -524,12 +502,12 @@ export function Portfolio() {
         </section>
 
         {/* Closing panel */}
-        <section id="contact" className="scroll-mt-28 py-16">
+        <section id="contact" className="scroll-mt-28 py-10">
           <Reveal>
-            <div className="grid gap-10 rounded-[2rem] bg-[#1e6d8c] px-7 py-12 text-[#faf4e6] sm:px-12 lg:grid-cols-2">
+            <div className="grid gap-10 rounded-3xl bg-[#1e6d8c] px-5 py-8 text-[#faf4e6] sm:px-8 lg:grid-cols-2">
               <div>
                 <p className="text-xs font-semibold tracking-[.18em] uppercase">Ready to light something amazing?</p>
-                <h2 className="mt-4 text-5xl leading-[0.98] font-semibold uppercase sm:text-6xl">Let&apos;s work<br />together</h2>
+                <h2 className="mt-4 text-4xl leading-[0.98] font-semibold uppercase sm:text-5xl">Let&apos;s work<br />together</h2>
               </div>
               <div className="self-center">
                 <p className="text-lg leading-relaxed">Internship, junior role or a conversation about light — my inbox is open.</p>
@@ -547,7 +525,7 @@ export function Portfolio() {
       )}
 
       <footer className="px-3 pb-4 sm:px-6">
-        <div className="mx-auto grid w-full max-w-6xl gap-8 rounded-[2rem] bg-[#0b445b] px-7 py-10 text-[#c3d2d6] sm:grid-cols-3 sm:px-12">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 rounded-[2rem] bg-[#0b445b] px-7 py-10 text-[#c3d2d6] sm:grid-cols-3 sm:px-12">
           <div>
             <p className="flex items-center gap-2 font-semibold text-[#f3ead9]"><Coral className="h-6 w-6 text-[#a9c6cf]" /> ALEX DEL PINO</p>
             <p className="mt-3 font-display italic">I light animated worlds<span className="text-[#a9c6cf]">.</span></p>
