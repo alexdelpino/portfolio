@@ -2,6 +2,9 @@ import { useEffect, useState } from "react";
 
 const REEL_ID = "El22b4yI3Ik";
 const REEL = `https://www.youtube.com/watch?v=${REEL_ID}`;
+/* Drop a .mp4/.mov in /public and set this path to play the reel from GitHub instead of YouTube. */
+const REEL_VIDEO_SRC = "";
+const REEL_POSTER = "/images/aticInteriorLighting.png";
 const EMAIL = "aldepix.art@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/aldepix/";
 const ARTSTATION = "https://www.artstation.com/aldepix";
@@ -134,24 +137,29 @@ const projects: Project[] = [
 /* Traditional vertical portfolio: cream editorial + Apple clarity. */
 
 
-const SKILLS: [string, number][] = [
-  ["Maya · Arnold", 9], ["Nuke", 8], ["Houdini · Karma", 7],
-  ["Blender", 7], ["RenderMan", 6], ["Substance Painter", 5],
-];
+const DISCIPLINES = ["Lighting", "Compositing", "FX", "Modeling", "Texturing", "Pipeline"];
+const TOOLS = ["Maya", "Arnold", "Houdini · Solaris · Karma", "Nuke", "Blender", "RenderMan", "Substance Painter", "USD"];
+
+function Arrow({ dir = "ne" }: { dir?: "ne" | "down" | "right" }) {
+  const d = dir === "down" ? "M12 4v14m0 0 6-6m-6 6-6-6" : dir === "right" ? "M4 12h14m0 0-6-6m6 6-6 6" : "M6 18 18 6m0 0H9m9 0v9";
+  return (<svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>);
+}
 
 function ReelPlayer() {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="reel">
-      {playing ? (
+      {REEL_VIDEO_SRC ? (
+        <video src={REEL_VIDEO_SRC} poster={REEL_POSTER} controls playsInline preload="metadata" aria-label="Alex del Pino reel" />
+      ) : playing ? (
         <iframe src={`https://www.youtube-nocookie.com/embed/${REEL_ID}?autoplay=1&rel=0`}
           title="Alex del Pino — Lighting & Compositing Reel"
           allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
       ) : (
         <button type="button" onClick={() => setPlaying(true)} aria-label="Play the reel" className="reel-play">
-          <img src="/images/aticInteriorLighting.png" alt="" width={1280} height={720} loading="lazy" decoding="async" />
+          <img src={REEL_POSTER} alt="" width={1280} height={720} loading="lazy" decoding="async" />
           <span className="play-dot" aria-hidden="true">▶</span>
-          <span className="reel-cap">Lighting &amp; Compositing Reel · Watch</span>
+          <span className="reel-cap">Reel · Watch</span>
         </button>
       )}
     </div>
@@ -177,7 +185,7 @@ function ProjectOverlay({ project, index, onClose, onOpen }: {
           {project.note ? <p className="overlay-note">{project.note}</p> : null}
           <div className="chip-row">{project.tools.map((t) => <span key={t} className="chip">{t}</span>)}</div>
           <div className="overlay-actions">
-            <a className="btn btn-primary" href={project.artstationUrl} target="_blank" rel="noopener noreferrer">View on ArtStation ↗</a>
+            <a className="btn btn-primary" href={project.artstationUrl} target="_blank" rel="noopener noreferrer">View on ArtStation <Arrow /></a>
             <button type="button" className="btn" onClick={() => onOpen(prev.id)}>← {prev.title}</button>
             <button type="button" className="btn" onClick={() => onOpen(next.id)}>{next.title} →</button>
           </div>
@@ -220,22 +228,22 @@ export function Portfolio() {
   return (
     <div className="page">
       <header className="topbar">
-        <a className="brand" href="#top">Alex del Pino<span className="brand-dot">.</span></a>
+        <a className="brand" href="#top">Alex del Pino <span className="brand-sub">Portfolio</span></a>
         <nav aria-label="Sections" className="menu">
           <a href="#work">Work</a><a href="#reel">Reel</a><a href="#about">About</a><a href="#contact">Contact</a>
         </nav>
-        <a className="btn btn-small btn-primary" href="/cv.pdf" download>Download CV</a>
+        <a className="btn btn-small btn-header" href="/cv.pdf" download>Download CV</a>
       </header>
 
       <main id="top">
         {/* HERO — poster composition he loved, cleaned */}
-        <section className="hero" aria-label="Alex del Pino, lighting and compositing artist">
+        <section className="hero" aria-label="Alex del Pino, 3D and VFX artist">
           <span className="corner corner-tl">Lighting</span>
           <span className="corner corner-tr">Compositing</span>
           <span className="corner corner-bl">Barcelona</span>
-          <span className="corner corner-br">Houdini FX</span>
+          <span className="corner corner-br">FX · Pipeline</span>
           <div className="hero-inner">
-            <p className="hero-headline">Lighting &amp; Compositing Artist <span>· growing into Houdini FX</span></p>
+            <p className="hero-headline">3D / VFX Artist <span>· Lighting &amp; Compositing at the center</span></p>
             <h1 className="hero-title">Alex<br />Del Pino</h1>
             <div className="hero-cards" role="list" aria-label="Projects">
               {projects.map((proj, i) => (
@@ -247,19 +255,19 @@ export function Portfolio() {
                 </button>
               ))}
             </div>
-            <p className="hero-para">I light animated worlds and lead the lighting on <em>Afloat</em>, our final-degree short.
-              Open to a 150-hour internship in Barcelona, animation first.</p>
+            <p className="hero-para">Lighting and compositing are my center, with FX, modeling, texturing and pipeline around them.
+              I lead the lighting on <em>Afloat</em> and I&rsquo;m open to a 150-hour internship in Barcelona, animation first.</p>
             <div className="cta-row">
               <a className="btn btn-hero-primary" href="#work">See the work</a>
               <a className="btn btn-hero-ghost" href="#reel">Watch the reel</a>
-              <a className="btn btn-hero-ghost" href="/cv.pdf" download>CV ↓</a>
+              <a className="btn btn-hero-ghost" href="/cv.pdf" download>CV <Arrow dir="down" /></a>
             </div>
           </div>
         </section>
 
         {/* 01 WORK — familiar grid, images first */}
         <section id="work" className="section" aria-label="Work">
-          <div className="wrap">
+          <div className="wrap wrap-wide">
             <p className="kicker reveal">01 · Work</p>
             <h2 className="reveal">Six shots, <em>lit by me.</em></h2>
             <p className="sub reveal">Click any project to see what I did on it.</p>
@@ -268,7 +276,7 @@ export function Portfolio() {
                 <button key={p.id} type="button" className={`work-card reveal reveal-${i % 3}`}
                   onClick={() => openProject(p.id)} aria-label={`Open ${p.title}`}>
                   <img src={p.image} alt={p.imageAlt} loading="lazy" decoding="async" style={{ objectPosition: p.imagePosition }} />
-                  <span className="work-meta"><strong>{p.title}</strong><small>{p.role} · {p.year}</small></span>
+                  <span className="work-meta"><strong>{p.title}</strong><span className="work-role">{p.role}</span><span className="work-date">{p.year}</span></span>
                 </button>
               ))}
             </div>
@@ -288,12 +296,10 @@ export function Portfolio() {
             </div>
             <div className="proof-grid reveal">
               <div className="skills">
-                {SKILLS.map(([name, v]) => (
-                  <div key={name} className="skill"><span>{name}</span>
-                    <span className="dots" aria-label={`${v} of 10`}>
-                      {Array.from({ length: 10 }, (_, i) => <i key={i} className={i < v ? "on" : ""} />)}
-                    </span></div>
-                ))}
+                <p className="proof-label">Disciplines</p>
+                <ol className="discipline-list">{DISCIPLINES.map((d) => <li key={d}>{d}</li>)}</ol>
+                <p className="proof-label">Tools</p>
+                <div className="chip-row chip-row-dark">{TOOLS.map((t) => <span key={t} className="chip">{t}</span>)}</div>
               </div>
               <ul className="timeline">
                 <li><strong>2025 — now</strong> Lead Lighting Artist, <em>Afloat</em> (La Salle)</li>
@@ -309,7 +315,7 @@ export function Portfolio() {
           <div className="wrap about-grid">
             <div className="about-photo reveal">
               <img src="/images/afloat.png" alt="Afloat colorscript, work in progress" loading="lazy" decoding="async" style={{ objectPosition: "82% 50%" }} />
-              <p className="media-cap"><em>Afloat</em> colorscript · work in progress · premiere Sep 2027</p>
+              <p className="media-cap"><strong>Not my photo yet</strong> — <em>Afloat</em> colorscript, work in progress. My photo goes here soon.</p>
             </div>
             <div className="reveal">
               <p className="kicker">03 · About</p>
@@ -321,8 +327,8 @@ export function Portfolio() {
               <div className="fact-grid">
                 <div><small>Based</small><strong>Barcelona area</strong></div>
                 <div><small>Looking for</small><strong>150h internship, animation first</strong></div>
-                <div><small>Focus</small><strong>Lighting &amp; compositing</strong></div>
-                <div><small>Growing into</small><strong>Houdini FX</strong></div>
+                <div><small>Center</small><strong>Lighting &amp; compositing</strong></div>
+                <div><small>Also</small><strong>FX · Modeling · Texturing · Pipeline</strong></div>
               </div>
             </div>
           </div>
@@ -337,12 +343,12 @@ export function Portfolio() {
               If my light fits your world, say hello.</p>
             <a className="btn btn-big reveal" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             <div className="cta-row reveal">
-              <a className="btn btn-ghost-light" href="/cv.pdf" download>Download CV ↓</a>
-              <a className="btn btn-ghost-light" href={REEL} target="_blank" rel="noopener noreferrer">Reel ↗</a>
-              <a className="btn btn-ghost-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a className="btn btn-ghost-light" href={ARTSTATION} target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+              <a className="btn btn-ghost-light" href="/cv.pdf" download>Download CV <Arrow dir="down" /></a>
+              <a className="btn btn-ghost-light" href={REEL} target="_blank" rel="noopener noreferrer">Reel <Arrow /></a>
+              <a className="btn btn-ghost-light" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>
+              <a className="btn btn-ghost-light" href={ARTSTATION} target="_blank" rel="noopener noreferrer">ArtStation <Arrow /></a>
             </div>
-            <p className="footer-line">Alex del Pino · @aldepix · Lighting &amp; Compositing · Barcelona</p>
+            <p className="footer-line">Alex del Pino · @aldepix · 3D / VFX · Lighting &amp; Compositing · Barcelona</p>
           </div>
         </section>
       </main>
