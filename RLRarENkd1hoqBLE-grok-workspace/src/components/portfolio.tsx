@@ -36,7 +36,7 @@ const projects: Project[] = [
     client: "La Salle",
     role: "AFLOAT SHORTFILM FINAL DEGREE PROJECT",
     blurb:
-      "3D animated shortfilm developed as the final degree project at La Salle. Leading the lighting direction and establishing the visual language through the colorscript, while overseeing environment and character lighting. Responsible for scene assembly, render setup and the final compositing workflow, working across Maya, Houdini/Solaris and Nuke.",
+      "3D animated shortfilm developed as the final degree project at La Salle. I lead the lighting direction: colorscript, environment and character lighting, Solaris/USD scene assembly, render setup and the Nuke compositing workflow.",
     image: "/images/afloat.png",
     accentColor: "#E4A3B8",
     tools: ["Maya", "Houdini / Solaris", "Nuke", "USD"],
@@ -54,7 +54,7 @@ const projects: Project[] = [
     client: "La Salle",
     role: "EL VALS NOCTURN SHORTFILM",
     blurb:
-      "3D animation shortfilm project focused on environment building and cinematic lighting. Developed the lighting for environments and scenes, working on the visual composition and atmosphere of the final shots.",
+      "Environment and scene lighting for a nocturnal short film: moonlight keys against warm practicals, finished in Nuke.",
     image: "/images/valsNocturn.png",
     accentColor: "#7FA6D6",
     tools: ["Maya", "Arnold", "Nuke"],
@@ -72,7 +72,7 @@ const projects: Project[] = [
     client: "La Salle",
     role: "EL DESTÍ FINAL TEASER",
     blurb:
-      "3D/VFX project where I worked across scene assembly, lighting and compositing. Responsible for bringing the different elements together and developing the final painterly look of the scenes.",
+      "Scene assembly, lighting and compositing across departments, developing the painterly final look of the teaser.",
     image: "/images/destiFinal.png",
     accentColor: "#E09F5A",
     tools: ["Maya", "Houdini", "Nuke"],
@@ -90,7 +90,7 @@ const projects: Project[] = [
     client: "La Salle",
     role: "BIP BOB SPLASH TEASER",
     blurb:
-      "VFX project focused on liquid simulations for a cocktail bar environment. Worked on Blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
+      "Liquid simulation for a cocktail bar teaser in Blender, integrated and composited into the final shots.",
     image: "/images/bipBobSplash.png",
     accentColor: "#5CC6D0",
     tools: ["Blender", "Nuke"],
@@ -153,7 +153,7 @@ const skillCategories = [
     items: [
       { name: "Lighting & LookDev", desc: "Colorscripts, mood, key/fill ratios, shading" },
       { name: "Compositing", desc: "Multi-pass integration, AOVs, color & atmosphere" },
-      { name: "VFX & Fluid Simulation", desc: "Liquid FX, procedural effects, shot integration" },
+      { name: "FX in Houdini", desc: "Procedural effects and shot integration, growing specialism" },
       { name: "Scene Assembly", desc: "Layout, USD pipelines, render optimization" },
     ],
   },
@@ -171,18 +171,12 @@ const skillCategories = [
     title: "Languages & Communication",
     items: [
       { name: "Catalan & Spanish", desc: "Native proficiency across production environments" },
-      { name: "English", desc: "Intermediate professional technical communication" },
+      { name: "English", desc: "Technical communication in production contexts" },
     ],
   },
 ];
 
 const milestones = [
-  {
-    year: "2020–22",
-    label: "Technological Bachelor",
-    place: "Gresol International",
-    summary: "Built technical and visual foundation in mathematics and digital design.",
-  },
   {
     year: "2023",
     label: "Animation & VFX",
@@ -199,11 +193,17 @@ const milestones = [
     year: "2025–26",
     label: "Lead Lighting",
     place: "Afloat Shortfilm",
-    summary: "Leading visual direction, Solaris/USD assembly, and master lighting rigs.",
+    summary: "Leading lighting direction, Solaris/USD assembly, and master lighting rigs.",
+  },
+  {
+    year: "2027",
+    label: "Internship",
+    place: "Lighting & Compositing",
+    summary: "Looking for a 150-hour curricular internship, ideally in animation in Barcelona.",
   },
 ];
 
-const intents = ["Lighting / Comp", "3D Generalist", "VFX / FX", "Collaboration"] as const;
+const intents = ["Internship", "Lighting / Comp", "3D Generalist", "VFX / FX"] as const;
 type Intent = (typeof intents)[number];
 
 function RevealOnScroll({
@@ -354,7 +354,7 @@ function Hero() {
     <section className={`${wrap} pt-10 pb-12 sm:pt-14 sm:pb-20`}>
       <div className="rise flex flex-wrap items-center justify-between gap-4">
         <p className="text-xs tracking-widest text-muted uppercase">
-          Portfolio — 3D Artist — 3D VFX, Lighting & Compositing
+          Lighting & Compositing — Animation & VFX
         </p>
         <span className="inline-flex items-center gap-2.5 border border-line bg-surface px-3.5 py-1.5 text-xs tracking-widest text-ink uppercase shadow-2xs">
           <span className="relative flex h-2 w-2" aria-hidden="true">
@@ -394,7 +394,7 @@ function Hero() {
 
             <div className="absolute right-4 bottom-4 left-4 transition-transform duration-300 ease-out group-hover:-translate-y-0.5">
               <p className="font-display text-xl leading-tight text-surface">
-                Lighting, LookDev & VFX Reel
+                Lighting & Compositing Reel
               </p>
               <p className="mt-1 text-xs tracking-wider text-surface/75 uppercase">
                 Maya · Houdini / Solaris · Nuke · Blender
@@ -406,9 +406,9 @@ function Hero() {
 
       <div className="rise rise-4 mt-8 grid gap-8 border-t border-line pt-6 md:grid-cols-12">
         <p className="max-w-xl text-base sm:text-lg leading-relaxed text-muted md:col-span-7">
-          3D Animation & VFX Generalist specializing in VFX, Lighting and Compositing. Experienced 
-          in building and lighting 3D scenes, creating FX simulations, and developing stylized looks 
-          through compositing. Skilled in Maya, Blender, Houdini, Solaris/USD and Nuke.
+          Final-year Animation & VFX student at La Salle, leading lighting on the short film Afloat. 
+          I build and light scenes in Maya and Houdini/Solaris, and finish them in Nuke. 
+          Looking for a 150-hour curricular internship in lighting & compositing.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 md:col-span-5 md:justify-end">
@@ -1034,14 +1034,14 @@ function About() {
               <div className="space-y-2.5 text-sm sm:text-base leading-relaxed text-muted">
                 <p>
                   I&apos;m <strong className="font-medium text-ink">Alex del Pino Sempere</strong>, a
-                  3D Animation & VFX Generalist based in Barcelona, finishing my degree at La Salle
-                  Ramon Llull University. My work focuses on cinematic lighting, compositing, and
-                  look development—bridging technical scene assembly with visual storytelling.
+                  final-year Animation & VFX student at La Salle Ramon Llull University, based near
+                  Barcelona. I specialise in lighting and compositing, with a generalist 3D base
+                  across Maya, Houdini/Solaris/USD and Nuke.
                 </p>
                 <p>
-                  From building colorscripts and leading lighting direction on shortfilms like{" "}
-                  <em className="text-ink">Afloat</em> to crafting fluid FX simulations and final
-                  Nuke composites across Maya, Houdini/Solaris, and Blender.
+                  On{" "}
+                  <em className="text-ink">Afloat</em>, our final degree short film, I lead the lighting
+                  direction: colorscript, master lighting rigs, Solaris/USD assembly and Nuke templates. Now looking for a 150-hour curricular internship, ideally in animation.
                 </p>
               </div>
 
@@ -1226,7 +1226,7 @@ function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [intent, setIntent] = useState<Intent>("Lighting / Comp");
+  const [intent, setIntent] = useState<Intent>("Internship");
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<{ name: string; intent: Intent; gmailUrl: string } | null>(null);
 
