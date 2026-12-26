@@ -193,14 +193,14 @@ function ReelPlayer() {
             <img src="/images/aticInteriorLighting.png" alt="" width={1920} height={810} fetchPriority="high"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f6f1e5] text-xl text-[#211d16] shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">▶</span>
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f3ead9] text-xl text-[#171310] shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">▶</span>
             </span>
           </button>
         )}
       </div>
-      <figcaption className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-[#b8ad94]">
+      <figcaption className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-[#b3a68d]">
         <span>Lighting &amp; Compositing Reel · selected work</span>
-        <a href={REEL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f6f1e5] hover:underline">Open in YouTube ↗</a>
+        <a href={REEL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f3ead9] hover:underline">Open in YouTube ↗</a>
       </figcaption>
     </figure>
   );
@@ -214,7 +214,7 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
   return (
     <main className="mx-auto w-full max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <button type="button" onClick={onClose} className="btn px-5 py-2.5">← All projects</button>
+        <button type="button" onClick={onClose} className="btn px-5 py-2.5">← All my projects</button>
         <p className="kicker">{index + 1} / {projects.length}</p>
         <div className="flex gap-2">
           <button type="button" onClick={() => onOpen(prev.id)} aria-label={`Previous project: ${prev.title}`} className="btn px-5 py-2.5 text-sm">← Prev</button>
@@ -234,7 +234,7 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
       <div className="mt-14 grid items-start gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="text-2xl leading-relaxed">{project.blurb}</p>
-          <h2 className="kicker mt-12">What I did</h2>
+          <h2 className="kicker mt-12">What I did on it</h2>
           <ul className="mt-4">
             {project.details.map((d, i) => (
               <li key={d} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-line py-5 text-lg leading-relaxed text-muted">
@@ -255,7 +255,7 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
       </div>
       <nav aria-label="More projects" className="hairline mt-20 flex flex-wrap items-center justify-between gap-3 pt-10">
         <button type="button" onClick={() => onOpen(prev.id)} className="btn px-6 py-3">← {prev.title}</button>
-        <button type="button" onClick={onClose} className="btn px-6 py-3">All projects</button>
+        <button type="button" onClick={onClose} className="btn px-6 py-3">All my projects</button>
         <button type="button" onClick={() => onOpen(next.id)} className="btn px-6 py-3">{next.title} →</button>
       </nav>
     </main>
@@ -302,12 +302,12 @@ export function Portfolio() {
 
   return (
     <div id="top" className="min-h-screen text-ink">
-      <header className="sticky top-0 z-40 border-b border-line bg-[#f6f1e5]/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-[#171310]/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
           <a href="#top" onClick={() => setOpenId(null)} className="font-display text-xl">Alex del Pino <span className="ml-1 align-middle text-[11px] font-sans font-bold tracking-[0.25em] text-accent uppercase">Lighting / Comp</span></a>
           <nav aria-label="Page" className="flex items-center gap-5 text-sm font-semibold sm:gap-8">
-            <a href="#work" onClick={() => setOpenId(null)} className="hover:text-accent">Work</a>
-            <a href="#about" onClick={() => setOpenId(null)} className="hidden hover:text-accent sm:inline">About</a>
+            <a href="#work" onClick={() => setOpenId(null)} className="hover:text-accent">Projects</a>
+            <a href="#about" onClick={() => setOpenId(null)} className="hidden hover:text-accent sm:inline">About me</a>
             <a href="#contact" onClick={() => setOpenId(null)} className="hover:text-accent">Contact</a>
             <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="btn btn-primary min-h-11 px-5 py-2.5 text-sm">CV ↓</a>
           </nav>
@@ -341,7 +341,7 @@ export function Portfolio() {
                 <img src={project.image} alt={project.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async" draggable={false}
                   className="aspect-[3/4] w-full object-cover" style={{ objectPosition: project.imagePosition }} />
                 <span className="card-label">
-                  <span className="block font-display text-base leading-tight">{project.title}</span>
+                  <span className="block font-display text-base leading-tight text-[#f3ead9]">{project.title}</span>
                   <span className="mt-0.5 block text-[11px] font-bold tracking-[0.18em] text-accent uppercase">{project.role}</span>
                 </span>
               </button>
@@ -355,7 +355,7 @@ export function Portfolio() {
             </p>
             <div className="rise rise-4 mt-8 flex flex-wrap items-center justify-center gap-3">
               <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="btn btn-primary px-7 py-3">Download CV</a>
-              <a href="#projects" className="btn px-7 py-3">See the projects</a>
+              <a href="#projects" className="btn px-7 py-3">See my projects</a>
               <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">ArtStation ↗</a>
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">LinkedIn ↗</a>
             </div>
@@ -370,7 +370,7 @@ export function Portfolio() {
 
         <section id="projects" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
           <Reveal>
-            <p className="kicker">01 · Selected work</p>
+            <p className="kicker">01 · My projects</p>
             <h2 className="mt-3 text-5xl sm:text-7xl">The <span className="italic-accent">projects</span></h2>
           </Reveal>
           <div className="mt-16 space-y-20">
@@ -398,7 +398,7 @@ export function Portfolio() {
                       ))}
                     </ul>
                     <div className="mt-6 flex flex-wrap gap-3">
-                      <a href={`#project-${project.id}`} onClick={(e) => { e.preventDefault(); openProject(project.id); }} className="btn px-6 py-2.5 text-sm">Open project →</a>
+                      <a href={`#project-${project.id}`} onClick={(e) => { e.preventDefault(); openProject(project.id); }} className="btn px-6 py-2.5 text-sm">See this project →</a>
                       <a href={project.artstationUrl} target="_blank" rel="noopener noreferrer" className="btn px-6 py-2.5 text-sm">ArtStation ↗</a>
                     </div>
                   </div>
@@ -412,7 +412,7 @@ export function Portfolio() {
           <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="text-4xl sm:text-6xl">The <span className="italic text-[#e0a458]">reel</span></h2>
-              <p className="kicker !text-[#b8ad94]">50 seconds</p>
+              <p className="kicker !text-[#b3a68d]">50 seconds, sound on</p>
             </div>
             <div className="mt-10"><ReelPlayer /></div>
           </div>
@@ -420,7 +420,7 @@ export function Portfolio() {
 
         <section id="about" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
           <Reveal>
-            <p className="kicker">02 · About</p>
+            <p className="kicker">02 · About me</p>
             <h2 className="mt-3 text-5xl leading-[1.02] sm:text-7xl">Behind<br />the <span className="italic-accent">light</span></h2>
           </Reveal>
           <div className="mt-14 grid items-start gap-12 md:grid-cols-12">
@@ -493,10 +493,10 @@ export function Portfolio() {
         </section>
 
         {/* ending */}
-        <section id="contact" className="scroll-mt-24 border-t border-ink bg-[#efe6d2]">
+        <section id="contact" className="scroll-mt-24 border-t border-ink bg-[#221c15]">
           <div className="mx-auto w-full max-w-6xl px-5 py-20 text-center sm:px-8 sm:py-28">
             <Reveal>
-              <p className="kicker">03 · Contact</p>
+              <p className="kicker">03 · Contact me</p>
               <h2 className="mx-auto mt-4 max-w-3xl text-5xl leading-[1.02] sm:text-7xl">
                 Let&apos;s make the <span className="italic-accent">next shot</span> together.
               </h2>
@@ -506,7 +506,7 @@ export function Portfolio() {
               <a href={`mailto:${EMAIL}`} className="mt-9 inline-block break-all font-display text-2xl text-accent underline decoration-1 underline-offset-8 hover:text-ink sm:text-4xl">{EMAIL}</a>
               <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
                 <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="btn btn-primary px-7 py-3">Download CV</a>
-                <a href={REEL} target="_blank" rel="noopener noreferrer" className="btn px-7 py-3">Watch the reel ↗</a>
+                <a href={REEL} target="_blank" rel="noopener noreferrer" className="btn px-7 py-3">Watch my reel ↗</a>
                 <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">LinkedIn ↗</a>
                 <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">ArtStation ↗</a>
               </div>
