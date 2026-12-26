@@ -174,7 +174,7 @@ function ReelPlayer() {
   const [playing, setPlaying] = useState(false);
   return (
     <figure>
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#100e0c]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#16303c]">
         {playing ? (
           <iframe src={`https://www.youtube-nocookie.com/embed/${REEL_ID}?autoplay=1&rel=0`}
             title="Alex del Pino — Lighting & Compositing Reel"
@@ -186,7 +186,7 @@ function ReelPlayer() {
             <img src="/images/aticInteriorLighting.png" alt="" width={1280} height={720} loading="lazy" decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#ede6d6] text-xl text-[#141210] shadow-xl transition-transform duration-300 group-hover:scale-110">▶</span>
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#fdf8ec] text-xl text-[#16303c] shadow-xl transition-transform duration-300 group-hover:scale-110">▶</span>
             </span>
           </button>
         )}
@@ -269,7 +269,7 @@ export function Portfolio() {
   return (
     <div id="top" className="min-h-screen text-ink">
       {intro && openIndex < 0 ? <Intro done={() => setIntro(false)} /> : null}
-      <header className="sticky top-0 z-40 bg-[#141210]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 bg-[#f6efe1]/85 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-5 sm:px-10">
           <a href="#top" onClick={() => setOpenId(null)} className="text-[15px] font-semibold">
             Alex del Pino<span className="text-accent">.</span>
@@ -296,7 +296,7 @@ export function Portfolio() {
               I light and composite <span className="italic-accent">animated worlds</span>.
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-              Mood, atmosphere and the final frame. I lead the lighting on <em className="text-ink">Afloat</em> at
+              Warm Mediterranean light, atmosphere and the final frame — I chase the feeling of late-afternoon sun and put it into animated shots. I lead the lighting on <em className="text-ink">Afloat</em> at
               La Salle, I&apos;m growing into Houdini FX, and I&apos;m looking for a
               <strong className="text-ink"> 150-hour internship in Barcelona</strong> — animation first.
             </p>
