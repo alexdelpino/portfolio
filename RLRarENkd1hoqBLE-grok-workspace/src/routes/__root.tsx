@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Mara Ellison";
+const APP_NAME = "Alex del Pino";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,7 +14,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Independent designer in Lisbon. Selected product, editorial, and identity work, plus a note form if you want to start something.",
+          "3D/VFX generalist specialised in lighting and compositing. Animation, Houdini, Maya and Nuke.",
       },
       { name: "theme-color", content: "#e6e0d4" },
     ],
