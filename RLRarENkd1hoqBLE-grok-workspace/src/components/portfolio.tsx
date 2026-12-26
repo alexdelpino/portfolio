@@ -298,7 +298,7 @@ export function Portfolio() {
             <div className="screen-head">
               <p className="kicker">02 · Work — selected projects</p>
               <h2>Six shots, <em>lit by me.</em></h2>
-              <p className="sub">Tap any project for the full story. <span className="placeholder-tag">Placeholder: new VFX shot, Jan 2027</span></p>
+              <p className="sub">Tap any project for the full story.</p>
             </div>
             <div className="work-grid">
               {projects.map((p, i) => (
@@ -361,7 +361,6 @@ export function Portfolio() {
                 <div><small>Focus</small><strong>Lighting &amp; compositing</strong></div>
                 <div><small>Growing into</small><strong>Houdini FX</strong></div>
               </div>
-              <p className="placeholder-note">Placeholder: kind words from teachers / teammates will live here.</p>
             </div>
           </div>
         </section>
@@ -393,7 +392,7 @@ export function Portfolio() {
               className={page === i ? "dot-nav active" : "dot-nav"} onClick={() => go(i)} />
           ))}
         </div>
-        <span className="page-label">{SECTIONS[page].n} / 05 · {SECTIONS[page].label}</span>
+        <span className="page-label">{SECTIONS[page].n} / 05 · {SECTIONS[page].label}{page < SECTIONS.length - 1 ? " · swipe or →" : ""}</span>
         <button type="button" className="arrow" onClick={() => go(page + 1)} disabled={page === SECTIONS.length - 1} aria-label="Next section">→</button>
       </footer>
 
