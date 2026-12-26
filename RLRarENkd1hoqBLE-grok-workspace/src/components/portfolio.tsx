@@ -148,6 +148,27 @@ function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; 
 }
 
 /* Intro: a warm light sweeps across the name, like a lighting pass turning on. */
+
+/* Signature coral motif (Found at Sea reference), drawn simply. */
+function Coral({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M24 44c0-6-1-9-4-13-2.4-3.2-6-4.6-6-8.4 0-2 1.6-3.6 3.6-3.6 2.7 0 4 2.2 5.4 4.4.6-4.6-.4-9.4 2-13.4C26.2 7.6 28.4 6 30.4 7c1.9 1 2.2 3.4 1.4 5.6-1.2 3.2-2.8 5.4-2.6 9.2 1.6-2.4 3.4-4.8 6.2-4.8 2 0 3.6 1.6 3.6 3.6 0 3.8-3.6 5.2-6 8.4-3 4-4 7-4 13h-5Z" />
+    </svg>
+  );
+}
+
+/* Organic wave divider between section colours (Low Tide reference). */
+function Wave({ from, to }: { from: string; to: string }) {
+  return (
+    <div aria-hidden="true" style={{ background: from }} className="-mb-px leading-[0]">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" className="block h-[54px] w-full sm:h-[84px]">
+        <path d="M0 52 C 180 96, 360 8, 560 34 C 760 60, 900 96, 1100 62 C 1250 37, 1360 22, 1440 40 L1440 90 L0 90 Z" fill={to} />
+      </svg>
+    </div>
+  );
+}
+
 function Intro({ done }: { done: () => void }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { done(); return; }
@@ -174,7 +195,7 @@ function ReelPlayer() {
   const [playing, setPlaying] = useState(false);
   return (
     <figure>
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#16303c]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-[2rem] bg-[#08374c]">
         {playing ? (
           <iframe src={`https://www.youtube-nocookie.com/embed/${REEL_ID}?autoplay=1&rel=0`}
             title="Alex del Pino — Lighting & Compositing Reel"
@@ -186,14 +207,14 @@ function ReelPlayer() {
             <img src="/images/aticInteriorLighting.png" alt="" width={1280} height={720} loading="lazy" decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#fdf8ec] text-xl text-[#16303c] shadow-xl transition-transform duration-300 group-hover:scale-110">▶</span>
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f2eade] text-xl text-[#0b445b] shadow-xl transition-transform duration-300 group-hover:scale-110">▶</span>
             </span>
           </button>
         )}
       </div>
-      <figcaption className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-muted">
+      <figcaption className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-[#bcd3da]">
         <span>Lighting &amp; Compositing Reel</span>
-        <a href={REEL} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink hover:underline">Open in YouTube ↗</a>
+        <a href={REEL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f2eade] hover:underline">Open in YouTube ↗</a>
       </figcaption>
     </figure>
   );
@@ -269,10 +290,11 @@ export function Portfolio() {
   return (
     <div id="top" className="min-h-screen text-ink">
       {intro && openIndex < 0 ? <Intro done={() => setIntro(false)} /> : null}
-      <header className="sticky top-0 z-40 bg-[#f6efe1]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 bg-[#f2eade]/85 backdrop-blur-xl">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-5 sm:px-10">
-          <a href="#top" onClick={() => setOpenId(null)} className="text-[15px] font-semibold">
-            Alex del Pino<span className="text-accent">.</span>
+          <a href="#top" onClick={() => setOpenId(null)} className="flex items-center gap-2 text-[15px] font-semibold">
+            <Coral className="h-6 w-6 text-accent" />
+            <span>Alex del Pino<span className="text-accent">.</span></span>
             <span className="ml-3 hidden font-normal text-muted md:inline">Lighting &amp; Compositing Artist · Barcelona</span>
           </a>
           <nav aria-label="Page" className="flex items-center gap-6 text-sm font-semibold sm:gap-8">
@@ -287,9 +309,9 @@ export function Portfolio() {
       {openIndex >= 0 ? (
         <ProjectDetail project={projects[openIndex]} index={openIndex} onClose={closeProject} onOpen={openProject} />
       ) : (
-      <main className="mx-auto w-full max-w-6xl px-6 sm:px-10">
+      <main>
         {/* Intro / tagline, Thomas-style: name, role, city, one line. */}
-        <section className="pt-20 pb-24 sm:pt-32 sm:pb-36">
+        <section className="contours"><div className="mx-auto w-full max-w-6xl px-6 sm:px-10 pt-20 pb-24 sm:pt-32 sm:pb-32">
           <Reveal>
             <p className="kicker">Alex del Pino · Lighting &amp; Compositing Artist · Barcelona</p>
             <h1 className="mt-6 max-w-4xl text-5xl leading-[1.04] sm:text-7xl">
@@ -305,10 +327,11 @@ export function Portfolio() {
               <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="btn px-7 py-3">Download CV</a>
             </div>
           </Reveal>
+          </div>
         </section>
 
         {/* Selected work: calm list, preview on hover (desktop), image cards (mobile). */}
-        <section id="work" className="scroll-mt-28 pb-28 sm:pb-36">
+        <section id="work" className="scroll-mt-28"><div className="mx-auto w-full max-w-6xl px-6 sm:px-10 pb-24 sm:pb-32">
           <Reveal><h2 className="kicker">Selected work</h2></Reveal>
           <div className="mt-10 grid gap-14 lg:grid-cols-12">
             <ul className="lg:col-span-7">
@@ -321,7 +344,7 @@ export function Portfolio() {
                       <img src={project.image} alt={project.imageAlt} width={1200} height={750}
                         loading={i === 0 ? "eager" : "lazy"} decoding="async"
                         style={{ objectPosition: project.imagePosition }}
-                        className="mb-6 aspect-[16/10] w-full rounded-2xl object-cover lg:hidden" />
+                        className="mb-6 aspect-[16/10] w-full rounded-[1.75rem] object-cover lg:hidden" />
                       <span className="flex items-baseline justify-between gap-6">
                         <span>
                           <span className="work-title block font-display text-3xl leading-tight sm:text-5xl">{project.title}</span>
@@ -338,7 +361,7 @@ export function Portfolio() {
             </ul>
             <div className="relative hidden lg:col-span-5 lg:block" aria-hidden="true">
               <div className="sticky top-32">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-paper">
+                <div className="blob-mask relative aspect-[4/5] overflow-hidden bg-paper">
                   {projects.map((project, i) => (
                     <img key={project.id} src={project.image} alt="" width={1000} height={1250}
                       loading={i === 0 ? "eager" : "lazy"} decoding="async"
@@ -350,23 +373,28 @@ export function Portfolio() {
               </div>
             </div>
           </div>
+          </div>
         </section>
 
-        {/* Reel, integrated calmly. */}
-        <section className="pb-28 sm:pb-36">
+        {/* Reel on deep sea teal, wave dividers in and out. */}
+        <Wave from="#f2eade" to="#0b445b" />
+        <section className="contours-dark bg-[#0b445b] text-[#f2eade]">
+          <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 py-20 sm:py-28">
           <Reveal>
-            <h2 className="kicker">Reel</h2>
+            <h2 className="kicker kicker-light">Reel</h2>
             <div className="mt-10"><ReelPlayer /></div>
           </Reveal>
+          </div>
         </section>
+        <Wave from="#0b445b" to="#f7ddc9" />
 
         {/* About, short and human. */}
-        <section id="about" className="scroll-mt-28 pb-28 sm:pb-36">
+        <section id="about" className="scroll-mt-28 bg-[#f7ddc9]"><div className="mx-auto w-full max-w-6xl px-6 sm:px-10 py-20 sm:py-28">
           <Reveal>
             <h2 className="kicker">About</h2>
             <div className="mt-10 flex flex-col gap-10 sm:flex-row">
               <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680}
-                loading="lazy" decoding="async" className="w-36 shrink-0 self-start rounded-2xl object-cover object-top sm:w-44" />
+                loading="lazy" decoding="async" className="blob-mask w-36 shrink-0 self-start object-cover object-top sm:w-44" />
               <div className="max-w-2xl">
                 <p className="text-xl leading-relaxed">
                   Hi, I&apos;m Alex, a lighting &amp; compositing artist near Barcelona. I light animated
@@ -383,10 +411,12 @@ export function Portfolio() {
               </div>
             </div>
           </Reveal>
+          </div>
         </section>
+        <Wave from="#f7ddc9" to="#f2eade" />
 
         {/* Contact, one clear ending. */}
-        <section id="contact" className="scroll-mt-28 border-t border-line py-24 sm:py-32">
+        <section id="contact" className="contours scroll-mt-28"><div className="mx-auto w-full max-w-6xl px-6 sm:px-10 py-20 sm:py-28">
           <Reveal>
             <h2 className="kicker">Contact</h2>
             <p className="mt-8 max-w-3xl font-display text-4xl leading-tight sm:text-6xl">
@@ -400,13 +430,14 @@ export function Portfolio() {
               <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="hover:text-accent">ArtStation ↗</a>
             </div>
           </Reveal>
+          </div>
         </section>
       </main>
       )}
 
       <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-10 text-sm text-muted sm:px-10">
-          <p>© 2026 Alex del Pino Sempere · @aldepix</p>
+          <p className="flex items-center gap-2"><Coral className="h-5 w-5 text-accent" /> © 2026 Alex del Pino Sempere · @aldepix</p>
           <p className="font-display italic">I light animated worlds<span className="text-accent">.</span></p>
         </div>
       </footer>
