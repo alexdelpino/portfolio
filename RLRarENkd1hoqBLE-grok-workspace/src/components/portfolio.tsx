@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 
 const REEL_ID = "El22b4yI3Ik";
 const REEL = `https://www.youtube.com/watch?v=${REEL_ID}`;
@@ -249,7 +249,7 @@ function ReelPlayer() {
             className="group absolute inset-0 h-full w-full cursor-pointer"
           >
             <img
-              src={`https://i.ytimg.com/vi/${REEL_ID}/maxresdefault.jpg`}
+              src="/images/aticInteriorLighting.png"
               alt=""
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
@@ -315,7 +315,7 @@ function ProjectCard({
         <span className="mt-3 block max-w-xl leading-relaxed text-muted">{project.blurb}</span>
         <span className="mt-3 flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm text-muted">{project.tools.join("  ·  ")}</span>
-          <span className="text-sm font-medium text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span className="text-sm font-medium text-accent transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
             View project →
           </span>
         </span>
@@ -434,6 +434,36 @@ function ProjectDetail({
 export function Portfolio() {
   const [selected, setSelected] = useState<Project | null>(null);
 
+  useEffect(() => {
+    const match = window.location.hash.match(/^#project-(.+)$/);
+    if (match) {
+      const project = projects.find((item) => item.id === match[1]);
+      if (project) setSelected(project);
+    }
+  }, []);
+
+  useEffect(() => {
+    const hash = selected ? `#project-${selected.id}` : "#top";
+    window.history.replaceState(null, "", hash);
+  }, [selected]);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
+
+  const goSection = (id: string) => (event: MouseEvent) => {
+    event.preventDefault();
+    setSelected(null);
+    window.setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }, 50);
+  };
+
   return (
     <div id="top" className="min-h-screen bg-bg text-ink">
       <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-md">
@@ -446,13 +476,13 @@ export function Portfolio() {
             Alex del Pino
           </button>
           <nav aria-label="Page" className="flex items-center gap-5 text-sm sm:gap-8">
-            <a href="#work" onClick={() => setSelected(null)} className="text-muted transition-colors hover:text-ink">
+            <a href="#work" onClick={goSection("work")} className="text-muted transition-colors hover:text-ink">
               Work
             </a>
-            <a href="#about" onClick={() => setSelected(null)} className="hidden text-muted transition-colors hover:text-ink sm:inline">
+            <a href="#about" onClick={goSection("about")} className="hidden text-muted transition-colors hover:text-ink sm:inline">
               About
             </a>
-            <a href="#contact" onClick={() => setSelected(null)} className="text-muted transition-colors hover:text-ink">
+            <a href="#contact" onClick={goSection("contact")} className="text-muted transition-colors hover:text-ink">
               Contact
             </a>
             <a
