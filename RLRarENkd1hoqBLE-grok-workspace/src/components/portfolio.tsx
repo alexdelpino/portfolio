@@ -162,7 +162,7 @@ function Coral({ className = "h-7 w-7" }: { className?: string }) {
 function Intro({ done }: { done: () => void }) {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { done(); return; }
-    const t = window.setTimeout(done, 1650);
+    const t = window.setTimeout(done, 2500);
     const skip = () => done();
     window.addEventListener("pointerdown", skip);
     window.addEventListener("keydown", skip);
@@ -171,11 +171,16 @@ function Intro({ done }: { done: () => void }) {
   return (
     <div className="intro" aria-hidden="true">
       <div className="intro-inner">
+        <p className="intro-kicker">Alex del Pino · Lighting &amp; Compositing · Barcelona</p>
         <p className="intro-name">
-          <span>Alex</span> <span>del</span> <span>Pino</span>
+          <span>Warm</span> <span>light.</span><br /><span>Animated</span> <span>worlds.</span>
           <span className="intro-sweep" />
         </p>
-        <p className="intro-sub">Lighting &amp; Compositing Artist · Barcelona</p>
+        <div className="intro-strip">
+          <img src="/images/aticInteriorLighting.png" alt="" />
+          <img src="/images/afloat.png" alt="" />
+          <img src="/images/lightingMatchMovie.png" alt="" />
+        </div>
       </div>
     </div>
   );
@@ -504,19 +509,22 @@ export function Portfolio() {
         {/* Closing panel */}
         <section id="contact" className="scroll-mt-28 py-10">
           <Reveal>
-            <div className="grid gap-10 rounded-3xl bg-[#1e6d8c] px-5 py-8 text-[#faf4e6] sm:px-8 lg:grid-cols-2">
+            <div className="closing-panel relative overflow-hidden rounded-[2rem] bg-[#0b445b] px-6 py-14 text-[#faf4e6] sm:px-12">
+              <div aria-hidden="true" className="closing-marquee">LIGHT ✦ COMPOSITE ✦ ANIMATE ✦ LIGHT ✦ COMPOSITE ✦ ANIMATE ✦</div>
+              <div className="relative grid gap-10 lg:grid-cols-2">
               <div>
                 <p className="text-xs font-semibold tracking-[.18em] uppercase">Ready to light something amazing?</p>
-                <h2 className="mt-4 text-4xl leading-[0.98] font-semibold uppercase sm:text-5xl">Let&apos;s work<br />together</h2>
+                <h2 className="mt-4 font-display text-5xl leading-[1.02] font-normal sm:text-7xl">Let&apos;s light<br /><span className="italic text-[#8fc3d4]">the next shot.</span></h2>
               </div>
               <div className="self-center">
                 <p className="text-lg leading-relaxed">Internship, junior role or a conversation about light — my inbox is open.</p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <a href={`mailto:${EMAIL}`} className="rounded-full bg-[#0b445b] px-6 py-3 font-semibold text-[#f3ead9] transition hover:-translate-y-0.5">{EMAIL}</a>
+                  <a href={`mailto:${EMAIL}`} className="rounded-full bg-[#f3ead9] px-7 py-3.5 text-base font-bold text-[#0b445b] transition hover:-translate-y-0.5">{EMAIL}</a>
                   <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="rounded-full border border-[#faf4e6]/70 px-6 py-3 font-semibold transition hover:bg-[#faf4e6] hover:text-[#0b445b]">Download CV</a>
                   <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#faf4e6]/70 px-6 py-3 font-semibold transition hover:bg-[#faf4e6] hover:text-[#0b445b]">LinkedIn ↗</a>
                   <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="rounded-full border border-[#faf4e6]/70 px-6 py-3 font-semibold transition hover:bg-[#faf4e6] hover:text-[#0b445b]">ArtStation ↗</a>
                 </div>
+              </div>
               </div>
             </div>
           </Reveal>
