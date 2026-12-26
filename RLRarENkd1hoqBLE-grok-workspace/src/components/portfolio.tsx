@@ -363,22 +363,25 @@ export function Portfolio() {
       <main className="w-full">
         {/* notebook cover */}
         <section className="margin-line relative overflow-hidden">
-          <div className="mx-auto w-full max-w-6xl px-8 pt-14 pb-16 sm:px-14 sm:pt-20">
-            <p className="rise font-hand text-3xl text-accent">Barcelona, 2026 — notes on light ↓</p>
-            <h1 className="rise rise-2 mt-4 text-[17vw] leading-[0.95] font-semibold sm:text-9xl">
+          <span aria-hidden="true" className="absolute top-16 right-[7%] hidden h-36 w-36 rounded-full border-[3px] border-accent/50 sm:block" style={{borderRadius:"48% 52% 55% 45%/52% 46% 54% 48%"}} />
+          <span aria-hidden="true" className="absolute top-44 right-[17%] hidden h-16 w-16 rounded-full border-[3px] border-ink/30 sm:block" style={{borderRadius:"55% 45% 48% 52%/46% 54% 46% 54%"}} />
+          <span aria-hidden="true" className="absolute top-28 left-[5%] hidden h-12 w-12 rounded-full border-[3px] border-[#d64541]/50 lg:block" style={{borderRadius:"46% 54% 52% 48%/54% 48% 52% 46%"}} />
+          <div className="relative mx-auto w-full max-w-6xl px-8 pt-14 pb-16 sm:px-14 sm:pt-20">
+            <p className="rise text-center font-hand text-3xl text-accent">Barcelona, 2026 — notes on light ↓</p>
+            <h1 className="rise rise-2 mt-4 text-center text-[17vw] leading-[0.95] font-semibold sm:text-9xl">
               Alex<br />del Pino
             </h1>
-            <p className="rise rise-2 mt-8 max-w-3xl text-3xl leading-snug font-semibold sm:text-5xl">
+            <p className="rise rise-2 mx-auto mt-8 max-w-3xl text-center text-3xl leading-snug font-semibold sm:text-5xl">
               <span className="circled">Lighting<Circle /></span> &amp; compositing artist,
               growing into <span className="hl">Houdini FX</span>.
             </p>
-            <p className="rise rise-3 mt-7 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="rise rise-3 mx-auto mt-7 max-w-2xl text-center text-lg leading-relaxed text-muted">
               I light and composite animated worlds — mood, atmosphere and the final frame.
               Lead Lighting on <em className="text-ink">Afloat</em> at La Salle, now looking for a
               <strong className="text-ink"> 150-hour internship in Barcelona</strong>.
               Not a <span className="crossed">generalist</span> — lighting is the centre.
             </p>
-            <div className="rise rise-4 relative mt-10 flex flex-wrap items-center gap-3.5">
+            <div className="rise rise-4 relative mt-10 flex flex-wrap items-center justify-center gap-3.5">
               <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="btn btn-primary px-7 py-3">Download CV</a>
               <a href="#work" className="btn px-7 py-3">See the projects</a>
               <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">ArtStation ↗</a>
