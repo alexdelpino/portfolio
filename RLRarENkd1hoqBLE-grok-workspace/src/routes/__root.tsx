@@ -16,7 +16,7 @@ export const Route = createRootRoute({
         content:
           "3D/VFX generalist specialised in lighting and compositing. Animation, Houdini, Maya and Nuke.",
       },
-      { name: "theme-color", content: "#fbfbfd" },
+      { name: "theme-color", content: "#141311" },
       { property: "og:title", content: `${APP_NAME} — Lighting & Compositing` },
       { property: "og:description", content: "Final-year Animation & VFX student at La Salle. Lighting direction on Afloat, Houdini/Solaris/USD and Nuke. Open to a 150-hour curricular internship." },
       { property: "og:type", content: "website" },
@@ -31,7 +31,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@300;400;500;600&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
