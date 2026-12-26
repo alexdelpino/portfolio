@@ -10,7 +10,7 @@ import {
 
 const wrap = "mx-auto w-full max-w-6xl px-5 sm:px-8";
 
-type Category = "Projects" | "Lighting & Compositing" | "Modeling" | "Texturing";
+type Category = "Projects" | "Lighting & Compositing";
 type Filter = "All" | Category;
 
 type Project = {
@@ -90,7 +90,7 @@ const projects: Project[] = [
     client: "La Salle",
     role: "BIP BOB SPLASH TEASER",
     blurb:
-      "VFX project focused on liquid simulations for a cocktail bar environment. Worked on blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
+      "VFX project focused on liquid simulations for a cocktail bar environment. Worked on Blender fluid simulation and the integration of the simulated elements into the 3D scene and final shots.",
     image: "/images/bipBobSplash.png",
     accentColor: "#5CC6D0",
     tools: ["Blender", "Nuke"],
@@ -138,7 +138,7 @@ const projects: Project[] = [
   },
 ];
 
-const filters: Filter[] = ["All", "Projects", "Lighting & Compositing", "Modeling", "Texturing"];
+const filters: Filter[] = ["All", "Projects", "Lighting & Compositing"];
 
 const nav = [
   { href: "#work", label: "Work" },
@@ -361,7 +361,7 @@ function Hero() {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pill opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-pill" />
           </span>
-          Barcelona · Available for work
+          Barcelona · Open to internships
         </span>
       </div>
 
@@ -444,7 +444,7 @@ function Hero() {
 
 function Cover({ project, isActive }: { project: Project; isActive: boolean }) {
   const roleMap: Record<string, string> = {
-    afloat: "Project Coordinator / Lead Lighting Artist",
+    afloat: "Lead Lighting Artist",
     valsNocturn: "Lighting & Environment",
     destiFinal: "3D Generalist / VFX",
     bipBob: "VFX / FX",
@@ -1499,7 +1499,7 @@ function Footer({ onNavigateHome }: { onNavigateHome?: () => void }) {
                   rel="noopener noreferrer"
                   className="transition-colors duration-200 hover:text-accent"
                 >
-                  ArtStation — alexdelpino ↗
+                  ArtStation — aldepix ↗
                 </a>
               </li>
             </ul>
