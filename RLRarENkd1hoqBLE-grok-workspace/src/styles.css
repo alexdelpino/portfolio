@@ -332,3 +332,52 @@
   .hero-title,.hero.entered .hero-title,.hero.entered .hero-card{animation:none}
   .hero-ring{transition:none}
 }
+
+
+/* Polish 4: fluid hero, whiter outlined title, button construction, smooth ring, detail gradient, beige reel button */
+/* Snake runs continuously from the first frame (negative delays = no jump
+   when a positive delay expires), smaller amplitude, slower wave. Entrance
+   uses transform while snake uses the independent translate property, so
+   they compose instead of fighting and handing off abruptly. */
+.hero-card{transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s ease;will-change:translate,transform}
+.hero-card:nth-child(odd){--sa:13px;--sb:-8px}
+.hero-card:nth-child(even){--sa:-8px;--sb:13px}
+.hero.entered .hero-card{animation:cardIn 1.25s cubic-bezier(.22,1,.36,1) both,snake 6.8s ease-in-out infinite;
+  animation-delay:calc(.15s + var(--i,0)*.09s),calc(var(--i,0)*-.85s)}
+@keyframes cardIn{from{opacity:0;transform:translateY(34px) rotate(1.2deg) scale(.965);filter:blur(3px) saturate(.85)}
+  to{opacity:1;transform:none;filter:none}}
+.hero.entered .hero-card:hover{animation-play-state:running,paused}
+/* Title: whiter core, fine white outline, glow pops around it */
+.hero-title,.intro-name{color:#f6f1ff;-webkit-text-stroke:1.5px rgba(255,255,255,.88);paint-order:stroke fill}
+.hero-title{animation:titleGlow 5s ease-in-out infinite}
+.hero.entered .hero-title{animation:riseIn .95s .08s cubic-bezier(.22,1,.36,1) both,titleGlow 5s ease-in-out infinite}
+@keyframes titleGlow{0%,100%{text-shadow:0 0 10px rgba(255,255,255,.55),0 0 26px rgba(183,163,247,.9),0 0 64px rgba(124,92,246,.68),0 0 130px rgba(124,92,246,.45)}
+  50%{text-shadow:0 0 14px rgba(255,255,255,.8),0 0 34px rgba(198,178,255,1),0 0 84px rgba(124,92,246,.82),0 0 170px rgba(124,92,246,.55)}}
+/* Buttons build themselves in: pill draws left-to-right, label settles */
+.btn{position:relative}
+@keyframes btnBuild{from{clip-path:inset(0 100% 0 0 round 999px);opacity:.35;transform:translateY(8px)}
+  60%{opacity:1}to{clip-path:inset(0 0 0 0 round 999px);opacity:1;transform:none}}
+.hero.entered .cta-row .btn{animation:btnBuild .85s cubic-bezier(.22,1,.36,1) both}
+.hero.entered .cta-row .btn:nth-child(1){animation-delay:.92s}
+.hero.entered .cta-row .btn:nth-child(2){animation-delay:1.04s}
+.hero.entered .cta-row .btn:nth-child(3){animation-delay:1.16s}
+.reveal.in .btn{animation:btnBuild .8s cubic-bezier(.22,1,.36,1) both}
+.reveal.in .btn:nth-child(2){animation-delay:.12s}
+.reveal.in .btn:nth-child(3){animation-delay:.24s}
+.reveal.in .btn:nth-child(4){animation-delay:.36s}
+/* Ring: same encircling border, one matched easing for fade + settle */
+.hero-ring{transform:scale(.988);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),box-shadow .7s ease}
+.hero-card:hover .hero-ring,.hero-card:focus-visible .hero-ring{opacity:1;transform:scale(1)}
+/* Open project: black gradient rising from the bottom over process images */
+.slideshow::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(8,5,16,.9) 0%,rgba(8,5,16,.55) 26%,rgba(8,5,16,.14) 48%,transparent 68%)}
+.slide-tag,.slide-cap,.slide-thumbs{z-index:2}
+.slide-cap{background:transparent;backdrop-filter:none;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.thumb{border-color:rgba(243,234,217,.35)}
+/* Watch reel: beige/greige of the light sections, not blue */
+.btn-reel{background:var(--color-bg);color:var(--color-dark);border-color:var(--color-line)}
+.btn-reel:hover{background:var(--color-cream)}
+@media (prefers-reduced-motion:reduce){
+  .hero.entered .hero-card,.hero.entered .cta-row .btn,.reveal.in .btn{animation:none}
+  .hero-ring{transition:none}
+}

@@ -151,7 +151,7 @@ const T: Record<Lang, Record<string,string>> = {
   heroPara:"Lighting and compositing are my center, with FX, modeling, texturing and pipeline around them. I lead the lighting on Afloat and I'm open to a 150-hour internship in Barcelona, animation first.",
   seeWork:"See the work",watchReel:"Watch the reel",workKicker:"01 · Work",workTitle:"Six shots,",workTitleEm:"lit by me.",
   workSub:"Click any project to see what I did on it.",reelKicker:"02 · Reel",reelTitle:"The reel.",reelTitleEm:"One minute.",
-  reelSub:"Lighting and compositing, shot by shot.",watchYt:"Watch on YouTube",disciplines:"Disciplines",tools:"Tools",
+  reelSub:"Lighting and compositing, shot by shot.",watchYt:"Watch reel",disciplines:"Disciplines",tools:"Tools",
   tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Animation & VFX degree, La Salle URL",tl3:"Shorts & teasers: El Vals Nocturn, Bip Bob, El Destí Final",
   aboutKicker:"03 · About",aboutTitle:"Hello! I'm",aboutLead:"I care about how a shot feels — and light is how I get there. Warm Mediterranean light is my reference: I chase the feeling of late-afternoon sun and put it into animated shots. Off the clock I'm probably watching films for the lighting as much as the story.",
   based:"Based",basedV:"Barcelona area",looking:"Looking for",lookingV:"150h internship, animation first",center:"Center",centerV:"Lighting & compositing",also:"Also",
@@ -166,7 +166,7 @@ const T: Record<Lang, Record<string,string>> = {
   heroPara:"El lighting i el compositing són el meu centre, amb FX, modeling, texturing i pipeline al voltant. Lidero el lighting d'Afloat i busco unes pràctiques de 150 hores a Barcelona, animació primer.",
   seeWork:"Veure els projectes",watchReel:"Veure la reel",workKicker:"01 · Projectes",workTitle:"Sis plans,",workTitleEm:"il·luminats per mi.",
   workSub:"Clica qualsevol projecte per veure què hi he fet.",reelKicker:"02 · Reel",reelTitle:"La reel.",reelTitleEm:"Un minut.",
-  reelSub:"Lighting i compositing, pla a pla.",watchYt:"Veure a YouTube",disciplines:"Disciplines",tools:"Eines",
+  reelSub:"Lighting i compositing, pla a pla.",watchYt:"Veure la reel",disciplines:"Disciplines",tools:"Eines",
   tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Grau d'Animació i VFX, La Salle URL",tl3:"Curts i teasers: El Vals Nocturn, Bip Bob, El Destí Final",
   aboutKicker:"03 · Sobre mi",aboutTitle:"Hola! Sóc l'",aboutLead:"M'importa com se sent un pla — i la llum és com hi arribo. La llum càlida mediterrània és la meva referència: persegueixo la sensació del sol de mitja tarda i la poso als plans animats. Fora de l'horari, probablement miro pel·lícules tant pel lighting com per la història.",
   based:"Base",basedV:"Zona de Barcelona",looking:"Busco",lookingV:"Pràctiques de 150 h, animació primer",center:"Centre",centerV:"Lighting i compositing",also:"També",
@@ -181,7 +181,7 @@ const T: Record<Lang, Record<string,string>> = {
   heroPara:"El lighting y el compositing son mi centro, con FX, modeling, texturing y pipeline alrededor. Lidero el lighting de Afloat y busco unas prácticas de 150 horas en Barcelona, animación primero.",
   seeWork:"Ver los proyectos",watchReel:"Ver la reel",workKicker:"01 · Proyectos",workTitle:"Seis planos,",workTitleEm:"iluminados por mí.",
   workSub:"Haz clic en cualquier proyecto para ver qué hice en él.",reelKicker:"02 · Reel",reelTitle:"La reel.",reelTitleEm:"Un minuto.",
-  reelSub:"Lighting y compositing, plano a plano.",watchYt:"Ver en YouTube",disciplines:"Disciplinas",tools:"Herramientas",
+  reelSub:"Lighting y compositing, plano a plano.",watchYt:"Ver la reel",disciplines:"Disciplinas",tools:"Herramientas",
   tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Grado de Animación y VFX, La Salle URL",tl3:"Cortos y teasers: El Vals Nocturn, Bip Bob, El Destí Final",
   aboutKicker:"03 · Sobre mí",aboutTitle:"¡Hola! Soy",aboutLead:"Me importa cómo se siente un plano — y la luz es cómo llego ahí. La luz cálida mediterránea es mi referencia: persigo la sensación del sol de media tarde y la pongo en los planos animados. Fuera de horario, probablemente miro películas tanto por el lighting como por la historia.",
   based:"Base",basedV:"Zona de Barcelona",looking:"Busco",lookingV:"Prácticas de 150 h, animación primero",center:"Centro",centerV:"Lighting y compositing",also:"También",
@@ -443,7 +443,7 @@ export function Portfolio() {
             <p className="sub sub-light reveal">{t.reelSub}</p>
             <div className="reveal"><ReelPlayer t={t} /></div>
             <div className="cta-row reveal">
-              <a className="btn btn-primary" href={REEL} target="_blank" rel="noopener noreferrer">{t.watchYt}</a>
+              <a className="btn btn-reel" href={REEL} target="_blank" rel="noopener noreferrer">{t.watchYt}</a>
               <a className="btn btn-ghost-light" href="/cv.pdf" download>{t.downloadCv}</a>
             </div>
             <div className="proof-grid reveal">
