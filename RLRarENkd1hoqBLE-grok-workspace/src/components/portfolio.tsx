@@ -267,27 +267,31 @@ export function Portfolio() {
       <div className="progress" aria-hidden="true"><span style={{ width: `${((page + 1) / SECTIONS.length) * 100}%` }} /></div>
 
       <main className="track" style={{ transform: `translateX(-${page * 100}vw)` }}>
-        {/* 01 HELLO — who he is, what he does */}
-        <section className="screen" aria-label="Hello">
-          <div className="screen-inner hello-grid">
-            <div className="rise">
-              <p className="kicker">01 · Hello — who &amp; what</p>
-              <h1>I light <em>animated</em> worlds.</h1>
-              <p className="lead">I&rsquo;m <strong>Alex del Pino</strong>, a Lighting &amp; Compositing Artist in Barcelona,
-                growing into Houdini FX. I lead the lighting on <em>Afloat</em>, our final-degree short.</p>
-              <div className="chip-row">
-                <span className="chip chip-sky">Lighting</span><span className="chip chip-sky">Compositing</span>
-                <span className="chip chip-sky">Houdini FX</span><span className="chip">Open to 150h internship</span>
-              </div>
-              <div className="cta-row">
-                <button type="button" className="btn btn-primary" onClick={() => go(1)}>See the work →</button>
-                <button type="button" className="btn" onClick={() => go(2)}>Watch the reel</button>
-              </div>
+        {/* 01 HELLO — poster hero, cleaned anti-AI */}
+        <section className="screen screen-hero" aria-label="Hello">
+          <span className="corner corner-tl">Lighting</span>
+          <span className="corner corner-tr">Compositing</span>
+          <span className="corner corner-bl">Barcelona</span>
+          <span className="corner corner-br">Houdini FX</span>
+          <div className="hero-inner">
+            <p className="hero-headline">Lighting &amp; Compositing Artist <span>· growing into Houdini FX</span></p>
+            <h1 className="hero-title">Alex<br />Del Pino</h1>
+            <div className="hero-cards" role="list" aria-label="Projects">
+              {projects.map((proj, i) => (
+                <button key={proj.id} type="button" role="listitem" className={`hero-card hero-card-${i}`}
+                  onClick={() => openProject(proj.id)} aria-label={`Open ${proj.title}`}>
+                  <img src={proj.image} alt={proj.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async"
+                    style={{ objectPosition: proj.imagePosition }} />
+                  <span>{proj.title}</span>
+                </button>
+              ))}
             </div>
-            <div className="hello-media rise rise-2">
-              <img src="/images/aticInteriorLighting.png" alt="Atic Interior Lighting by Alex del Pino" width={900} height={1100} />
-              <p className="media-cap">Atic Interior Lighting · Maya · Arnold · Nuke</p>
-              <span className="float-badge">Lead Lighting · <em>Afloat</em></span>
+            <p className="hero-para">I light animated worlds and lead the lighting on <em>Afloat</em>, our final-degree short.
+              Open to a 150-hour internship in Barcelona, animation first.</p>
+            <div className="cta-row cta-center hero-cta">
+              <button type="button" className="btn btn-hero-primary" onClick={() => go(1)}>See the work →</button>
+              <button type="button" className="btn btn-hero-ghost" onClick={() => go(2)}>Watch the reel</button>
+              <a className="btn btn-hero-ghost" href="/cv.pdf" download>CV ↓</a>
             </div>
           </div>
         </section>
