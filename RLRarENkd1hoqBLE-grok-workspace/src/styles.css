@@ -173,3 +173,55 @@
 .discipline-list li:first-child,.discipline-list li:nth-child(2){background:var(--color-violet);color:var(--color-dark);border-color:transparent}
 .chip-row-dark .chip{border-color:rgba(243,234,217,.35);color:var(--color-cream)}
 .btn{gap:8px}
+
+/* Polish: equal full-width hero, cursor cross grid, alive cards, detail slideshow */
+.hero{--mx:50%;--my:40%}
+.hero-cross{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  -webkit-mask-image:radial-gradient(240px circle at var(--mx) var(--my),#000 0%,transparent 70%);
+  mask-image:radial-gradient(240px circle at var(--mx) var(--my),#000 0%,transparent 70%);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 13v10M13 18h10' stroke='%23b7a3f7' stroke-width='1'/%3E%3C/svg%3E")}
+.hero-inner{max-width:none;width:100%}
+.hero-cards{flex-wrap:nowrap;width:100%;gap:18px;align-items:stretch}
+.hero-card{flex:1 1 0;width:auto;margin-top:0!important;animation:floaty 7s ease-in-out infinite;will-change:transform}
+.hero-card img{height:300px;transition:transform .6s cubic-bezier(.2,0,0,1),filter .4s}
+.hero-card:hover{transform:translateY(-10px) rotate(-.6deg) scale(1.02);box-shadow:0 34px 64px rgba(10,6,20,.6)}
+.hero-card:hover img{transform:scale(1.09);filter:saturate(1.15)}
+.hero-card-meta{border-top:3px solid var(--accent)}
+.hero-card-meta small{display:block;color:var(--accent);font-size:.68rem;letter-spacing:.14em;margin-bottom:4px}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.hero-headline{color:#f0b35e}.hero-headline span{color:#c9bce8}
+.work-card img{transition:transform .6s cubic-bezier(.2,0,0,1)}
+.work-card:hover img{transform:scale(1.05)}
+.overlay{padding:18px}
+.overlay-card{width:min(1180px,100%);max-height:calc(100dvh - 36px);overflow:auto}
+.overlay-side{position:fixed;top:50%;transform:translateY(-50%);z-index:61;width:92px;min-height:180px;border-radius:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--color-cream);
+  background:rgba(243,234,217,.06);border:1px solid rgba(243,234,217,.18);transition:background .25s,transform .25s}
+.overlay-side span{font-size:2.2rem;line-height:1}
+.overlay-side small{writing-mode:vertical-rl;font-size:.78rem;letter-spacing:.08em;opacity:.85;max-height:120px;overflow:hidden}
+.overlay-side:hover{background:rgba(183,163,247,.22);transform:translateY(-50%) scale(1.04)}
+.overlay-side-l{left:18px}.overlay-side-r{right:18px}
+.slideshow{position:relative;background:var(--color-dark)}
+.overlay-img{aspect-ratio:16/8}
+.slide-in{animation:slideIn .55s cubic-bezier(.2,0,0,1)}
+@keyframes slideIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.slide-tag{position:absolute;top:16px;left:16px;background:rgba(23,18,31,.85);color:var(--color-cream);
+  padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.slide-cap{position:absolute;left:20px;bottom:76px;max-width:70%;background:rgba(23,18,31,.82);color:var(--color-cream);
+  padding:8px 16px;border-radius:12px;font-size:.92rem}
+.slide-thumbs{position:absolute;left:20px;bottom:16px;display:flex;gap:10px}
+.thumb{width:74px;height:48px;border-radius:10px;overflow:hidden;border:2px solid transparent;opacity:.65;transition:.25s;padding:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.on{border-color:var(--color-violet);opacity:1;transform:translateY(-3px)}
+.overlay-cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:8px}
+.overlay-cols h4{font-family:var(--font-display);font-size:1.05rem;margin-bottom:10px;color:var(--color-accent)}
+@media (max-width:1100px){.overlay-side{width:56px}.overlay-side small{display:none}.overlay-card{width:min(920px,100%)}}
+@media (max-width:900px){
+  .hero-cards{flex-wrap:wrap}.hero-card{flex:1 1 30%}
+  .hero-card img{height:190px}
+  .overlay-cols{grid-template-columns:1fr}
+  .overlay-side{top:auto;bottom:18px;transform:none;min-height:56px;width:64px}
+  .overlay-side:hover{transform:scale(1.05)}
+  .slide-cap{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hero-card{animation:none}.hero-cross{display:none}}

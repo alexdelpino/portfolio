@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const REEL_ID = "El22b4yI3Ik";
 const REEL = `https://www.youtube.com/watch?v=${REEL_ID}`;
@@ -137,6 +137,7 @@ const projects: Project[] = [
 /* Traditional vertical portfolio: cream editorial + Apple clarity. */
 
 
+const ACCENTS = ["#f0b35e","#6ec3df","#f28bb4","#b7a3f7","#7fd6c2","#f0835a"];
 const DISCIPLINES = ["Lighting", "Compositing", "FX", "Modeling", "Texturing", "Pipeline"];
 const TOOLS = ["Maya", "Arnold", "Houdini · Solaris · Karma", "Nuke", "Blender", "RenderMan", "Substance Painter", "USD"];
 
@@ -171,33 +172,54 @@ function ProjectOverlay({ project, index, onClose, onOpen }: {
 }) {
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
+  const [slide, setSlide] = useState(0);
+  const slides = [
+    { src: project.image, pos: project.imagePosition, cap: project.imageAlt, placeholder: false },
+    { src: project.image, pos: "20% 20%", cap: "Placeholder — breakdown / detail frame to add", placeholder: true },
+    { src: project.image, pos: "80% 80%", cap: "Placeholder — final frame / comp pass to add", placeholder: true },
+  ];
+  const cur = slides[slide];
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={project.title}>
+      <button type="button" className="overlay-side overlay-side-l" onClick={() => onOpen(prev.id)} aria-label={`Previous project: ${prev.title}`}><span>←</span><small>{prev.title}</small></button>
       <div className="overlay-card">
         <button type="button" className="overlay-close" onClick={onClose} aria-label="Close project">✕</button>
-        <img src={project.image} alt={project.imageAlt} style={{ objectPosition: project.imagePosition }} className="overlay-img" />
+        <div className="slideshow">
+          <img key={slide} src={cur.src} alt={cur.cap} style={{ objectPosition: cur.pos }} className="overlay-img slide-in" />
+          {cur.placeholder ? <span className="slide-tag">Placeholder</span> : null}
+          <p className="slide-cap">{cur.cap}</p>
+          <div className="slide-thumbs" role="tablist" aria-label="Project images">
+            {slides.map((sl, i) => (
+              <button key={i} type="button" role="tab" aria-selected={slide === i} className={slide === i ? "thumb on" : "thumb"}
+                onClick={() => setSlide(i)} aria-label={`Image ${i + 1}`}>
+                <img src={sl.src} alt="" style={{ objectPosition: sl.pos }} />
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="overlay-body">
           <p className="kicker">{project.kind} · {project.year}</p>
           <h3>{project.title}</h3>
           <p className="overlay-role">{project.role}</p>
-          <p>{project.blurb}</p>
-          <ul>{project.details.map((d) => <li key={d}>✓ {d}</li>)}</ul>
-          {project.note ? <p className="overlay-note">{project.note}</p> : null}
+          <div className="overlay-cols">
+            <div><h4>About this project</h4><p>{project.blurb}</p>{project.note ? <p className="overlay-note">{project.note}</p> : null}</div>
+            <div><h4>What I did</h4><ul>{project.details.map((d) => <li key={d}>✓ {d}</li>)}</ul></div>
+          </div>
           <div className="chip-row">{project.tools.map((t) => <span key={t} className="chip">{t}</span>)}</div>
           <div className="overlay-actions">
             <a className="btn btn-primary" href={project.artstationUrl} target="_blank" rel="noopener noreferrer">View on ArtStation <Arrow /></a>
-            <button type="button" className="btn" onClick={() => onOpen(prev.id)}>← {prev.title}</button>
-            <button type="button" className="btn" onClick={() => onOpen(next.id)}>{next.title} →</button>
           </div>
         </div>
       </div>
+      <button type="button" className="overlay-side overlay-side-r" onClick={() => onOpen(next.id)} aria-label={`Next project: ${next.title}`}><span>→</span><small>{next.title}</small></button>
     </div>
   );
 }
 
-
 export function Portfolio() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const onHeroMove = (e: React.MouseEvent) => { const el = heroRef.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); };
   const openIndex = projects.findIndex((p) => p.id === openId);
 
   useEffect(() => {
@@ -237,7 +259,8 @@ export function Portfolio() {
 
       <main id="top">
         {/* HERO — poster composition he loved, cleaned */}
-        <section className="hero" aria-label="Alex del Pino, 3D and VFX artist">
+        <section className="hero" ref={heroRef} onMouseMove={onHeroMove} aria-label="Alex del Pino, 3D and VFX artist">
+          <div className="hero-cross" aria-hidden="true" />
           <span className="corner corner-tl">Lighting</span>
           <span className="corner corner-tr">Compositing</span>
           <span className="corner corner-bl">Barcelona</span>
@@ -247,11 +270,12 @@ export function Portfolio() {
             <h1 className="hero-title">Alex<br />Del Pino</h1>
             <div className="hero-cards" role="list" aria-label="Projects">
               {projects.map((proj, i) => (
-                <button key={proj.id} type="button" role="listitem" className={`hero-card hero-card-${i}`}
+                <button key={proj.id} type="button" role="listitem" className="hero-card"
+                  style={{ ["--accent" as string]: ACCENTS[i % ACCENTS.length], animationDelay: `${i * 0.45}s` }}
                   onClick={() => openProject(proj.id)} aria-label={`Open ${proj.title}`}>
                   <img src={proj.image} alt={proj.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async"
                     style={{ objectPosition: proj.imagePosition }} />
-                  <span>{proj.title}</span>
+                  <span className="hero-card-meta"><small>{proj.kind}</small>{proj.title}</span>
                 </button>
               ))}
             </div>
@@ -354,7 +378,7 @@ export function Portfolio() {
       </main>
 
       {openId && openIndex >= 0 ? (
-        <ProjectOverlay project={projects[openIndex]} index={openIndex} onClose={closeProject} onOpen={openProject} />
+        <ProjectOverlay key={openId} project={projects[openIndex]} index={openIndex} onClose={closeProject} onOpen={openProject} />
       ) : null}
     </div>
   );
