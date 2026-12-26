@@ -186,7 +186,7 @@ const skills: { title: string; items: string[] }[] = [
       "Houdini / Solaris / USD scene assembly",
       "Maya and Blender scene building",
       "Render setup and optimisation",
-      "FX in Houdini, growing specialism",
+      "FX in Houdini — the direction I am growing into",
     ],
   },
   {
@@ -251,6 +251,9 @@ function ReelPlayer() {
             <img
               src="/images/aticInteriorLighting.png"
               alt=""
+              width={1920}
+              height={810}
+              fetchPriority="high"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
             />
             <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
@@ -298,6 +301,7 @@ function ProjectCard({
             src={project.image}
             alt={project.imageAlt}
             loading="lazy"
+            decoding="async"
             style={{ objectPosition: project.imagePosition }}
             className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
@@ -506,14 +510,15 @@ export function Portfolio() {
         <main className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <section className="pt-12 pb-16 sm:pt-20">
             <p className="rise text-sm font-medium text-accent">
-              Lighting &amp; Compositing Artist · Barcelona
+              Lighting &amp; Compositing Artist · Growing into Houdini FX · Barcelona
             </p>
             <h1 className="rise rise-2 mt-4 max-w-3xl font-display text-5xl leading-[1.05] font-medium tracking-tight sm:text-7xl">
               Alex del Pino Sempere
             </h1>
             <p className="rise rise-3 mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              I light and composite animated shots — building the mood with color, atmosphere
-              and final-image craft in Maya, Houdini/Solaris and Nuke. At La Salle I lead the
+              I light and composite animated worlds — and I&apos;m growing into Houdini FX.
+              Lighting is my proven centre: mood, atmosphere and final-image craft in Maya,
+              Houdini/Solaris and Nuke, on a generalist 3D base. At La Salle I lead the
               lighting direction on the short film <em className="text-ink">Afloat</em>, and
               I&apos;m now looking for a <span className="text-ink">150-hour internship in
               Barcelona</span> to grow inside a production team.
@@ -597,7 +602,10 @@ export function Portfolio() {
                   <img
                     src="/images/me.png"
                     alt="Portrait of Alex del Pino Sempere"
+                    width={521}
+                    height={680}
                     loading="lazy"
+                    decoding="async"
                     className="aspect-[4/5] w-full object-cover object-top"
                   />
                 </div>
@@ -609,8 +617,9 @@ export function Portfolio() {
                   <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted">
                     <p>
                       I&apos;m a lighting and compositing artist with a generalist 3D base,
-                      working across Maya, Houdini/Solaris/USD and Nuke. What I care about is
-                      the final frame: how light tells the story before anyone reads a line of
+                      growing into FX in Houdini — the natural expansion of the same pipeline.
+                      Modeling and set dressing support that work; the headline is the final
+                      frame, and how light tells the story before anyone reads a line of
                       dialogue.
                     </p>
                     <p>
