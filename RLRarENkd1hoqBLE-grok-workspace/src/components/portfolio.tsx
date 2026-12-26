@@ -262,12 +262,6 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
   );
 }
 
-const facts = [
-  ["Now", "Lead Lighting Artist on Afloat, at La Salle"],
-  ["Based in", "Barcelona area"],
-  ["Looking for", "150-hour internship, animation first"],
-  ["Also open to", "Advertising and games"],
-];
 const detailCrops = ["20% 80%", "80% 20%", "15% 15%", "30% 70%", "70% 30%", "85% 75%"];
 
 export function Portfolio() {
@@ -411,21 +405,28 @@ export function Portfolio() {
         <section id="about" className="mx-auto w-full max-w-3xl scroll-mt-24 px-6 py-24 sm:px-10 sm:py-32">
           <Reveal>
             <p className="kicker">02 · About me</p>
-            <h2 className="mt-3 text-4xl sm:text-5xl">Behind the <span className="italic-accent">light</span></h2>
+            <h2 className="mt-3 text-4xl sm:text-5xl">Hi, I&apos;m <span className="italic-accent">Alex</span></h2>
             <div className="mt-10 flex flex-col gap-8 sm:flex-row">
-              <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680} loading="lazy" decoding="async" className="w-36 shrink-0 self-start border border-line object-cover object-top sm:w-44" />
+              <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680} loading="lazy" decoding="async" className="w-32 shrink-0 self-start border border-line object-cover object-top sm:w-40" />
               <div>
                 <p className="text-lg leading-relaxed">
-                  I&apos;m Alex. I care about how a shot feels — and light is how I get there. I lead the lighting on
-                  <em> Afloat</em> at La Salle and I&apos;m growing into Houdini FX.
-                  Now I&apos;m looking for a 150-hour internship in Barcelona, animation first.
+                  I&apos;m a lighting &amp; compositing artist near Barcelona. I light animated worlds and
+                  I&apos;m growing into Houdini FX — right now I lead the lighting on <em>Afloat</em>, our
+                  final-degree short at La Salle. I care about how a shot <em>feels</em>, and light is how
+                  I get there. Off the clock I&apos;m probably watching films for the lighting as much as
+                  the story.
                 </p>
-                <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
-                  {facts.map(([k, v]) => (
-                    <div key={k}><dt className="kicker">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>
-                  ))}
-                </dl>
-                <p className="mt-6 text-sm text-muted">Maya · Houdini/Solaris · Nuke · Arnold · RenderMan · Karma · Blender</p>
+                <p className="mt-5 leading-relaxed text-muted">
+                  I&apos;m looking for a 150-hour internship in Barcelona — animation first, advertising
+                  and games welcome too.
+                </p>
+                <p className="mt-6 text-sm text-muted">Maya · Houdini / Solaris · Nuke · Arnold · RenderMan · Karma · Blender</p>
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6 text-sm font-semibold">
+                  <a href={`mailto:${EMAIL}`} className="text-accent underline decoration-1 underline-offset-4 hover:text-ink">{EMAIL}</a>
+                  <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="hover:text-accent">CV ↓</a>
+                  <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="hover:text-accent">LinkedIn ↗</a>
+                  <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="hover:text-accent">ArtStation ↗</a>
+                </div>
               </div>
             </div>
           </Reveal>
