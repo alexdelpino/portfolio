@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #141311;
-  --color-bg-deep: #1c1a17;
-  --color-surface: #1c1a17;
-  --color-ink: #f3efe7;
-  --color-muted: #a79f92;
-  --color-line: #2e2b26;
-  --color-pill: #e0a458;
-  --color-pill-ink: #1c1508;
-  --color-accent: #e0a458;
-  --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --color-bg: #050308;
+  --color-bg-deep: #0d0718;
+  --color-surface: #120a24;
+  --color-ink: #f4f1ff;
+  --color-muted: #a79fc4;
+  --color-line: #2a1e4d;
+  --color-pill: #8b5cf6;
+  --color-pill-ink: #ffffff;
+  --color-accent: #a78bfa;
+  --font-display: "Anton", "Arial Narrow", sans-serif;
   --font-sans: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
 }
 
@@ -129,3 +129,14 @@
     transition: none;
   }
 }
+
+/* Poster hero: violet glow, giant type, floating cards, glass bubbles */
+.poster-glow{background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(124,58,237,.55),rgba(76,29,149,.28) 45%,transparent 72%)}
+.poster-type{background:linear-gradient(180deg,#c4b5fd 0%,#8b5cf6 55%,#5b21b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bubble{position:absolute;border-radius:9999px;border:1.5px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.28),rgba(255,255,255,.04) 55%);backdrop-filter:blur(2px);pointer-events:none}
+.card-row{scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+.card-row::-webkit-scrollbar{display:none}
+.card-row:active{cursor:grabbing}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.floaty{animation:floaty 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.floaty{animation:none}}

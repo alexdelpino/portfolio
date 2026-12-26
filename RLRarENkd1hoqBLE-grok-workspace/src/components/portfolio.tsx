@@ -387,7 +387,7 @@ function ProjectDetail({
         <p className="mt-10 text-sm font-medium text-accent">
           {project.role} · {project.kind}
         </p>
-        <h1 className="mt-3 font-display text-5xl font-medium tracking-tight sm:text-6xl">
+        <h1 className="mt-3 font-display text-5xl tracking-wide uppercase sm:text-6xl">
           {project.title}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{project.blurb}</p>
@@ -519,6 +519,8 @@ function ProjectDetail({
 
 export function Portfolio() {
   const [selected, setSelected] = useState<Project | null>(null);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
 
   useEffect(() => {
     const match = window.location.hash.match(/^#project-(.+)$/);
@@ -561,7 +563,7 @@ export function Portfolio() {
           <button
             type="button"
             onClick={() => setSelected(null)}
-            className="cursor-pointer font-display text-lg font-medium tracking-tight"
+            className="cursor-pointer font-display text-lg tracking-wide uppercase"
           >
             Alex del Pino
           </button>
@@ -593,15 +595,48 @@ export function Portfolio() {
           onSelect={setSelected}
         />
       ) : (
-        <main className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-          <section className="pt-12 pb-16 sm:pt-20">
-            <p className="rise text-sm font-medium text-accent">
+        <main className="w-full">
+          <section className="poster-glow relative overflow-hidden pt-10 pb-14 sm:pt-14">
+            <span aria-hidden="true" className="bubble floaty top-16 right-[8%] hidden h-40 w-40 sm:block" />
+            <span aria-hidden="true" className="bubble floaty top-40 right-[20%] hidden h-20 w-20 sm:block" style={{ animationDelay: "1.4s" }} />
+            <span aria-hidden="true" className="bubble floaty top-24 left-[4%] hidden h-14 w-14 lg:block" style={{ animationDelay: "2.2s" }} />
+            <p aria-hidden="true" className="absolute top-6 left-5 text-[11px] font-semibold tracking-[0.3em] text-white/60 uppercase sm:left-8">— Lighting</p>
+            <p aria-hidden="true" className="absolute top-6 right-5 text-[11px] font-semibold tracking-[0.3em] text-white/60 uppercase sm:right-8">Compositing —</p>
+            <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+            <p className="rise text-center text-sm font-medium text-accent">
               Lighting &amp; Compositing Artist · Growing into Houdini FX · Barcelona
             </p>
-            <h1 className="rise rise-2 mt-4 max-w-3xl font-display text-5xl leading-[1.05] font-medium tracking-tight sm:text-7xl">
-              Alex del Pino Sempere
+            <h1 className="rise rise-2 poster-type mt-2 text-center font-display text-[19vw] leading-[0.9] tracking-tight uppercase select-none sm:text-[10.5rem]">
+              Alex<br />del Pino
             </h1>
-            <p className="rise rise-3 mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            </div>
+            <div
+              ref={rowRef}
+              onPointerDown={(e) => { drag.current = { x: e.clientX, left: rowRef.current?.scrollLeft ?? 0, moved: false }; }}
+              onPointerMove={(e) => { if (!drag.current || !rowRef.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 6) drag.current.moved = true; rowRef.current.scrollLeft = drag.current.left - dx; }}
+              onPointerUp={() => { window.setTimeout(() => { drag.current = null; }, 0); }}
+              onClickCapture={(e) => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation(); } }}
+              className="card-row relative z-10 -mt-[7vw] flex snap-x snap-mandatory items-start gap-4 overflow-x-auto px-5 pt-4 pb-6 sm:-mt-24 sm:gap-6 sm:px-[8vw]" aria-label="Projects">
+              {projects.map((project, i) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className={`group relative w-44 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[1.6rem] text-left shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] ring-1 ring-white/15 transition-transform duration-500 hover:-translate-y-2 sm:w-60 ${i % 3 === 1 ? "mt-10 sm:mt-16" : i % 3 === 2 ? "mt-4 sm:mt-8" : ""}`}
+                >
+                  <img src={project.image} alt={project.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="aspect-[3/4.4] w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: project.imagePosition }} />
+                  <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15" />
+                  <span className="absolute top-3 left-3 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">▶ {project.kind}</span>
+                  <span className="absolute right-4 bottom-4 left-4">
+                    <span className="block font-display text-lg tracking-wide text-white uppercase">{project.title}</span>
+                    <span className="mt-0.5 block text-xs text-white/75">{project.role}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+            <p className="relative text-center text-[11px] font-semibold tracking-[0.3em] text-white/50 uppercase">Drag · Swipe · Click a project</p>
+            <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
+            <p className="rise rise-3 mx-auto mt-8 max-w-2xl text-center text-lg leading-relaxed text-muted">
               I light and composite animated worlds — and I&apos;m growing into Houdini FX.
               Lighting is my proven centre: mood, atmosphere and final-image craft in Maya,
               Houdini/Solaris and Nuke, on a generalist 3D base. At La Salle I lead the
@@ -609,7 +644,7 @@ export function Portfolio() {
               I&apos;m now looking for a <span className="text-ink">150-hour internship in
               Barcelona</span> to grow inside a production team.
             </p>
-            <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-3">
+            <div className="rise rise-4 mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="/cv.pdf"
                 download="Alex_del_Pino_CV.pdf"
@@ -663,12 +698,14 @@ export function Portfolio() {
                 <dd className="mt-1 font-medium">Animation, then advertising</dd>
               </div>
             </dl>
+            </div>
           </section>
 
+          <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <section id="work" className="scroll-mt-24 border-t border-line py-16 sm:py-20">
             <Reveal>
               <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="font-display text-4xl font-medium tracking-tight">Selected work</h2>
+                <h2 className="font-display text-4xl tracking-wide uppercase">Selected work</h2>
                 <p className="text-sm text-muted">Six projects · click any piece for the breakdown</p>
               </div>
             </Reveal>
@@ -684,7 +721,7 @@ export function Portfolio() {
           <section id="about" className="scroll-mt-24 border-t border-line py-16 sm:py-20">
             <div className="grid items-start gap-10 md:grid-cols-12">
               <Reveal className="md:col-span-4">
-                <div className="overflow-hidden rounded-2xl bg-[#f3efe7] ring-1 ring-line">
+                <div className="overflow-hidden rounded-2xl bg-[#1b1035] ring-1 ring-line">
                   <img
                     src="/images/me.png"
                     alt="Portrait of Alex del Pino Sempere"
@@ -699,7 +736,7 @@ export function Portfolio() {
               </Reveal>
               <div className="md:col-span-8">
                 <Reveal>
-                  <h2 className="font-display text-4xl font-medium tracking-tight">About</h2>
+                  <h2 className="font-display text-4xl tracking-wide uppercase">About</h2>
                   <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted">
                     <p>
                       I&apos;m a lighting and compositing artist with a generalist 3D base,
@@ -747,7 +784,7 @@ export function Portfolio() {
 
           <section className="border-t border-line py-16 sm:py-20">
             <Reveal>
-              <h2 className="font-display text-4xl font-medium tracking-tight">Skills</h2>
+              <h2 className="font-display text-4xl tracking-wide uppercase">Skills</h2>
             </Reveal>
             <div className="mt-10 grid gap-10 sm:grid-cols-3">
               {skills.map((group) => (
@@ -820,6 +857,7 @@ export function Portfolio() {
               </div>
             </Reveal>
           </section>
+          </div>
         </main>
       )}
 
