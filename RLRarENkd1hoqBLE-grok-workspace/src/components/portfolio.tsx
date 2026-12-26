@@ -161,7 +161,7 @@ const projects: Project[] = [
 
 
 
-function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -169,12 +169,12 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
     if (!node) return;
     const observer = new IntersectionObserver(
       (entries) => { if (entries[0].isIntersecting) { setVisible(true); observer.disconnect(); } },
-      { threshold: 0.1 },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
-  return <div ref={ref} className={`reveal ${visible ? "reveal-in" : ""} ${className}`}>{children}</div>;
+  return <div ref={ref} style={{ transitionDelay: `${delay}ms` }} className={`reveal ${visible ? "reveal-in" : ""} ${className}`}>{children}</div>;
 }
 
 function ReelPlayer() {
@@ -227,7 +227,7 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
       <figure className="mt-12">
         <div className="frame">
           <img src={project.image} alt={project.imageAlt} decoding="async" style={{ objectPosition: project.imagePosition }}
-            className="aspect-[16/10] w-full object-cover" />
+            className="reveal-img-inner aspect-[16/10] w-full object-cover" />
         </div>
         {project.note ? <figcaption className="mt-4 text-sm text-muted">{project.note}</figcaption> : null}
       </figure>
@@ -273,6 +273,27 @@ export function Portfolio() {
   const closeProject = () => { setOpenId(null); window.history.replaceState(null, "", "#work"); window.setTimeout(() => document.getElementById("work")?.scrollIntoView(), 50); };
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const name = document.querySelector<HTMLElement>(".hero-name");
+        if (name && y < window.innerHeight) {
+          name.style.transform = `translateY(${y * 0.22}px)`;
+          name.style.opacity = String(Math.max(0.25, 1 - y / (window.innerHeight * 0.9)));
+        }
+        document.querySelectorAll<HTMLElement>(".project-card").forEach((card, i) => {
+          if (y < window.innerHeight * 1.2) card.style.translate = `0 ${y * (0.04 + (i % 3) * 0.035)}px`;
+        });
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, []);
+
+  useEffect(() => {
     const fromHash = () => { const id = window.location.hash.replace("#project-", ""); if (projects.some((p) => p.id === id)) setOpenId(id); };
     fromHash(); window.addEventListener("hashchange", fromHash);
     return () => window.removeEventListener("hashchange", fromHash);
@@ -307,7 +328,7 @@ export function Portfolio() {
       ) : (
       <main className="w-full">
         {/* MISE composition, original cream editorial tone */}
-        <section className="relative overflow-hidden pt-16 pb-24 sm:pt-24 sm:pb-32">
+        <section className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-20">
           <span aria-hidden="true" className="bubble" style={{ width: 150, height: 150, right: "6%", top: 30 }} />
           <div className="relative mx-auto w-full max-w-7xl px-6 text-center sm:px-10">
             <p className="rise kicker">Lighting &amp; Compositing Artist · Growing into Houdini FX · Barcelona</p>
@@ -343,7 +364,7 @@ export function Portfolio() {
               <a href={ARTSTATION} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">ArtStation ↗</a>
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="btn px-6 py-3">LinkedIn ↗</a>
             </div>
-            <dl className="mt-20 grid grid-cols-2 gap-8 border-t border-line pt-10 text-sm sm:grid-cols-4">
+            <dl className="mt-14 grid grid-cols-2 gap-8 border-t border-line pt-10 text-sm sm:grid-cols-4">
               <div><dt className="kicker">Currently</dt><dd className="mt-1.5 font-semibold">Lead Lighting, Afloat</dd></div>
               <div><dt className="kicker">Looking for</dt><dd className="mt-1.5 font-semibold">150-hour internship</dd></div>
               <div><dt className="kicker">Based in</dt><dd className="mt-1.5 font-semibold">Barcelona area</dd></div>
@@ -352,22 +373,22 @@ export function Portfolio() {
           </div>
         </section>
 
-        <section id="projects" className="mx-auto w-full max-w-7xl scroll-mt-24 px-6 py-24 sm:px-10 sm:py-36">
+        <section id="projects" className="mx-auto w-full max-w-7xl scroll-mt-24 px-6 py-16 sm:px-10 sm:py-24">
           <Reveal>
             <p className="kicker">01 · My projects</p>
             <h2 className="mt-3 text-5xl sm:text-7xl">The <span className="italic-accent">projects</span></h2>
           </Reveal>
-          <div className="mt-24 space-y-28 sm:space-y-36">
+          <div className="mt-16 space-y-20 sm:space-y-24">
             {projects.map((project, i) => (
-              <Reveal key={project.id}>
+              <Reveal key={project.id} delay={80}>
                 <article className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
                   <a href={`#project-${project.id}`} onClick={(e) => { e.preventDefault(); openProject(project.id); }}
                     className={`group block md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}>
-                    <span className="frame block">
+                    <span className="frame reveal-img block">
                       <span className="block overflow-hidden">
                         <img src={project.image} alt={project.imageAlt} loading="lazy" decoding="async"
                           style={{ objectPosition: detailCrops[i], transform: "scale(1.65)" }}
-                          className="aspect-[16/10] w-full object-cover" />
+                          className="reveal-img-inner aspect-[16/10] w-full object-cover" />
                       </span>
                     </span>
                   </a>
@@ -393,16 +414,16 @@ export function Portfolio() {
         </section>
 
         <section className="cinema">
-          <div className="mx-auto w-full max-w-7xl px-6 py-24 sm:px-10 sm:py-32">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-24">
+            <Reveal><div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="text-4xl sm:text-6xl">The <span className="italic text-[#c9a45c]">reel</span></h2>
               <p className="kicker !text-[#a79e8d]">50 seconds, sound on</p>
-            </div>
-            <div className="mt-14"><ReelPlayer /></div>
+            </div></Reveal>
+            <div className="mt-10"><ReelPlayer /></div>
           </div>
         </section>
 
-        <section id="about" className="mx-auto w-full max-w-3xl scroll-mt-24 px-6 py-24 sm:px-10 sm:py-32">
+        <section id="about" className="mx-auto w-full max-w-3xl scroll-mt-24 px-6 py-16 sm:px-10 sm:py-24">
           <Reveal>
             <p className="kicker">02 · About me</p>
             <h2 className="mt-3 text-4xl sm:text-5xl">Hi, I&apos;m <span className="italic-accent">Alex</span></h2>
@@ -434,7 +455,7 @@ export function Portfolio() {
 
         {/* ending */}
         <section id="contact" className="scroll-mt-24 bg-[#1a1714]">
-          <div className="mx-auto w-full max-w-7xl px-6 py-28 text-center sm:px-10 sm:py-40">
+          <div className="mx-auto w-full max-w-7xl px-6 py-20 text-center sm:px-10 sm:py-28">
             <Reveal>
               <p className="kicker">03 · Contact me</p>
               <h2 className="mx-auto mt-4 max-w-3xl text-5xl leading-[1.02] sm:text-7xl">
