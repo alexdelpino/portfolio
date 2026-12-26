@@ -14,11 +14,13 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "3D/VFX generalist specialised in lighting and compositing. Animation, Houdini, Maya and Nuke.",
+          "Lighting & compositing artist in Barcelona. Lead lighting on Afloat; Maya, Houdini/Solaris/USD and Nuke. Open to a 150-hour internship.",
       },
       { name: "theme-color", content: "#141311" },
       { property: "og:title", content: `${APP_NAME} — Lighting & Compositing` },
-      { property: "og:description", content: "Final-year Animation & VFX student at La Salle. Lighting direction on Afloat, Houdini/Solaris/USD and Nuke. Open to a 150-hour curricular internship." },
+      { property: "og:description", content: "Lighting & compositing artist in Barcelona. Lead lighting on Afloat; Maya, Houdini/Solaris/USD and Nuke. Open to a 150-hour internship." },
+      { property: "og:image", content: "/og.jpg" },
+      { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
     ],
     links: [
