@@ -17,6 +17,9 @@ export const Route = createRootRoute({
           "3D/VFX generalist specialised in lighting and compositing. Animation, Houdini, Maya and Nuke.",
       },
       { name: "theme-color", content: "#e6e0d4" },
+      { property: "og:title", content: `${APP_NAME} — Lighting & Compositing` },
+      { property: "og:description", content: "Final-year Animation & VFX student at La Salle. Lighting direction on Afloat, Houdini/Solaris/USD and Nuke. Open to a 150-hour curricular internship." },
+      { property: "og:type", content: "website" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
