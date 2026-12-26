@@ -1,79 +1,172 @@
-const REEL = "https://www.youtube.com/watch?v=El22b4yI3Ik";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+const REEL_ID = "El22b4yI3Ik";
+const REEL = `https://www.youtube.com/watch?v=${REEL_ID}`;
 const EMAIL = "aldepix.art@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/aldepix/";
 const ARTSTATION = "https://aldepix.artstation.com/";
 
 type Project = {
+  id: string;
   title: string;
   kind: string;
   year: string;
   role: string;
   blurb: string;
   image: string;
+  imageAlt: string;
+  imagePosition: string;
   tools: string[];
+  details: string[];
+  note?: string;
 };
 
-const featured: Project = {
-  title: "Afloat",
-  kind: "Final degree short film · La Salle",
-  year: "2025 — present",
-  role: "Lead Lighting Artist",
-  blurb:
-    "I lead the lighting direction: colorscript, environment and character lighting, Solaris/USD scene assembly, render setup and the Nuke compositing workflow the team works from.",
-  image: "/images/afloat.png",
-  tools: ["Maya", "Houdini / Solaris", "USD", "Nuke"],
-};
-
+/*
+ * Order is deliberate, by image strength: the two lighting pieces that read
+ * instantly first, then character work, Afloat as one project among equals
+ * (its still is a WIP colorscript, so it is cropped to the character and
+ * labelled honestly), and the softest still last.
+ */
 const projects: Project[] = [
   {
-    title: "El Vals Nocturn",
-    kind: "Short film · La Salle",
-    year: "2025",
-    role: "Lighting & Environment",
-    blurb:
-      "Environment and scene lighting for a nocturnal short film: moonlight keys against warm practicals, finished in Nuke.",
-    image: "/images/valsNocturn.png",
-    tools: ["Maya", "Arnold", "Nuke"],
-  },
-  {
+    id: "atic",
     title: "Atic Interior Lighting",
-    kind: "Lighting exercise · La Salle",
-    year: "2025",
+    kind: "Lighting & compositing",
+    year: "June 2025",
     role: "Set dressing, lighting, compositing",
     blurb:
       "An attic relit as a Coco-inspired interior: purple TV light against warm candlelight, matched to reference in Nuke.",
     image: "/images/aticInteriorLighting.png",
+    imageAlt: "Attic interior lit by candles and purple television light, character with guitar seen from behind",
+    imagePosition: "50% 50%",
     tools: ["Maya", "Arnold", "Nuke"],
+    details: [
+      "Transformed an existing attic environment through set dressing and mood-driven lighting inspired by Pixar's Coco.",
+      "Contrasted cool purple screen bounce light against warm multi-candle illumination.",
+      "Refined colour balance, glow and bloom in Nuke to match the cinematic reference.",
+    ],
   },
   {
-    title: "El Destí Final",
-    kind: "Teaser · La Salle",
-    year: "2024 — 2025",
-    role: "3D Generalist / VFX",
+    id: "valsNocturn",
+    title: "El Vals Nocturn",
+    kind: "Short film · La Salle",
+    year: "January — June 2025",
+    role: "Lighting & Environment",
     blurb:
-      "Scene assembly, lighting and compositing across departments, developing the painterly final look of the teaser.",
-    image: "/images/destiFinal.png",
-    tools: ["Maya", "Houdini", "Nuke"],
+      "Environment and scene lighting for a nocturnal short film: moonlight keys against warm practicals, finished in Nuke.",
+    image: "/images/valsNocturn.png",
+    imageAlt: "Close-up of a glossy blue violin under cool moonlight",
+    imagePosition: "50% 45%",
+    tools: ["Maya", "Arnold", "Nuke"],
+    details: [
+      "Designed and lit interior and exterior nocturnal environments to support the emotional pacing of the narrative.",
+      "Balanced moonlight key sources with warm practical accents to create depth and visual separation.",
+      "Delivered final composited shots with subtle atmospheric haze and lens integration.",
+    ],
   },
   {
+    id: "matchMovie",
     title: "Lighting Match Movie",
-    kind: "Lighting exercise · La Salle",
-    year: "2025",
+    kind: "Lighting & compositing",
+    year: "January 2025",
     role: "Character lighting & compositing",
     blurb:
       "Character lighting and look development matched to a live-action film frame, finished with grain and halation in Nuke.",
     image: "/images/lightingMatchMovie.png",
+    imageAlt: "Character portrait with teal rim light and magenta accents against a dark background",
+    imagePosition: "46% 40%",
     tools: ["Maya", "Arnold", "Nuke"],
+    details: [
+      "Matched character lighting, shadow softness and colour palette directly to a live-action film frame.",
+      "Adjusted skin subsurface scattering and rim light ratios for accurate visual integration.",
+      "Finalised grain, halation and colour grading in Nuke.",
+    ],
   },
   {
+    id: "afloat",
+    title: "Afloat",
+    kind: "Short film · La Salle",
+    year: "September 2025 — present",
+    role: "Lead Lighting Artist",
+    blurb:
+      "I lead the lighting direction: colorscript, environment and character lighting, Solaris/USD scene assembly, render setup and the Nuke compositing workflow the team works from.",
+    image: "/images/afloat.png",
+    imageAlt: "Afloat colorscript: Mia sitting on her bed, warm light falling across a violet bedroom",
+    imagePosition: "82% 50%",
+    tools: ["Maya", "Houdini / Solaris", "USD", "Nuke"],
+    details: [
+      "Led the overall lighting direction and visual tone of the short film through initial colorscripts and look development.",
+      "Managed scene assembly in Solaris/USD and established master lighting rigs for key sequences.",
+      "Built the final Nuke compositing templates to unify atmosphere, depth and colour grading across shots.",
+    ],
+    note: "In production at La Salle. Premiere planned for September 2027 at Phenomena Experience. Still shown: colorscript, work in progress.",
+  },
+  {
+    id: "bipBob",
     title: "Bip Bob Splash",
     kind: "Teaser · La Salle",
-    year: "2024",
+    year: "May — June 2024",
     role: "VFX / FX",
     blurb:
       "Liquid simulation for a cocktail bar teaser in Blender, integrated and composited into the final shots.",
     image: "/images/bipBobSplash.png",
+    imageAlt: "Bip Bob, a white robot bartender with a bow tie, hands raised in a bar",
+    imagePosition: "50% 78%",
     tools: ["Blender", "Nuke"],
+    details: [
+      "Created fluid simulations for cocktail splashes and glass interactions in Blender.",
+      "Set up refractive glass and liquid shaders under studio bar lighting.",
+      "Composited render passes to enhance specular highlights and motion clarity.",
+    ],
+  },
+  {
+    id: "destiFinal",
+    title: "El Destí Final",
+    kind: "Teaser · La Salle",
+    year: "September 2024 — January 2025",
+    role: "3D Generalist / VFX",
+    blurb:
+      "Scene assembly, lighting and compositing across departments, developing the painterly final look of the teaser.",
+    image: "/images/destiFinal.png",
+    imageAlt: "A figure standing before a wall of painterly panels, one of them burning",
+    imagePosition: "55% 45%",
+    tools: ["Maya", "Houdini", "Nuke"],
+    details: [
+      "Assembled multi-department assets into cohesive render layers ready for lighting and FX integration.",
+      "Developed a stylised painterly shading and compositing treatment in Nuke.",
+      "Integrated FX elements into the final teaser shots.",
+    ],
+  },
+];
+
+const experience = [
+  {
+    period: "2025 — present",
+    title: "Lead Lighting Artist — Afloat",
+    place: "La Salle, Barcelona",
+    summary:
+      "Lighting direction on a short film in production: colorscript, master rigs, Solaris/USD assembly and the team's Nuke templates.",
+  },
+  {
+    period: "2024 — 2025",
+    title: "Lighting, FX & compositing — short films and teasers",
+    place: "La Salle, Barcelona",
+    summary:
+      "El Vals Nocturn, El Destí Final and Bip Bob Splash: environment lighting, liquid simulation, scene assembly and final composites, shot by shot with a team.",
+  },
+  {
+    period: "2023 — present",
+    title: "Animation & VFX — La Salle Ramon Llull University",
+    place: "Barcelona",
+    summary:
+      "Production-based training in 3D pipelines, cinematography and look development, specialised in lighting and compositing.",
+  },
+  {
+    period: "2027",
+    title: "Next step: 150-hour internship",
+    place: "Barcelona",
+    summary:
+      "Looking to join a production team — animation first, then advertising or games — and grow inside a real pipeline.",
   },
 ];
 
@@ -107,241 +200,511 @@ const skills: { title: string; items: string[] }[] = [
   },
 ];
 
-function ProjectMeta({ project }: { project: Project }) {
+function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="mt-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="font-display text-2xl font-medium tracking-tight text-ink">
-          {project.title}
-        </h3>
-        <p className="text-sm text-muted">{project.year}</p>
-      </div>
-      <p className="mt-1 text-sm font-medium text-accent">
-        {project.role}
-        <span className="font-normal text-muted"> · {project.kind}</span>
-      </p>
-      <p className="mt-3 max-w-xl leading-relaxed text-muted">{project.blurb}</p>
-      <p className="mt-3 text-sm text-muted">{project.tools.join("  ·  ")}</p>
+    <div ref={ref} className={`reveal ${visible ? "reveal-in" : ""} ${className}`}>
+      {children}
     </div>
   );
 }
 
+function ReelPlayer() {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <figure>
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-bg-deep shadow-[0_24px_80px_-24px_rgb(0_0_0/0.7)] ring-1 ring-line">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${REEL_ID}?autoplay=1&rel=0`}
+            title="Alex del Pino — Lighting & Compositing Reel"
+            allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            aria-label="Play the lighting and compositing reel"
+            className="group absolute inset-0 h-full w-full cursor-pointer"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${REEL_ID}/maxresdefault.jpg`}
+              alt=""
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
+            <span className="absolute inset-0 flex items-center justify-center">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-2xl text-white shadow-lg transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+                ▶
+              </span>
+            </span>
+            <span className="absolute right-5 bottom-5 left-5 flex flex-wrap items-baseline justify-between gap-2 text-left">
+              <span className="font-display text-xl font-medium text-white sm:text-2xl">
+                Lighting &amp; Compositing Reel
+              </span>
+              <span className="text-sm text-white/80">Watch on YouTube ↗</span>
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-sm text-muted">
+        <span>Selected lighting and compositing work, 2025 — 2026</span>
+        <a href={REEL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+          Open in YouTube ↗
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
+function ProjectCard({
+  project,
+  onSelect,
+}: {
+  project: Project;
+  onSelect: (project: Project) => void;
+}) {
+  return (
+    <article>
+      <button
+        type="button"
+        onClick={() => onSelect(project)}
+        aria-label={`Open ${project.title} project page`}
+        className="group block w-full cursor-pointer text-left"
+      >
+        <span className="block overflow-hidden rounded-2xl ring-1 ring-line">
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            loading="lazy"
+            style={{ objectPosition: project.imagePosition }}
+            className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        </span>
+        <span className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <span className="font-display text-2xl font-medium tracking-tight text-ink transition-colors group-hover:text-accent">
+            {project.title}
+          </span>
+          <span className="text-sm text-muted">{project.year}</span>
+        </span>
+        <span className="mt-1 block text-sm font-medium text-accent">
+          {project.role}
+          <span className="font-normal text-muted"> · {project.kind}</span>
+        </span>
+        <span className="mt-3 block max-w-xl leading-relaxed text-muted">{project.blurb}</span>
+        <span className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-sm text-muted">{project.tools.join("  ·  ")}</span>
+          <span className="text-sm font-medium text-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            View project →
+          </span>
+        </span>
+      </button>
+    </article>
+  );
+}
+
+function ProjectDetail({
+  project,
+  onBack,
+  onSelect,
+}: {
+  project: Project;
+  onBack: () => void;
+  onSelect: (project: Project) => void;
+}) {
+  const index = projects.findIndex((item) => item.id === project.id);
+  const next = projects[(index + 1) % projects.length];
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [project.id]);
+
+  return (
+    <main className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <section className="rise pt-8 pb-16 sm:pt-12">
+        <button
+          type="button"
+          onClick={onBack}
+          className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-line px-5 text-sm font-medium transition-colors hover:border-ink"
+        >
+          <span className="transition-transform duration-200 group-hover:-translate-x-0.5">←</span>
+          All work
+        </button>
+
+        <p className="mt-10 text-sm font-medium text-accent">
+          {project.role} · {project.kind}
+        </p>
+        <h1 className="mt-3 font-display text-5xl font-medium tracking-tight sm:text-6xl">
+          {project.title}
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{project.blurb}</p>
+
+        <figure className="mt-10">
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            style={{ objectPosition: project.imagePosition }}
+            className="aspect-[16/9] w-full rounded-2xl object-cover ring-1 ring-line"
+          />
+          {project.note ? (
+            <figcaption className="mt-3 text-sm text-muted">{project.note}</figcaption>
+          ) : null}
+        </figure>
+
+        <div className="mt-12 grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <h2 className="text-sm font-medium text-muted">Overview</h2>
+            <dl className="mt-4 space-y-4 border-t border-line pt-5 text-sm">
+              <div>
+                <dt className="text-muted">Role</dt>
+                <dd className="mt-0.5 font-medium">{project.role}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Context</dt>
+                <dd className="mt-0.5 font-medium">{project.kind}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Timeline</dt>
+                <dd className="mt-0.5 font-medium">{project.year}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Tools</dt>
+                <dd className="mt-0.5 font-medium">{project.tools.join(" · ")}</dd>
+              </div>
+            </dl>
+          </div>
+          <div className="md:col-span-8">
+            <h2 className="text-sm font-medium text-muted">What I did</h2>
+            <ul className="mt-4 space-y-5 border-t border-line pt-5">
+              {project.details.map((detail, i) => (
+                <li key={detail} className="grid grid-cols-[2.5rem_1fr] gap-3 leading-relaxed">
+                  <span className="font-display text-accent tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-muted">{detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-16 flex flex-col items-start justify-between gap-5 border-t border-line pt-8 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-sm text-muted">Next project</p>
+            <p className="mt-1 font-display text-3xl font-medium tracking-tight">{next.title}</p>
+            <p className="mt-1 text-sm text-muted">
+              {next.role} · {next.year}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSelect(next)}
+            className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-ink px-6 font-medium text-bg transition-opacity hover:opacity-85"
+          >
+            View {next.title}
+            <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export function Portfolio() {
+  const [selected, setSelected] = useState<Project | null>(null);
+
   return (
     <div id="top" className="min-h-screen bg-bg text-ink">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
-        <a href="#top" className="font-display text-lg font-medium tracking-tight">
-          Alex del Pino
-        </a>
-        <nav aria-label="Page" className="flex items-center gap-5 text-sm sm:gap-8">
-          <a href="#work" className="text-muted transition-colors hover:text-ink">
-            Work
-          </a>
-          <a href="#about" className="text-muted transition-colors hover:text-ink">
-            About
-          </a>
-          <a href="#contact" className="text-muted transition-colors hover:text-ink">
-            Contact
-          </a>
-          <a
-            href="/cv.pdf"
-            download="Alex_del_Pino_CV.pdf"
-            className="rounded-full bg-ink px-4 py-2 font-medium text-bg transition-opacity hover:opacity-85"
+      <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+          <button
+            type="button"
+            onClick={() => setSelected(null)}
+            className="cursor-pointer font-display text-lg font-medium tracking-tight"
           >
-            CV
-          </a>
-        </nav>
-      </header>
-
-      <main className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <section className="pt-10 pb-14 sm:pt-16">
-          <p className="text-sm font-medium text-accent">
-            Lighting &amp; compositing · Animation &amp; VFX
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl leading-[1.05] font-medium tracking-tight sm:text-7xl">
-            Alex del Pino Sempere
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            Final-year Animation &amp; VFX student at La Salle, leading lighting on the short
-            film <em className="text-ink">Afloat</em>. I build and light scenes in Maya and
-            Houdini/Solaris, and finish them in Nuke. Looking for a 150-hour curricular
-            internship in lighting &amp; compositing.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={REEL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90"
-            >
-              Watch the reel
+            Alex del Pino
+          </button>
+          <nav aria-label="Page" className="flex items-center gap-5 text-sm sm:gap-8">
+            <a href="#work" onClick={() => setSelected(null)} className="text-muted transition-colors hover:text-ink">
+              Work
             </a>
-            <a
-              href="#work"
-              className="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-ink"
-            >
-              Selected work
+            <a href="#about" onClick={() => setSelected(null)} className="hidden text-muted transition-colors hover:text-ink sm:inline">
+              About
             </a>
-          </div>
-
-          <figure className="mt-14">
-            <img
-              src={featured.image}
-              alt="Still from Afloat, final degree short film"
-              className="aspect-[16/8] w-full rounded-2xl object-cover"
-            />
-            <figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-sm text-muted">
-              <span>
-                <span className="font-medium text-ink">Afloat</span> — final degree short film,
-                lighting direction
-              </span>
-              <span>2025 — present</span>
-            </figcaption>
-          </figure>
-        </section>
-
-        <section id="work" className="border-t border-line py-16 sm:py-20">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="font-display text-4xl font-medium tracking-tight">Selected work</h2>
-            <a
-              href={REEL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-medium text-accent hover:underline"
-            >
-              Lighting &amp; compositing reel ↗
-            </a>
-          </div>
-
-          <article className="mt-12">
-            <img
-              src={featured.image}
-              alt="Afloat — environment lighting"
-              className="aspect-[16/8] w-full rounded-2xl object-cover"
-            />
-            <ProjectMeta project={featured} />
-          </article>
-
-          <div className="mt-16 grid gap-x-10 gap-y-16 sm:grid-cols-2">
-            {projects.map((project) => (
-              <article key={project.title}>
-                <img
-                  src={project.image}
-                  alt={`${project.title} — still`}
-                  loading="lazy"
-                  className="aspect-[16/10] w-full rounded-2xl object-cover"
-                />
-                <ProjectMeta project={project} />
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="about" className="border-t border-line py-16 sm:py-20">
-          <div className="grid items-start gap-10 md:grid-cols-12">
-            <img
-              src="/images/me.png"
-              alt="Alex del Pino Sempere"
-              loading="lazy"
-              className="aspect-square w-full rounded-2xl object-cover md:col-span-4"
-            />
-            <div className="md:col-span-8">
-              <h2 className="font-display text-4xl font-medium tracking-tight">About</h2>
-              <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted">
-                <p>
-                  I&apos;m a final-year Animation &amp; VFX student at La Salle Ramon Llull
-                  University, based near Barcelona. I specialise in lighting and compositing,
-                  with a generalist 3D base across Maya, Houdini/Solaris/USD and Nuke.
-                </p>
-                <p>
-                  On <em className="text-ink">Afloat</em>, our final degree short film, I lead
-                  the lighting direction: colorscript, master lighting rigs, Solaris/USD scene
-                  assembly and the Nuke compositing templates the team works from.
-                </p>
-                <p>
-                  I&apos;m now looking for a 150-hour curricular internship, ideally in
-                  animation, then advertising or games.
-                </p>
-              </div>
-              <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8 sm:grid-cols-3">
-                <div>
-                  <dt className="text-sm text-muted">Focus</dt>
-                  <dd className="mt-1 font-medium">Lighting &amp; compositing</dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-muted">Base</dt>
-                  <dd className="mt-1 font-medium">Barcelona</dd>
-                </div>
-                <div>
-                  <dt className="text-sm text-muted">Education</dt>
-                  <dd className="mt-1 font-medium">La Salle URL, 2023 — present</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-line py-16 sm:py-20">
-          <h2 className="font-display text-4xl font-medium tracking-tight">Skills</h2>
-          <div className="mt-10 grid gap-10 sm:grid-cols-3">
-            {skills.map((group) => (
-              <div key={group.title} className="border-t-2 border-ink pt-5">
-                <h3 className="font-medium">{group.title}</h3>
-                <ul className="mt-4 space-y-2.5 leading-relaxed text-muted">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <p className="mt-10 text-muted">
-            Catalan and Spanish, native. English for technical communication in production.
-          </p>
-        </section>
-
-        <section id="contact" className="border-t border-line py-16 sm:py-24">
-          <h2 className="max-w-2xl font-display text-4xl leading-tight font-medium tracking-tight sm:text-5xl">
-            Open to a 150-hour internship in lighting &amp; compositing.
-          </h2>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="mt-8 inline-block text-xl font-medium text-accent hover:underline sm:text-2xl"
-          >
-            {EMAIL}
-          </a>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href={LINKEDIN}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-line px-5 py-2.5 font-medium transition-colors hover:border-ink"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href={ARTSTATION}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-line px-5 py-2.5 font-medium transition-colors hover:border-ink"
-            >
-              ArtStation ↗
+            <a href="#contact" onClick={() => setSelected(null)} className="text-muted transition-colors hover:text-ink">
+              Contact
             </a>
             <a
               href="/cv.pdf"
               download="Alex_del_Pino_CV.pdf"
-              className="rounded-full border border-line px-5 py-2.5 font-medium transition-colors hover:border-ink"
+              className="rounded-full bg-ink px-4 py-2 font-medium text-bg transition-opacity hover:opacity-85"
             >
-              Download CV ↓
+              CV ↓
             </a>
-          </div>
-        </section>
-      </main>
+          </nav>
+        </div>
+      </header>
+
+      {selected ? (
+        <ProjectDetail
+          project={selected}
+          onBack={() => setSelected(null)}
+          onSelect={setSelected}
+        />
+      ) : (
+        <main className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+          <section className="pt-12 pb-16 sm:pt-20">
+            <p className="rise text-sm font-medium text-accent">
+              Lighting &amp; Compositing Artist · Barcelona
+            </p>
+            <h1 className="rise rise-2 mt-4 max-w-3xl font-display text-5xl leading-[1.05] font-medium tracking-tight sm:text-7xl">
+              Alex del Pino Sempere
+            </h1>
+            <p className="rise rise-3 mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+              I light and composite animated shots — building the mood with color, atmosphere
+              and final-image craft in Maya, Houdini/Solaris and Nuke. At La Salle I lead the
+              lighting direction on the short film <em className="text-ink">Afloat</em>, and
+              I&apos;m now looking for a <span className="text-ink">150-hour internship in
+              Barcelona</span> to grow inside a production team.
+            </p>
+            <div className="rise rise-4 mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="/cv.pdf"
+                download="Alex_del_Pino_CV.pdf"
+                className="rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90"
+              >
+                Download CV
+              </a>
+              <a
+                href="#work"
+                className="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-ink"
+              >
+                Explore the work
+              </a>
+              <a
+                href={ARTSTATION}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-3 font-medium text-muted transition-colors hover:text-ink"
+              >
+                ArtStation ↗
+              </a>
+              <a
+                href={LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2 py-3 font-medium text-muted transition-colors hover:text-ink"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+
+            <div className="rise rise-4 mt-14">
+              <ReelPlayer />
+            </div>
+
+            <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-line pt-8 text-sm sm:grid-cols-4">
+              <div>
+                <dt className="text-muted">Currently</dt>
+                <dd className="mt-1 font-medium">Lead Lighting, Afloat</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Looking for</dt>
+                <dd className="mt-1 font-medium">150-hour internship</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Based in</dt>
+                <dd className="mt-1 font-medium">Barcelona area</dd>
+              </div>
+              <div>
+                <dt className="text-muted">First choice</dt>
+                <dd className="mt-1 font-medium">Animation, then advertising</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section id="work" className="scroll-mt-24 border-t border-line py-16 sm:py-20">
+            <Reveal>
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <h2 className="font-display text-4xl font-medium tracking-tight">Selected work</h2>
+                <p className="text-sm text-muted">Six projects · click any piece for the breakdown</p>
+              </div>
+            </Reveal>
+            <div className="mt-12 grid gap-x-10 gap-y-16 sm:grid-cols-2">
+              {projects.map((project) => (
+                <Reveal key={project.id}>
+                  <ProjectCard project={project} onSelect={setSelected} />
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          <section id="about" className="scroll-mt-24 border-t border-line py-16 sm:py-20">
+            <div className="grid items-start gap-10 md:grid-cols-12">
+              <Reveal className="md:col-span-4">
+                <div className="overflow-hidden rounded-2xl bg-[#f3efe7] ring-1 ring-line">
+                  <img
+                    src="/images/me.png"
+                    alt="Portrait of Alex del Pino Sempere"
+                    loading="lazy"
+                    className="aspect-[4/5] w-full object-cover object-top"
+                  />
+                </div>
+                <p className="mt-3 text-sm text-muted">Alex del Pino Sempere · Barcelona area</p>
+              </Reveal>
+              <div className="md:col-span-8">
+                <Reveal>
+                  <h2 className="font-display text-4xl font-medium tracking-tight">About</h2>
+                  <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-muted">
+                    <p>
+                      I&apos;m a lighting and compositing artist with a generalist 3D base,
+                      working across Maya, Houdini/Solaris/USD and Nuke. What I care about is
+                      the final frame: how light tells the story before anyone reads a line of
+                      dialogue.
+                    </p>
+                    <p>
+                      Over the last three years at La Salle I&apos;ve worked shot by shot on
+                      short films and teasers with full teams — environment lighting, liquid FX,
+                      scene assembly — and I now lead the lighting direction on{" "}
+                      <em className="text-ink">Afloat</em>, from colorscript to the Nuke
+                      templates the whole team composites from.
+                    </p>
+                    <p>
+                      I&apos;m looking for a 150-hour internship in Barcelona, ideally in
+                      animation, to bring that experience into a studio pipeline and keep
+                      growing as an artist.
+                    </p>
+                  </div>
+                </Reveal>
+
+                <div className="mt-12 space-y-0 border-t border-line">
+                  {experience.map((item) => (
+                    <Reveal key={item.title}>
+                      <div className="grid gap-2 border-b border-line py-6 sm:grid-cols-[10rem_1fr] sm:gap-6">
+                        <p className="text-sm font-medium text-accent">{item.period}</p>
+                        <div>
+                          <h3 className="font-medium">
+                            {item.title}
+                            <span className="font-normal text-muted"> · {item.place}</span>
+                          </h3>
+                          <p className="mt-1.5 max-w-xl leading-relaxed text-muted">
+                            {item.summary}
+                          </p>
+                        </div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="border-t border-line py-16 sm:py-20">
+            <Reveal>
+              <h2 className="font-display text-4xl font-medium tracking-tight">Skills</h2>
+            </Reveal>
+            <div className="mt-10 grid gap-10 sm:grid-cols-3">
+              {skills.map((group) => (
+                <Reveal key={group.title}>
+                  <div className="border-t-2 border-ink pt-5">
+                    <h3 className="font-medium">{group.title}</h3>
+                    <ul className="mt-4 space-y-2.5 leading-relaxed text-muted">
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <p className="mt-10 text-muted">
+              Catalan and Spanish, native. English for technical communication in production.
+            </p>
+          </section>
+
+          <section id="contact" className="scroll-mt-24 border-t border-line py-16 sm:py-24">
+            <Reveal>
+              <p className="text-sm font-medium text-accent">Internship · Barcelona · 150 hours</p>
+              <h2 className="mt-4 max-w-2xl font-display text-4xl leading-tight font-medium tracking-tight sm:text-5xl">
+                Let&apos;s make the next shot together.
+              </h2>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+                I&apos;m available for a 150-hour internship in lighting &amp; compositing —
+                animation first, also open to advertising and games. Everything a recruiter
+                needs is one click away:
+              </p>
+              <a
+                href={`mailto:${EMAIL}`}
+                className="mt-8 inline-block text-xl font-medium text-accent hover:underline sm:text-2xl"
+              >
+                {EMAIL}
+              </a>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <a
+                  href="/cv.pdf"
+                  download="Alex_del_Pino_CV.pdf"
+                  className="rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90"
+                >
+                  Download CV ↓
+                </a>
+                <a
+                  href={REEL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-ink"
+                >
+                  Watch the reel ↗
+                </a>
+                <a
+                  href={LINKEDIN}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-ink"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  href={ARTSTATION}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-ink"
+                >
+                  ArtStation ↗
+                </a>
+              </div>
+            </Reveal>
+          </section>
+        </main>
+      )}
 
       <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-muted sm:px-8">
           <p>© 2026 Alex del Pino Sempere</p>
           <p>Lighting &amp; compositing · Barcelona</p>
+          <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-ink">
+            {EMAIL}
+          </a>
         </div>
       </footer>
     </div>
