@@ -131,7 +131,7 @@
 }
 
 /* Poster hero: violet glow, giant type, floating cards, glass bubbles */
-.poster-glow{background:radial-gradient(ellipse 70% 55% at 50% 42%,rgba(124,58,237,.55),rgba(76,29,149,.28) 45%,transparent 72%)}
+.poster-glow{background:linear-gradient(180deg,transparent 55%,#050308 96%),radial-gradient(ellipse 90% 70% at 50% 30%,rgba(124,58,237,.5),rgba(76,29,149,.22) 48%,rgba(5,3,8,0) 78%)}
 .poster-type{background:linear-gradient(180deg,#c4b5fd 0%,#8b5cf6 55%,#5b21b6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bubble{position:absolute;border-radius:9999px;border:1.5px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.28),rgba(255,255,255,.04) 55%);backdrop-filter:blur(2px);pointer-events:none}
 .card-row{scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}

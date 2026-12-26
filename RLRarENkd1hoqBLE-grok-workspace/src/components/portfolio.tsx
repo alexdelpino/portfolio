@@ -436,7 +436,6 @@ export function Portfolio() {
                 </a>
               ))}
             </div>
-            <p className="relative text-center text-[11px] font-semibold tracking-[0.3em] text-white/50 uppercase">Drag · Swipe · Click a project</p>
             <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
             <p className="rise rise-3 mx-auto mt-8 max-w-2xl text-center text-lg leading-relaxed text-muted">
               I light and composite animated worlds — and I&apos;m growing into Houdini FX.
@@ -508,7 +507,6 @@ export function Portfolio() {
             <Reveal>
               <p className="text-sm font-semibold tracking-[0.25em] text-accent uppercase">Selected work</p>
               <h2 className="mt-3 font-display text-5xl tracking-wide uppercase sm:text-7xl">The projects</h2>
-              <p className="mt-4 text-lg text-muted">Lighting, compositing and FX.</p>
             </Reveal>
             <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
               {projects.map((project, i) => (
