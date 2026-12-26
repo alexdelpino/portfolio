@@ -207,7 +207,7 @@ function ReelPlayer() {
             />
             <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/10" />
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-accent text-2xl text-white shadow-lg transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+              <span className="btn-primary flex h-16 w-16 items-center justify-center rounded-full text-2xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
                 ▶
               </span>
             </span>
@@ -241,15 +241,15 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
     <main className="mx-auto w-full max-w-6xl px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <button type="button" onClick={onClose}
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-5 py-2.5 font-medium transition-colors hover:border-accent hover:text-accent">
+          className="btn btn-glass px-5 py-2.5">
           ← All projects
         </button>
         <p className="text-sm text-muted tabular-nums">{index + 1} / {projects.length}</p>
         <div className="flex gap-2">
           <button type="button" onClick={() => onOpen(prev.id)} aria-label={`Previous project: ${prev.title}`}
-            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent">← Prev</button>
+            className="btn btn-glass px-5 py-2.5 text-sm">← Prev</button>
           <button type="button" onClick={() => onOpen(next.id)} aria-label={`Next project: ${next.title}`}
-            className="inline-flex min-h-11 items-center rounded-full border border-line px-4 py-2.5 text-sm font-medium transition-colors hover:border-accent hover:text-accent">Next →</button>
+            className="btn btn-glass px-5 py-2.5 text-sm">Next →</button>
         </div>
       </div>
 
@@ -279,7 +279,7 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
             ))}
           </ul>
         </div>
-        <aside className="rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8 lg:col-span-5">
+        <aside className="glass rounded-2xl p-6 sm:p-8 lg:col-span-5">
           <dl className="space-y-4 text-sm">
             <div className="flex justify-between gap-6"><dt className="text-muted">Role</dt><dd className="text-right font-medium">{project.role}</dd></div>
             <div className="flex justify-between gap-6 border-t border-line pt-4"><dt className="text-muted">Kind</dt><dd className="text-right font-medium">{project.kind}</dd></div>
@@ -287,42 +287,16 @@ function ProjectDetail({ project, index, onClose, onOpen }: {
             <div className="flex justify-between gap-6 border-t border-line pt-4"><dt className="text-muted">Tools</dt><dd className="text-right font-medium">{project.tools.join(" · ")}</dd></div>
           </dl>
           <a href={project.artstationUrl} target="_blank" rel="noopener noreferrer"
-            className="mt-8 flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90">
+            className="btn btn-primary mt-8 flex w-full px-6 py-3">
             View on ArtStation ↗
           </a>
         </aside>
       </div>
 
-      <nav aria-label="All projects" className="mt-20 border-t border-line pt-10">
-        <h2 className="font-display text-3xl tracking-wide uppercase">Browse all projects</h2>
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {projects.map((p, i) => (
-            <button key={p.id} type="button" onClick={() => onOpen(p.id)} aria-current={p.id === project.id || undefined}
-              className="group text-left">
-              <span className={`block overflow-hidden rounded-xl ring-2 ${p.id === project.id ? "ring-accent" : "ring-line"}`}>
-                <img src={p.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: p.imagePosition }}
-                  className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              </span>
-              <span className={`mt-2 block text-sm font-medium ${p.id === project.id ? "text-accent" : "group-hover:text-accent"}`}>
-                {String(i + 1).padStart(2, "0")} {p.title}{p.id === project.id ? " · Viewing" : ""}
-              </span>
-            </button>
-          ))}
-        </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          <button type="button" onClick={() => onOpen(prev.id)}
-            className="rounded-2xl border border-line p-6 text-left transition-colors hover:border-accent">
-            <span className="text-sm text-muted">← Previous project</span>
-            <span className="mt-2 block font-display text-2xl tracking-wide uppercase">{prev.title}</span>
-            <span className="mt-1 block text-sm text-muted">{prev.role} · {prev.year}</span>
-          </button>
-          <button type="button" onClick={() => onOpen(next.id)}
-            className="rounded-2xl border border-line p-6 text-left transition-colors hover:border-accent sm:text-right">
-            <span className="text-sm text-muted">Next project →</span>
-            <span className="mt-2 block font-display text-2xl tracking-wide uppercase">{next.title}</span>
-            <span className="mt-1 block text-sm text-muted">{next.role} · {next.year}</span>
-          </button>
-        </div>
+      <nav aria-label="More projects" className="mt-20 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-10">
+        <button type="button" onClick={() => onOpen(prev.id)} className="btn btn-glass px-6 py-3">← {prev.title}</button>
+        <button type="button" onClick={onClose} className="btn btn-glass px-6 py-3">All projects</button>
+        <button type="button" onClick={() => onOpen(next.id)} className="btn btn-glass px-6 py-3">{next.title} →</button>
       </nav>
     </main>
   );
@@ -343,8 +317,6 @@ const toolGroups = [
 ];
 
 export function Portfolio() {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
   const openIndex = projects.findIndex((p) => p.id === openId);
 
@@ -382,14 +354,14 @@ export function Portfolio() {
 
   return (
     <div id="top" className="min-h-screen bg-bg text-ink">
-      <header className="sticky top-0 z-40 border-b border-line/60 bg-bg/80 backdrop-blur-md">
+      <header className="glass sticky top-0 z-40 border-x-0 border-t-0">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
           <a href="#top" onClick={() => setOpenId(null)} className="font-display text-lg tracking-wide uppercase">Alex del Pino</a>
           <nav aria-label="Page" className="flex items-center gap-5 text-sm sm:gap-8">
             <a href="#work" onClick={() => setOpenId(null)} className="text-muted transition-colors hover:text-ink">Work</a>
             <a href="#about" onClick={() => setOpenId(null)} className="hidden text-muted transition-colors hover:text-ink sm:inline">About</a>
             <a href="#contact" onClick={() => setOpenId(null)} className="text-muted transition-colors hover:text-ink">Contact</a>
-            <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="rounded-full bg-ink px-4 py-2 font-medium text-bg transition-opacity hover:opacity-85">CV ↓</a>
+            <a href="/cv.pdf" download="Alex_del_Pino_CV.pdf" className="btn btn-glass min-h-11 px-5 py-2.5 text-sm">CV ↓</a>
           </nav>
         </div>
       </header>
@@ -405,65 +377,42 @@ export function Portfolio() {
             <p aria-hidden="true" className="absolute top-6 left-5 text-[11px] font-semibold tracking-[0.3em] text-white/60 uppercase sm:left-8">— Lighting</p>
             <p aria-hidden="true" className="absolute top-6 right-5 text-[11px] font-semibold tracking-[0.3em] text-white/60 uppercase sm:right-8">Compositing —</p>
             <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
-            <p className="rise text-center text-sm font-medium text-accent">
-              Lighting &amp; Compositing Artist · Growing into Houdini FX · Barcelona
-            </p>
+            <p className="rise text-center text-sm font-semibold tracking-[0.3em] text-accent uppercase">Barcelona</p>
             <h1 className="rise rise-2 poster-type mt-2 text-center font-display text-[19vw] leading-[0.9] tracking-tight uppercase select-none sm:text-[10.5rem]">
               Alex<br />del Pino
             </h1>
-            </div>
-            <div
-              ref={rowRef}
-              onPointerDown={(e) => { drag.current = { x: e.clientX, left: rowRef.current?.scrollLeft ?? 0, moved: false }; }}
-              onPointerMove={(e) => { if (!drag.current || !rowRef.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 6) drag.current.moved = true; rowRef.current.scrollLeft = drag.current.left - dx; }}
-              onPointerUp={() => { window.setTimeout(() => { drag.current = null; }, 0); }}
-              onClickCapture={(e) => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation(); } }}
-              className="card-row relative z-10 -mt-[7vw] flex snap-x snap-mandatory items-start gap-4 overflow-x-auto px-5 pt-4 pb-6 sm:-mt-24 sm:gap-6 sm:px-[8vw]" aria-label="Projects">
-              {projects.map((project, i) => (
-                <a
-                  key={project.id}
-                  href={`#project-${project.id}`}
-                  onClick={(e) => { e.preventDefault(); openProject(project.id); }}
-                  className={`group relative w-44 shrink-0 snap-center cursor-pointer overflow-hidden rounded-[1.6rem] text-left shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] ring-1 ring-white/15 transition-transform duration-500 hover:-translate-y-2 sm:w-60 ${i % 3 === 1 ? "mt-10 sm:mt-16" : i % 3 === 2 ? "mt-4 sm:mt-8" : ""}`}
-                >
-                  <img src={project.image} alt={project.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async" className="aspect-[3/4.4] w-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: project.imagePosition }} />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15" />
-                  <span className="absolute top-3 left-3 rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">▶ {project.kind}</span>
-                  <span className="absolute right-4 bottom-4 left-4">
-                    <span className="block font-display text-lg tracking-wide text-white uppercase">{project.title}</span>
-                    <span className="mt-0.5 block text-xs text-white/75">{project.role}</span>
-                  </span>
-                </a>
-              ))}
+            <p className="rise rise-2 mt-5 text-center font-display text-3xl tracking-wide text-ink uppercase sm:text-5xl">
+              Lighting &amp; Compositing Artist
+            </p>
+            <p className="rise rise-2 mt-2 text-center text-lg font-medium text-accent sm:text-xl">
+              Growing into Houdini FX
+            </p>
             </div>
             <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
             <p className="rise rise-3 mx-auto mt-8 max-w-2xl text-center text-lg leading-relaxed text-muted">
-              I light and composite animated worlds — and I&apos;m growing into Houdini FX.
-              Lighting is my proven centre: mood, atmosphere and final-image craft in Maya,
-              Houdini/Solaris and Nuke, on a generalist 3D base. At La Salle I lead the
-              lighting direction on the short film <em className="text-ink">Afloat</em>, and
-              I&apos;m now looking for a <span className="text-ink">150-hour internship in
-              Barcelona</span> to grow inside a production team.
+              I light and composite animated worlds — mood, atmosphere and the final frame.
+              Lead Lighting on <em className="text-ink">Afloat</em> at La Salle, now looking for a
+              <span className="text-ink"> 150-hour internship in Barcelona</span>.
             </p>
             <div className="rise rise-4 mt-8 flex flex-wrap items-center justify-center gap-3">
               <a
                 href="/cv.pdf"
                 download="Alex_del_Pino_CV.pdf"
-                className="rounded-full bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-90"
+                className="btn btn-primary px-7 py-3"
               >
                 Download CV
               </a>
               <a
                 href="#work"
-                className="rounded-full border border-line px-6 py-3 font-medium transition-colors hover:border-ink"
+                className="btn btn-glass px-7 py-3"
               >
-                Explore the work
+                See the projects
               </a>
               <a
                 href={ARTSTATION}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2 py-3 font-medium text-muted transition-colors hover:text-ink"
+                className="btn btn-glass px-6 py-3"
               >
                 ArtStation ↗
               </a>
@@ -471,7 +420,7 @@ export function Portfolio() {
                 href={LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-2 py-3 font-medium text-muted transition-colors hover:text-ink"
+                className="btn btn-glass px-6 py-3"
               >
                 LinkedIn ↗
               </a>
@@ -638,17 +587,6 @@ export function Portfolio() {
                   </a>
                 ))}
               </nav>
-              <div className="card-row mt-10 flex snap-x gap-4 overflow-x-auto pb-4" aria-label="Project gallery">
-                {projects.map((project) => (
-                  <a key={project.id} href={`#project-${project.id}`} onClick={(e) => { e.preventDefault(); openProject(project.id); }} className="group w-40 shrink-0 snap-start sm:w-52">
-                    <span className="block overflow-hidden rounded-xl ring-1 ring-line">
-                      <img src={project.image} alt="" loading="lazy" decoding="async" style={{ objectPosition: project.imagePosition }}
-                        className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    </span>
-                    <span className="mt-2 block truncate text-sm font-medium group-hover:text-accent">{project.title}</span>
-                  </a>
-                ))}
-              </div>
             </Reveal>
           </section>
         </div>
