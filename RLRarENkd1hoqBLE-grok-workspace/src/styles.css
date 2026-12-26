@@ -266,3 +266,14 @@
   .overlay-body{overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){.hero-card{animation:none}.dark-cross{display:none}}
+
+/* Hero hover: accent ring draws around whole card */
+.hero-card{position:relative}
+.hero-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.hero-ring rect{fill:none;stroke:var(--accent);stroke-width:1.6;vector-effect:non-scaling-stroke;
+  stroke-dasharray:100;stroke-dashoffset:100;opacity:0;
+  filter:drop-shadow(0 0 6px var(--accent));
+  transition:stroke-dashoffset .85s cubic-bezier(.65,0,.25,1),opacity .25s}
+.hero-card:hover .hero-ring rect,.hero-card:focus-visible .hero-ring rect{stroke-dashoffset:0;opacity:1}
+.hero-card:hover .hero-card-meta{border-top-color:transparent}
+@media (prefers-reduced-motion:reduce){.hero-ring rect{transition:none}}

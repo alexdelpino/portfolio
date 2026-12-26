@@ -357,6 +357,7 @@ export function Portfolio() {
                   onClick={() => openProject(proj.id)} aria-label={`${t.open} ${proj.title}`}>
                   <img src={proj.image} alt={proj.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async"
                     style={{ objectPosition: proj.imagePosition }} />
+                  <svg className="hero-ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="97" rx="9" pathLength="100" /></svg>
                   <span className="hero-card-meta"><small>{proj.kind}</small>{proj.title}</span>
                 </button>
               ))}
