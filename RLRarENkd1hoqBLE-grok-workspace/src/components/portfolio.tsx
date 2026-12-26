@@ -181,7 +181,7 @@ function ReelPlayer() {
   const [playing, setPlaying] = useState(false);
   return (
     <figure>
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black shadow-[0_40px_80px_-32px_rgba(0,0,0,.8)]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#100e0c] shadow-[0_40px_80px_-32px_rgba(0,0,0,.8)]">
         {playing ? (
           <iframe src={`https://www.youtube-nocookie.com/embed/${REEL_ID}?autoplay=1&rel=0`}
             title="Alex del Pino — Lighting & Compositing Reel"
@@ -193,14 +193,14 @@ function ReelPlayer() {
             <img src="/images/aticInteriorLighting.png" alt="" width={1920} height={810} fetchPriority="high"
               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
             <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#f3ead9] text-xl text-[#171310] shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">▶</span>
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#ede6d6] text-xl text-[#141210] shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">▶</span>
             </span>
           </button>
         )}
       </div>
-      <figcaption className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-[#b3a68d]">
+      <figcaption className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-[#a79e8d]">
         <span>Lighting &amp; Compositing Reel · selected work</span>
-        <a href={REEL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#f3ead9] hover:underline">Open in YouTube ↗</a>
+        <a href={REEL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#ede6d6] hover:underline">Open in YouTube ↗</a>
       </figcaption>
     </figure>
   );
@@ -268,12 +268,6 @@ const facts = [
   ["Looking for", "150-hour internship, animation first"],
   ["Also open to", "Advertising and games"],
 ];
-const toolGroups = [
-  ["Lighting & compositing", "Maya · Arnold · RenderMan · Nuke"],
-  ["Houdini", "Solaris · USD · Karma · FX"],
-  ["Generalist base", "Blender · Substance Painter"],
-  ["Finishing", "DaVinci Resolve · After Effects"],
-];
 const detailCrops = ["20% 80%", "80% 20%", "15% 15%", "30% 70%", "70% 30%", "85% 75%"];
 
 export function Portfolio() {
@@ -302,7 +296,7 @@ export function Portfolio() {
 
   return (
     <div id="top" className="min-h-screen text-ink">
-      <header className="sticky top-0 z-40 border-b border-line bg-[#171310]/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-[#141210]/90 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
           <a href="#top" onClick={() => setOpenId(null)} className="font-display text-xl">Alex del Pino <span className="ml-1 align-middle text-[11px] font-sans font-bold tracking-[0.25em] text-accent uppercase">Lighting / Comp</span></a>
           <nav aria-label="Page" className="flex items-center gap-5 text-sm font-semibold sm:gap-8">
@@ -334,14 +328,14 @@ export function Portfolio() {
             onPointerMove={(e) => { if (!drag.current || !rowRef.current) return; const dx = e.clientX - drag.current.x; if (Math.abs(dx) > 6) drag.current.moved = true; rowRef.current.scrollLeft = drag.current.left - dx; }}
             onPointerUp={() => { window.setTimeout(() => { drag.current = null; }, 0); }}
             onClickCapture={(e) => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation(); } }}
-            className="card-row relative z-10 -mt-[9vw] flex snap-x snap-mandatory scroll-mt-24 items-start gap-4 overflow-x-auto px-5 pt-4 pb-8 sm:-mt-28 sm:gap-6 sm:px-[7vw]" aria-label="Projects">
+            className="card-row relative z-10 -mt-[3.5vw] flex snap-x snap-mandatory scroll-mt-24 items-start gap-4 overflow-x-auto px-5 pt-4 pb-8 sm:-mt-14 sm:gap-6 sm:px-[7vw]" aria-label="Projects">
             {projects.map((project, i) => (
               <button key={project.id} type="button" onClick={() => openProject(project.id)}
                 className={`project-card w-44 shrink-0 snap-center cursor-pointer sm:w-60 ${i % 3 === 1 ? "mt-12 sm:mt-20" : i % 3 === 2 ? "mt-5 sm:mt-10" : ""}`}>
                 <img src={project.image} alt={project.imageAlt} loading={i < 3 ? "eager" : "lazy"} decoding="async" draggable={false}
                   className="aspect-[3/4] w-full object-cover" style={{ objectPosition: project.imagePosition }} />
                 <span className="card-label">
-                  <span className="block font-display text-base leading-tight text-[#f3ead9]">{project.title}</span>
+                  <span className="block font-display text-base leading-tight text-[#ede6d6]">{project.title}</span>
                   <span className="mt-0.5 block text-[11px] font-bold tracking-[0.18em] text-accent uppercase">{project.role}</span>
                 </span>
               </button>
@@ -411,89 +405,38 @@ export function Portfolio() {
         <section className="cinema">
           <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="text-4xl sm:text-6xl">The <span className="italic text-[#e0a458]">reel</span></h2>
-              <p className="kicker !text-[#b3a68d]">50 seconds, sound on</p>
+              <h2 className="text-4xl sm:text-6xl">The <span className="italic text-[#c9a45c]">reel</span></h2>
+              <p className="kicker !text-[#a79e8d]">50 seconds, sound on</p>
             </div>
             <div className="mt-10"><ReelPlayer /></div>
           </div>
         </section>
 
-        <section id="about" className="mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24">
+        <section id="about" className="mx-auto w-full max-w-3xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20">
           <Reveal>
             <p className="kicker">02 · About me</p>
-            <h2 className="mt-3 text-5xl leading-[1.02] sm:text-7xl">Behind<br />the <span className="italic-accent">light</span></h2>
-          </Reveal>
-          <div className="mt-14 grid items-start gap-12 md:grid-cols-12">
-            <Reveal className="md:col-span-5">
-              <figure className="md:sticky md:top-28">
-                <div className="frame">
-                  <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
-                  <figcaption className="flex items-baseline justify-between px-1 pt-3 pb-1">
-                    <span className="font-display text-lg">Alex del Pino</span>
-                    <span className="text-sm text-muted">Barcelona area</span>
-                  </figcaption>
-                </div>
-                <dl className="mt-8">
+            <h2 className="mt-3 text-4xl sm:text-5xl">Behind the <span className="italic-accent">light</span></h2>
+            <div className="mt-10 flex flex-col gap-8 sm:flex-row">
+              <img src="/images/me.png" alt="Portrait of Alex del Pino Sempere" width={521} height={680} loading="lazy" decoding="async" className="w-36 shrink-0 self-start border border-line object-cover object-top sm:w-44" />
+              <div>
+                <p className="text-lg leading-relaxed">
+                  I&apos;m Alex, a lighting &amp; compositing artist. I lead the lighting on
+                  <em> Afloat</em> at La Salle and I&apos;m growing into Houdini FX.
+                  Now I&apos;m looking for a 150-hour internship in Barcelona, animation first.
+                </p>
+                <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
                   {facts.map(([k, v]) => (
-                    <div key={k} className="border-b border-line py-3.5">
-                      <dt className="kicker">{k}</dt>
-                      <dd className="mt-1 font-semibold">{v}</dd>
-                    </div>
+                    <div key={k}><dt className="kicker">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>
                   ))}
                 </dl>
-              </figure>
-            </Reveal>
-            <div className="md:col-span-7">
-              <Reveal>
-                <p className="text-2xl leading-snug sm:text-[2rem]">
-                  I&apos;m a lighting &amp; compositing artist. I build the mood of a shot —
-                  where the light falls, what it hides, and how the final frame feels.
-                </p>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-                  At La Salle I lead the lighting direction on the short film <em className="text-ink">Afloat</em>:
-                  the colorscript, character and environment light, and the Solaris/USD pipeline
-                  the team renders and composites from. Around that centre sits a generalist
-                  3D base, and a growing specialism in Houdini FX.
-                </p>
-                <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-                  Now I&apos;m looking for a 150-hour internship in Barcelona — animation first,
-                  then advertising and games — where I can bring that eye for light into a
-                  professional pipeline and keep growing.
-                </p>
-              </Reveal>
-              <Reveal>
-                <div className="mt-14">
-                  {[
-                    ["Light", "Mood, atmosphere and story, lit in Maya and Houdini/Solaris with Arnold, RenderMan and Karma."],
-                    ["Composite", "The final image in Nuke: integration, grain, glow and grade, matched to reference."],
-                    ["Grow into FX", "Simulations in Houdini, lit and composited by the same hand that made them."],
-                  ].map(([t, d], i) => (
-                    <div key={t} className="grid gap-2 border-b border-line py-7 sm:grid-cols-[3rem_11rem_1fr] sm:gap-6">
-                      <span className="font-display text-2xl italic text-accent">{i + 1}.</span>
-                      <h3 className="text-2xl">{t}</h3>
-                      <p className="leading-relaxed text-muted">{d}</p>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-              <Reveal>
-                <h3 className="kicker mt-14">Tools</h3>
-                <dl className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-                  {toolGroups.map(([k, v]) => (
-                    <div key={k} className="border-t-2 border-ink pt-4">
-                      <dt className="font-bold">{k}</dt>
-                      <dd className="mt-1 text-muted">{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-10 text-sm text-muted">Catalan and Spanish, native. English for technical communication in production.</p>
-              </Reveal>
+                <p className="mt-6 text-sm text-muted">Maya · Houdini/Solaris · Nuke · Arnold · RenderMan · Karma · Blender</p>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* ending */}
-        <section id="contact" className="scroll-mt-24 border-t border-ink bg-[#221c15]">
+        <section id="contact" className="scroll-mt-24 border-t border-ink bg-[#1e1b17]">
           <div className="mx-auto w-full max-w-6xl px-5 py-20 text-center sm:px-8 sm:py-28">
             <Reveal>
               <p className="kicker">03 · Contact me</p>

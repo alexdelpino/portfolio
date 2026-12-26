@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #171310;
-  --color-paper: #221c15;
-  --color-ink: #f3ead9;
-  --color-muted: #b3a68d;
-  --color-line: #3a3226;
-  --color-accent: #e0a458;
+  --color-bg: #141210;
+  --color-paper: #1e1b17;
+  --color-ink: #ede6d6;
+  --color-muted: #a79e8d;
+  --color-line: #2e2b26;
+  --color-accent: #c9a45c;
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Outfit", "Helvetica Neue", Arial, sans-serif;
 }
@@ -16,7 +16,7 @@
   body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.55; text-wrap: pretty; }
   h1,h2,h3 { font-family: var(--font-display); font-weight: 560; letter-spacing: -0.015em; text-wrap: balance; }
   button:not(:disabled) { cursor: pointer; }
-  ::selection { background: #e0a458; color: #171310; }
+  ::selection { background: #c9a45c; color: #141210; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 }
 
@@ -26,12 +26,12 @@
 
 /* MISE hero, cream editorial skin */
 .hero-name {
-  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em;
-  color: #332a1e; /* tonal cream, type as graphic object behind cards */
+  font-family: var(--font-display); font-weight: 640; letter-spacing: -0.01em;
+  color: var(--color-ink); text-shadow: 0 2px 30px rgba(0,0,0,.55);
   line-height: .86; user-select: none;
 }
-.bubble { position: absolute; border-radius: 9999px; border: 1.5px solid rgba(243,234,217,.30);
-  background: radial-gradient(circle at 32% 28%, rgba(255,244,220,.35), rgba(255,244,220,.04) 55%, rgba(224,164,88,.10));
+.bubble { position: absolute; border-radius: 9999px; border: 1.5px solid rgba(237,230,214,.28);
+  background: radial-gradient(circle at 32% 28%, rgba(237,230,214,.30), rgba(237,230,214,.03) 55%, rgba(201,164,92,.08));
   pointer-events: none; animation: float 9s ease-in-out infinite; }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
@@ -39,22 +39,22 @@
 .card-row::-webkit-scrollbar { display: none; }
 .card-row:active { cursor: grabbing; }
 .project-card { border-radius: 1.6rem; overflow: hidden; position: relative; text-align: left;
-  box-shadow: 0 34px 60px -28px rgba(0,0,0,.85); transition: transform .5s cubic-bezier(.2,0,0,1); background: #211d16; }
+  box-shadow: 0 34px 60px -28px rgba(0,0,0,.85); transition: transform .5s cubic-bezier(.2,0,0,1); background: #1e1b17; }
 .project-card:hover { transform: translateY(-10px) rotate(-.6deg); }
 .project-card img { transition: transform .8s cubic-bezier(.2,0,0,1); }
 .project-card:hover img { transform: scale(1.06); }
 .card-label { position: absolute; left: .8rem; right: .8rem; bottom: .8rem; border-radius: 1rem;
-  background: rgba(23,19,16,.88); backdrop-filter: blur(6px); padding: .65rem .9rem; }
+  background: rgba(11,11,11,.88); backdrop-filter: blur(6px); padding: .65rem .9rem; }
 
 .btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .5rem;
   padding: .7rem 1.6rem; font-weight: 600; line-height: 1; border-radius: 9999px;
   border: 1.5px solid var(--color-ink); color: var(--color-ink); background: transparent;
   transition: background .2s, color .2s, transform .2s; }
 .btn:hover { background: var(--color-ink); color: var(--color-bg); transform: translateY(-2px); }
-.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: #fff8ee; }
+.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: #141210; }
 .btn-primary:hover { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-bg); }
 
-.cinema { background: #100d0a; color: #f3ead9; border-block: 1px solid var(--color-line); }
+.cinema { background: #100e0c; color: #ede6d6; border-block: 1px solid var(--color-line); }
 .frame { background: var(--color-paper); border: 1px solid var(--color-line); padding: .6rem;
   box-shadow: 0 24px 48px -24px rgba(0,0,0,.7); transition: transform .4s cubic-bezier(.2,0,0,1); }
 a:hover .frame { transform: translateY(-4px); }
