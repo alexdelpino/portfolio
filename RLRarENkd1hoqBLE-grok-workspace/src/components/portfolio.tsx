@@ -11,16 +11,11 @@ const ARTSTATION = "https://aldepix.artstation.com";
 const INSTAGRAM = "https://www.instagram.com/aldepix/";
 const X_PROFILE = "https://x.com/aldelpix";
 
-/* Mediterranean prickly-pear cactus: sea blue/green, warm flower, terracotta pot.
-   Same artwork as /public/favicon.svg. */
-function CactusIcon() {
+/* Simple flat coral mark, one colour. Same shape as /public/favicon.svg. */
+function CoralIcon() {
   return (
-    <svg className="brand-icon" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false" style={{ flex: "none" }} fill="#b7a3f7">
-      <rect x="27" y="8" width="10" height="48" rx="5" />
-      <rect x="14" y="22" width="8" height="20" rx="4" />
-      <rect x="14" y="34" width="16" height="8" rx="4" />
-      <rect x="42" y="16" width="8" height="22" rx="4" />
-      <rect x="34" y="30" width="16" height="8" rx="4" />
+    <svg className="brand-icon" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true" focusable="false" style={{ flex: "none" }} fill="#f5eedd">
+      <path d="M27 58 C25 50 18 46 13 42 C9 39 11 33 16 34 C21 35 25 39 27 43 C26 36 21 30 20 23 C19 17 25 14 28 19 C30 22 31 26 31 30 C31 22 30 14 34 9 C37 5 43 8 42 14 C41 20 38 25 37 31 C39 26 43 22 47 23 C52 24 52 30 48 34 C45 37 41 39 39 43 C43 42 48 42 51 45 C55 48 52 54 47 53 C42 52 38 54 36 58 Z" />
     </svg>
   );
 }
@@ -386,7 +381,7 @@ export function Portfolio() {
         </div>
       ) : null}
       <header className="topbar">
-        <a className="brand" href="#top" style={{ display: "inline-flex", alignItems: "center", gap: 9 }}><CactusIcon />Alex del Pino <span className="brand-sub">{t.portfolio}</span></a>
+        <a className="brand" href="#top" style={{ display: "inline-flex", alignItems: "center", gap: 9 }}><CoralIcon />Alex del Pino <span className="brand-sub">{t.portfolio}</span></a>
         <nav aria-label={t.sections} className="menu">
           <a href="#work">{t.work}</a><a href="#reel">{t.reel}</a><a href="#about">{t.about}</a><a href="#contact">{t.contact}</a>
         </nav>
