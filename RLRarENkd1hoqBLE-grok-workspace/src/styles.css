@@ -393,3 +393,14 @@
   .slideshow{height:auto}
   .overlay-img{width:100%;height:auto;max-height:72dvh;aspect-ratio:auto;object-fit:contain}
 }
+
+/* Thumbs: room inside the strip so the raised selected ring is never
+   clipped by overflow; wheel over the strip scrolls it sideways,
+   wheel/swipe over the image moves between slides. */
+.slideshow{touch-action:pan-y}
+.overlay-img{user-select:none;-webkit-user-drag:none}
+.slide-thumbs{bottom:8px;padding:9px 6px 7px;scroll-behavior:smooth;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(243,234,217,.35) transparent}
+.slide-thumbs::-webkit-scrollbar{height:4px}
+.slide-thumbs::-webkit-scrollbar-thumb{background:rgba(243,234,217,.35);border-radius:4px}
+.thumb.on{box-shadow:0 0 0 2px var(--color-violet),0 6px 16px rgba(0,0,0,.45)}

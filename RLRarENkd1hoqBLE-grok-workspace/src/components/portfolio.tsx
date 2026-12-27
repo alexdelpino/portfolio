@@ -320,12 +320,42 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
     cap: i === 0 ? project.imageAlt : g.cap, placeholder: false,
   }));
   const cur = slides[slide];
+  const thumbsRef = useRef<HTMLDivElement>(null);
+  const wheelLock = useRef(0);
+  const wheelAcc = useRef(0);
+  const swipeX = useRef<number | null>(null);
+  const goSlide = (dir: number) => {
+    setPlayingVideo(false);
+    setSlide((s) => (s + dir + slides.length) % slides.length);
+  };
+  useEffect(() => {
+    thumbsRef.current?.children[slide]?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+  }, [slide]);
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={project.title}>
       <button type="button" className="overlay-side overlay-side-l" onClick={() => onOpen(prev.id)} aria-label={`${t.prev}: ${prev.title}`}><span>←</span><small>{prev.title}</small></button>
       <div className="overlay-card">
         <button type="button" className="overlay-close" onClick={onClose} aria-label={t.close}>✕</button>
-        <div className="slideshow">
+        <div className="slideshow"
+          onWheel={(e) => {
+            if (playingVideo || slides.length < 2) return;
+            const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            if (!d) return;
+            wheelAcc.current += d;
+            const now = Date.now();
+            if (Math.abs(wheelAcc.current) < 24 || now - wheelLock.current < 380) return;
+            wheelLock.current = now;
+            goSlide(wheelAcc.current > 0 ? 1 : -1);
+            wheelAcc.current = 0;
+          }}
+          onPointerDown={(e) => { swipeX.current = e.clientX; }}
+          onPointerUp={(e) => {
+            if (swipeX.current === null || playingVideo) return;
+            const dx = e.clientX - swipeX.current;
+            swipeX.current = null;
+            if (Math.abs(dx) > 48) goSlide(dx < 0 ? 1 : -1);
+          }}
+          onPointerCancel={() => { swipeX.current = null; }}>
           {playingVideo && project.videoId ? (
             <div style={{ aspectRatio: "16 / 9", width: "100%" }}>
               <iframe src={`https://www.youtube-nocookie.com/embed/${project.videoId}?autoplay=1&rel=0`}
@@ -338,7 +368,9 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
           )}
           {!playingVideo && cur.placeholder ? <span className="slide-tag">{t.placeholder}</span> : null}
           {playingVideo ? null : <p className="slide-cap">{cur.cap}</p>}
-          <div className="slide-thumbs" role="tablist" aria-label={t.projectImages}>
+          <div className="slide-thumbs" role="tablist" aria-label={t.projectImages} ref={thumbsRef}
+            onWheel={(e) => { e.stopPropagation(); e.currentTarget.scrollLeft += e.deltaY + e.deltaX; }}
+            onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}>
             {slides.map((sl, i) => (
               <button key={i} type="button" role="tab" aria-selected={slide === i} className={slide === i ? "thumb on" : "thumb"}
                 onClick={() => { setSlide(i); setPlayingVideo(false); }} aria-label={`${t.image} ${i + 1}`}>
