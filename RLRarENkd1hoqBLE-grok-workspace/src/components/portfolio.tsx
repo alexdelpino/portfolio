@@ -23,7 +23,7 @@ function CoralIcon() {
 type Project = {
   id: string; title: string; kind: string; year: string; role: string;
   blurb: string; image: string; imageAlt: string; imagePosition: string;
-  tools: string[]; details: string[]; note?: string; artstationUrl: string;
+  tools: string[]; details: string[]; note?: string; artstationUrl: string; videoId?: string;
 };
 
 /* Order by image strength; Afloat is one project among equals, still a WIP colorscript. */
@@ -107,6 +107,7 @@ const projects: Project[] = [
   },
   {
     id: "bipBob",
+    videoId: "XHU4N0AVex8",
     artstationUrl: "https://aldepix.artstation.com",
     title: "Bip Bob Splash",
     kind: "Teaser · La Salle",
@@ -126,6 +127,7 @@ const projects: Project[] = [
   },
   {
     id: "destiFinal",
+    videoId: "aIDsPHAbTzw",
     artstationUrl: "https://aldepix.artstation.com",
     title: "El Destí Final",
     kind: "Teaser · La Salle",
@@ -167,7 +169,7 @@ const T: Record<Lang, Record<string,string>> = {
   contactKicker:"04 · Contact",contactTitle:"Let's light",contactTitleEm:"the next shot.",
   contactLead:"Looking for a 150-hour internship in Barcelona, animation first. If my light fits your world, say hello.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting & Compositing · Barcelona",
-  aboutProject:"About this project",whatIDid:"What I did",viewArt:"View on ArtStation",placeholder:"Placeholder",
+  aboutProject:"About this project",whatIDid:"What I did",viewArt:"View on ArtStation",watchVideo:"Watch the video",placeholder:"Placeholder",
   ph1:"Placeholder — breakdown / detail frame to add",ph2:"Placeholder — final frame / comp pass to add",
   reelCap:"Reel · Watch",playReel:"Play the reel",close:"Close project",prev:"Previous project",next:"Next project",image:"Image",projectImages:"Project images",open:"Open",sections:"Sections",projects:"Projects"},
  ca:{work:"Projectes",reel:"Reel",about:"Sobre mi",contact:"Contacte",downloadCv:"Descarrega el CV",portfolio:"Portafoli",
@@ -182,7 +184,7 @@ const T: Record<Lang, Record<string,string>> = {
   contactKicker:"04 · Contacte",contactTitle:"Il·luminem",contactTitleEm:"el proper pla.",
   contactLead:"Busco unes pràctiques de 150 hores a Barcelona, animació primer. Si la meva llum encaixa amb el teu món, digues hola.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting i compositing · Barcelona",
-  aboutProject:"Sobre aquest projecte",whatIDid:"Què hi he fet",viewArt:"Veure a ArtStation",placeholder:"Placeholder",
+  aboutProject:"Sobre aquest projecte",whatIDid:"Què hi he fet",viewArt:"Veure a ArtStation",watchVideo:"Veure el vídeo",placeholder:"Placeholder",
   ph1:"Placeholder — breakdown / detall per afegir",ph2:"Placeholder — pla final / comp per afegir",
   reelCap:"Reel · Veure",playReel:"Reprodueix la reel",close:"Tanca el projecte",prev:"Projecte anterior",next:"Projecte següent",image:"Imatge",projectImages:"Imatges del projecte",open:"Obre",sections:"Seccions",projects:"Projectes"},
  es:{work:"Proyectos",reel:"Reel",about:"Sobre mí",contact:"Contacto",downloadCv:"Descargar CV",portfolio:"Portafolio",
@@ -197,7 +199,7 @@ const T: Record<Lang, Record<string,string>> = {
   contactKicker:"04 · Contacto",contactTitle:"Iluminemos",contactTitleEm:"el próximo plano.",
   contactLead:"Busco unas prácticas de 150 horas en Barcelona, animación primero. Si mi luz encaja con tu mundo, di hola.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting y compositing · Barcelona",
-  aboutProject:"Sobre este proyecto",whatIDid:"Qué hice",viewArt:"Ver en ArtStation",placeholder:"Placeholder",
+  aboutProject:"Sobre este proyecto",whatIDid:"Qué hice",viewArt:"Ver en ArtStation",watchVideo:"Ver el vídeo",placeholder:"Placeholder",
   ph1:"Placeholder — breakdown / detalle por añadir",ph2:"Placeholder — plano final / comp por añadir",
   reelCap:"Reel · Ver",playReel:"Reproducir la reel",close:"Cerrar el proyecto",prev:"Proyecto anterior",next:"Proyecto siguiente",image:"Imagen",projectImages:"Imágenes del proyecto",open:"Abrir",sections:"Secciones",projects:"Proyectos"},
 };
@@ -251,6 +253,7 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const [slide, setSlide] = useState(0);
+  const [playingVideo, setPlayingVideo] = useState(false);
   const slides = [
     { src: project.image, pos: project.imagePosition, cap: project.imageAlt, placeholder: false },
     { src: project.image, pos: "20% 20%", cap: t.ph1, placeholder: true },
@@ -263,13 +266,22 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
       <div className="overlay-card">
         <button type="button" className="overlay-close" onClick={onClose} aria-label={t.close}>✕</button>
         <div className="slideshow">
-          <img key={slide} src={cur.src} alt={cur.cap} style={{ objectPosition: cur.pos }} className="overlay-img slide-in" />
-          {cur.placeholder ? <span className="slide-tag">{t.placeholder}</span> : null}
-          <p className="slide-cap">{cur.cap}</p>
+          {playingVideo && project.videoId ? (
+            <div style={{ aspectRatio: "16 / 9", width: "100%" }}>
+              <iframe src={`https://www.youtube-nocookie.com/embed/${project.videoId}?autoplay=1&rel=0`}
+                title={`${project.title} — ${t.watchVideo}`}
+                allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy"
+                style={{ width: "100%", height: "100%", border: 0, display: "block" }} />
+            </div>
+          ) : (
+            <img key={slide} src={cur.src} alt={cur.cap} style={{ objectPosition: cur.pos }} className="overlay-img slide-in" />
+          )}
+          {!playingVideo && cur.placeholder ? <span className="slide-tag">{t.placeholder}</span> : null}
+          {playingVideo ? null : <p className="slide-cap">{cur.cap}</p>}
           <div className="slide-thumbs" role="tablist" aria-label={t.projectImages}>
             {slides.map((sl, i) => (
               <button key={i} type="button" role="tab" aria-selected={slide === i} className={slide === i ? "thumb on" : "thumb"}
-                onClick={() => setSlide(i)} aria-label={`${t.image} ${i + 1}`}>
+                onClick={() => { setSlide(i); setPlayingVideo(false); }} aria-label={`${t.image} ${i + 1}`}>
                 <img src={sl.src} alt="" style={{ objectPosition: sl.pos }} />
               </button>
             ))}
@@ -285,6 +297,9 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
           </div>
           <div className="chip-row">{project.tools.map((t) => <span key={t} className="chip">{t}</span>)}</div>
           <div className="overlay-actions">
+            {project.videoId ? (
+              <button type="button" className="btn btn-primary" onClick={() => setPlayingVideo(true)} aria-label={`${t.watchVideo}: ${project.title}`}>▶ {t.watchVideo}</button>
+            ) : null}
             <a className="btn btn-primary" href={project.artstationUrl} target="_blank" rel="noopener noreferrer">{t.viewArt} <Arrow /></a>
           </div>
         </div>
