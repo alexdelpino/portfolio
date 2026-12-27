@@ -7,9 +7,9 @@ const REEL_VIDEO_SRC = "";
 const REEL_POSTER = "/images/aticInteriorLighting.png";
 const EMAIL = "aldepix.art@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/aldepix/";
-const ARTSTATION = "https://www.artstation.com/aldepix";
+const ARTSTATION = "https://www.artstation.com/alexdelpino";
 const INSTAGRAM = "https://www.instagram.com/aldepix/";
-const X_PROFILE = "https://x.com/aldepix";
+const X_PROFILE = "https://x.com/aledpix";
 
 type Project = {
   id: string; title: string; kind: string; year: string; role: string;
@@ -21,7 +21,7 @@ type Project = {
 const projects: Project[] = [
   {
     id: "atic",
-    artstationUrl: "https://www.artstation.com/aldepix",
+    artstationUrl: "https://www.artstation.com/alexdelpino",
     title: "Atic Interior Lighting",
     kind: "Lighting & compositing",
     year: "June 2025",
@@ -40,7 +40,7 @@ const projects: Project[] = [
   },
   {
     id: "valsNocturn",
-    artstationUrl: "https://www.artstation.com/aldepix",
+    artstationUrl: "https://www.artstation.com/alexdelpino",
     title: "El Vals Nocturn",
     kind: "Short film · La Salle",
     year: "January — June 2025",
@@ -59,7 +59,7 @@ const projects: Project[] = [
   },
   {
     id: "matchMovie",
-    artstationUrl: "https://www.artstation.com/aldepix",
+    artstationUrl: "https://www.artstation.com/alexdelpino",
     title: "Lighting Match Movie",
     kind: "Lighting & compositing",
     year: "January 2025",
@@ -78,7 +78,7 @@ const projects: Project[] = [
   },
   {
     id: "afloat",
-    artstationUrl: "https://www.artstation.com/aldepix",
+    artstationUrl: "https://www.artstation.com/alexdelpino",
     title: "Afloat",
     kind: "Short film · La Salle",
     year: "September 2025 — present",
@@ -98,7 +98,7 @@ const projects: Project[] = [
   },
   {
     id: "bipBob",
-    artstationUrl: "https://www.artstation.com/aldepix",
+    artstationUrl: "https://www.artstation.com/alexdelpino",
     title: "Bip Bob Splash",
     kind: "Teaser · La Salle",
     year: "May — June 2024",
@@ -117,7 +117,7 @@ const projects: Project[] = [
   },
   {
     id: "destiFinal",
-    artstationUrl: "https://www.artstation.com/aldepix",
+    artstationUrl: "https://www.artstation.com/alexdelpino",
     title: "El Destí Final",
     kind: "Teaser · La Salle",
     year: "September 2024 — January 2025",
