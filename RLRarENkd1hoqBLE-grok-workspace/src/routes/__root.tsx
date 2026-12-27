@@ -18,19 +18,19 @@ export const Route = createRootRoute({
       },
       { name: "theme-color", content: "#17121f" },
       { property: "og:title", content: `${APP_NAME} — Lighting & Compositing` },
-      { property: "og:description", content: "Lighting & compositing artist in Barcelona. Lead lighting on Afloat; Maya, Houdini/Solaris/USD and Nuke. Open to a 150-hour internship." },
+      {
+        property: "og:description",
+        content:
+          "Lighting & compositing artist in Barcelona. Lead lighting on Afloat; Maya, Houdini/Solaris/USD and Nuke. Open to a 150-hour internship.",
+      },
       { property: "og:image", content: "/og.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=2" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Outfit:wght@400..700&display=swap",
