@@ -154,9 +154,9 @@ const projects: Project[] = [
     title: "Bip Bob Splash",
     kind: "Teaser · La Salle",
     year: "May — June 2024",
-    role: "VFX / FX",
+    role: "Environment · Pipeline · Style Research",
     blurb:
-      "Liquid simulation for a cocktail bar teaser in Blender, integrated and composited into the final shots.",
+      "I built the bar environment for this cocktail teaser, set up the pipeline and researched the style the team worked from.",
     image: "/images/projects/bbs/final-shot.jpg",
     imageAlt: "Bip Bob, a white robot bartender with a bow tie, hands raised in a bar",
     imagePosition: "50% 78%",
@@ -173,9 +173,9 @@ const projects: Project[] = [
     ],
     tools: ["Blender", "Nuke"],
     details: [
-      "Cocktail splash fluid simulations in Blender.",
-      "Glass and liquid shaders under bar lighting.",
-      "Passes composited for highlights and clarity.",
+      "Bar environment / set built for the teaser.",
+      "Pipeline set up for the team.",
+      "Style research and visual references.",
     ],
   },
   {
@@ -276,8 +276,8 @@ const P_I18N: Record<string,Partial<Record<Lang,ProjI18n>>> = {
        es:{kind:"Lighting y compositing",year:"Enero 2025",role:"Character lighting y compositing",blurb:"Lighting de personaje y look development ajustados a un fotograma de la película de animación KPop Demon Hunters, acabado con grano y halación en Nuke.",details:["Lighting y paleta ajustados a un fotograma de KPop Demon Hunters.","SSS de piel y ratios de rim ajustados a la referencia animada.","Grano, halación y grade en Nuke."]}},
  afloat:{ca:{kind:"Curtmetratge · La Salle",year:"Setembre 2025 — actualitat",role:"Lead Lighting Artist · Modeling i Pipeline",blurb:"Lidero el lighting —colorscript, llum de personatges i entorns, i el setup de lighting des del qual l'equip renderitza i composita— i també faig modeling i pipeline.",details:["Colorscript i direcció general de lighting.","Muntatge Solaris/USD i rigs mestres de lighting.","Plantilles de Nuke que unifiquen atmosfera i grade.","Modeling i pipeline, a més del lighting."],note:"En producció a La Salle. Estrena prevista el setembre de 2027 a Phenomena Experience. Encara es mostra: colorscript, en progrés."},
        es:{kind:"Cortometraje · La Salle",year:"Septiembre 2025 — actualidad",role:"Lead Lighting Artist · Modeling y Pipeline",blurb:"Lidero el lighting —colorscript, luz de personajes y entornos, y el setup de lighting desde el que el equipo renderiza y composita— y también hago modeling y pipeline.",details:["Colorscript y dirección general de lighting.","Montaje Solaris/USD y rigs maestros de lighting.","Plantillas de Nuke que unifican atmósfera y grade.","Modeling y pipeline, además del lighting."],note:"En producción en La Salle. Estreno previsto en septiembre de 2027 en Phenomena Experience. Aún se muestra: colorscript, en progreso."}},
- bipBob:{ca:{kind:"Teaser · La Salle",year:"Maig — juny 2024",role:"VFX / FX",blurb:"Simulació de líquids per a un teaser de bar de còctels a Blender, integrada i composada als plans finals.",details:["Simulacions de splash de còctel a Blender.","Shaders de vidre i líquid sota llum de bar.","Passes compostos per a highlights i claredat."]},
-       es:{kind:"Teaser · La Salle",year:"Mayo — junio 2024",role:"VFX / FX",blurb:"Simulación de líquidos para un teaser de bar de cócteles en Blender, integrada y compuesta en los planos finales.",details:["Simulaciones de splash de cóctel en Blender.","Shaders de vidrio y líquido bajo luz de bar.","Passes compuestos para highlights y claridad."]}},
+ bipBob:{ca:{kind:"Teaser · La Salle",year:"Maig — juny 2024",role:"Escenari · Pipeline · Style Research",blurb:"Vaig fer l'escenari del bar per a aquest teaser de còctels, vaig muntar el pipeline i vaig fer la recerca d'estil de la qual va treballar l'equip.",details:["Escenari del bar construït per al teaser.","Pipeline muntat per a l'equip.","Recerca d'estil i referències visuals."]},
+       es:{kind:"Teaser · La Salle",year:"Mayo — junio 2024",role:"Escenario · Pipeline · Style Research",blurb:"Hice el escenario del bar para este teaser de cócteles, monté el pipeline e hice la investigación de estilo desde la que trabajó el equipo.",details:["Escenario del bar construido para el teaser.","Pipeline montado para el equipo.","Investigación de estilo y referencias visuales."]}},
  destiFinal:{ca:{kind:"Teaser · La Salle",year:"Setembre 2024 — gener 2025",role:"Generalista 3D / VFX",blurb:"Muntatge d'escenes, lighting i compositing entre departaments, desenvolupant el look pictòric final del teaser.",details:["Assets de diversos departaments muntats en render layers.","Shading pictòric i tractament de comp a Nuke.","FX integrat als plans finals."]},
        es:{kind:"Teaser · La Salle",year:"Septiembre 2024 — enero 2025",role:"Generalista 3D / VFX",blurb:"Montaje de escenas, lighting y compositing entre departamentos, desarrollando el look pictórico final del teaser.",details:["Assets de varios departamentos montados en render layers.","Shading pictórico y tratamiento de comp en Nuke.","FX integrado en los planos finales."]}},
 };
