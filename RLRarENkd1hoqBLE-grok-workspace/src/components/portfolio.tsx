@@ -84,7 +84,7 @@ const projects: Project[] = [
     year: "September 2025 — present",
     role: "Lead Lighting Artist",
     blurb:
-      "I lead the lighting: colorscript, character and environment light, and the pipeline the team renders and composites from.",
+      "I lead the lighting: colorscript, character and environment light, and the lighting setup the team renders and composites from.",
     image: "/images/afloat.png",
     imageAlt: "Afloat colorscript: Mia sitting on her bed, warm light falling across a violet bedroom",
     imagePosition: "82% 50%",
@@ -140,7 +140,7 @@ const projects: Project[] = [
 
 
 const ACCENTS = ["#f0b35e","#6ec3df","#f28bb4","#b7a3f7","#7fd6c2","#f0835a"];
-const DISCIPLINES = ["Lighting", "Compositing", "FX", "Modeling", "Texturing", "Pipeline"];
+const DISCIPLINES = ["Lighting", "Compositing", "FX", "Modeling", "Texturing", "Video editing", "Color"];
 const TOOLS = ["Maya", "Arnold", "Houdini · Solaris · Karma", "Nuke", "Blender", "RenderMan", "Substance Painter", "USD"];
 
 
@@ -148,13 +148,13 @@ type Lang = "en" | "ca" | "es";
 const T: Record<Lang, Record<string,string>> = {
  en:{work:"Work",reel:"Reel",about:"About",contact:"Contact",downloadCv:"Download CV",portfolio:"Portfolio",
   headline:"3D / VFX Artist",headlineSub:"· Lighting & Compositing at the center",
-  heroPara:"Lighting and compositing are my center, with FX, modeling, texturing and pipeline around them. I lead the lighting on Afloat and I'm open to a 150-hour internship in Barcelona, animation first.",
+  heroPara:"3D Animation & VFX Artist focused on Lighting, Compositing and FX. Experienced in building and lighting 3D scenes, creating FX simulations, and developing stylized looks through compositing. Skilled in Maya, Blender, Houdini, Solaris/USD and Nuke, with a strong focus on lighting, compositing and visual development. I lead the lighting on Afloat and I'm open to a 150-hour internship in Barcelona, animation first.",
   seeWork:"See the work",watchReel:"Watch the reel",workKicker:"01 · Work",workTitle:"Six shots,",workTitleEm:"lit by me.",
   workSub:"Click any project to see what I did on it.",reelKicker:"02 · Reel",reelTitle:"The reel.",reelTitleEm:"One minute.",
   reelSub:"Lighting and compositing, shot by shot.",watchYt:"Watch reel",disciplines:"Disciplines",tools:"Tools",
   tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Animation & VFX degree, La Salle URL",tl3:"Shorts & teasers: El Vals Nocturn, Bip Bob, El Destí Final",
-  aboutKicker:"03 · About",aboutTitle:"Hello! I'm",aboutLead:"I care about how a shot feels — and light is how I get there. Warm Mediterranean light is my reference: I chase the feeling of late-afternoon sun and put it into animated shots. Off the clock I'm probably watching films for the lighting as much as the story.",
-  based:"Based",basedV:"Barcelona area",looking:"Looking for",lookingV:"150h internship, animation first",center:"Center",centerV:"Lighting & compositing",also:"Also",
+  aboutKicker:"03 · About",aboutTitle:"Hello! I'm",aboutLead:"I'm a 3D/VFX artist, and light is where I feel most at home. Lighting and compositing are my center: I love building the mood of a shot, chasing that warm late-afternoon light and translating it into animated worlds. Around that center I also work in FX, modeling, texturing, video editing and color. Off the clock, I'm probably watching a film and studying its light as much as its story.",
+  aboutPersonal:"A bit more about me: blue is my colour, I build playlists for every mood, and I grew up with summers at the campsite — that late light is still my reference. I like work that's simple and honest; no filler, no pretending. Artist first, always.",based:"Based",basedV:"Barcelona area",looking:"Looking for",lookingV:"150h internship, animation first",center:"Center",centerV:"Lighting & compositing",also:"Also",alsoV:"FX · Modeling · Texturing · Video editing · Color",aboutPhotoAlt:"Portrait of Alex del Pino",
   contactKicker:"04 · Contact",contactTitle:"Let's light",contactTitleEm:"the next shot.",
   contactLead:"Looking for a 150-hour internship in Barcelona, animation first. If my light fits your world, say hello.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting & Compositing · Barcelona",
@@ -163,13 +163,13 @@ const T: Record<Lang, Record<string,string>> = {
   reelCap:"Reel · Watch",playReel:"Play the reel",close:"Close project",prev:"Previous project",next:"Next project",image:"Image",projectImages:"Project images",open:"Open",sections:"Sections",projects:"Projects"},
  ca:{work:"Projectes",reel:"Reel",about:"Sobre mi",contact:"Contacte",downloadCv:"Descarrega el CV",portfolio:"Portafoli",
   headline:"Artista 3D / VFX",headlineSub:"· Lighting i compositing al centre",
-  heroPara:"El lighting i el compositing són el meu centre, amb FX, modeling, texturing i pipeline al voltant. Lidero el lighting d'Afloat i busco unes pràctiques de 150 hores a Barcelona, animació primer.",
+  heroPara:"Artista d'animació 3D i VFX centrat en Lighting, Compositing i FX. Amb experiència construint i il·luminant escenes 3D, creant simulacions FX i desenvolupant looks estilitzats a través del compositing. Amb domini de Maya, Blender, Houdini, Solaris/USD i Nuke, i un fort focus en lighting, compositing i desenvolupament visual. Lidero el lighting d'Afloat i busco unes pràctiques de 150 hores a Barcelona, animació primer.",
   seeWork:"Veure els projectes",watchReel:"Veure la reel",workKicker:"01 · Projectes",workTitle:"Sis plans,",workTitleEm:"il·luminats per mi.",
   workSub:"Clica qualsevol projecte per veure què hi he fet.",reelKicker:"02 · Reel",reelTitle:"La reel.",reelTitleEm:"Un minut.",
   reelSub:"Lighting i compositing, pla a pla.",watchYt:"Veure la reel",disciplines:"Disciplines",tools:"Eines",
   tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Grau d'Animació i VFX, La Salle URL",tl3:"Curts i teasers: El Vals Nocturn, Bip Bob, El Destí Final",
-  aboutKicker:"03 · Sobre mi",aboutTitle:"Hola! Sóc l'",aboutLead:"M'importa com se sent un pla — i la llum és com hi arribo. La llum càlida mediterrània és la meva referència: persegueixo la sensació del sol de mitja tarda i la poso als plans animats. Fora de l'horari, probablement miro pel·lícules tant pel lighting com per la història.",
-  based:"Base",basedV:"Zona de Barcelona",looking:"Busco",lookingV:"Pràctiques de 150 h, animació primer",center:"Centre",centerV:"Lighting i compositing",also:"També",
+  aboutKicker:"03 · Sobre mi",aboutTitle:"Hola! Sóc l'",aboutLead:"Sóc artista 3D/VFX, i la llum és on em sento més a casa. El lighting i el compositing són el meu centre: m'encanta construir l'atmosfera d'un pla, perseguir aquella llum càlida de mitja tarda i traslladar-la a mons animats. Al voltant d'aquest centre també treballo en FX, modeling, texturing, edició de vídeo i color. Fora de l'horari, probablement miro una pel·lícula i n'estudio la llum tant com la història.",
+  aboutPersonal:"Una mica més de mi: el blau és el meu color, faig playlists per a cada estat d'ànim i vaig créixer amb els estius de càmping — aquella llum de tarda continua sent la meva referència. M'agrada la feina simple i honesta; sense farciment ni aparentar. Artista primer, sempre.",based:"Base",basedV:"Zona de Barcelona",looking:"Busco",lookingV:"Pràctiques de 150 h, animació primer",center:"Centre",centerV:"Lighting i compositing",also:"També",alsoV:"FX · Modeling · Texturing · Edició de vídeo · Color",aboutPhotoAlt:"Retrat d'Alex del Pino",
   contactKicker:"04 · Contacte",contactTitle:"Il·luminem",contactTitleEm:"el proper pla.",
   contactLead:"Busco unes pràctiques de 150 hores a Barcelona, animació primer. Si la meva llum encaixa amb el teu món, digues hola.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting i compositing · Barcelona",
@@ -178,13 +178,13 @@ const T: Record<Lang, Record<string,string>> = {
   reelCap:"Reel · Veure",playReel:"Reprodueix la reel",close:"Tanca el projecte",prev:"Projecte anterior",next:"Projecte següent",image:"Imatge",projectImages:"Imatges del projecte",open:"Obre",sections:"Seccions",projects:"Projectes"},
  es:{work:"Proyectos",reel:"Reel",about:"Sobre mí",contact:"Contacto",downloadCv:"Descargar CV",portfolio:"Portafolio",
   headline:"Artista 3D / VFX",headlineSub:"· Lighting y compositing en el centro",
-  heroPara:"El lighting y el compositing son mi centro, con FX, modeling, texturing y pipeline alrededor. Lidero el lighting de Afloat y busco unas prácticas de 150 horas en Barcelona, animación primero.",
+  heroPara:"Artista de animación 3D y VFX centrado en Lighting, Compositing y FX. Con experiencia construyendo e iluminando escenas 3D, creando simulaciones FX y desarrollando looks estilizados a través del compositing. Con dominio de Maya, Blender, Houdini, Solaris/USD y Nuke, y un fuerte enfoque en lighting, compositing y desarrollo visual. Lidero el lighting de Afloat y busco unas prácticas de 150 horas en Barcelona, animación primero.",
   seeWork:"Ver los proyectos",watchReel:"Ver la reel",workKicker:"01 · Proyectos",workTitle:"Seis planos,",workTitleEm:"iluminados por mí.",
   workSub:"Haz clic en cualquier proyecto para ver qué hice en él.",reelKicker:"02 · Reel",reelTitle:"La reel.",reelTitleEm:"Un minuto.",
   reelSub:"Lighting y compositing, plano a plano.",watchYt:"Ver la reel",disciplines:"Disciplinas",tools:"Herramientas",
   tl1:"Lead Lighting Artist, Afloat (La Salle)",tl2:"Grado de Animación y VFX, La Salle URL",tl3:"Cortos y teasers: El Vals Nocturn, Bip Bob, El Destí Final",
-  aboutKicker:"03 · Sobre mí",aboutTitle:"¡Hola! Soy",aboutLead:"Me importa cómo se siente un plano — y la luz es cómo llego ahí. La luz cálida mediterránea es mi referencia: persigo la sensación del sol de media tarde y la pongo en los planos animados. Fuera de horario, probablemente miro películas tanto por el lighting como por la historia.",
-  based:"Base",basedV:"Zona de Barcelona",looking:"Busco",lookingV:"Prácticas de 150 h, animación primero",center:"Centro",centerV:"Lighting y compositing",also:"También",
+  aboutKicker:"03 · Sobre mí",aboutTitle:"¡Hola! Soy",aboutLead:"Soy artista 3D/VFX, y la luz es donde más en casa me siento. El lighting y el compositing son mi centro: me encanta construir la atmósfera de un plano, perseguir esa luz cálida de media tarde y trasladarla a mundos animados. Alrededor de ese centro también trabajo en FX, modeling, texturing, edición de vídeo y color. Fuera de horario, probablemente veo una película y estudio su luz tanto como su historia.",
+  aboutPersonal:"Un poco más de mí: el azul es mi color, hago playlists para cada estado de ánimo y crecí con los veranos de camping — esa luz de tarde sigue siendo mi referencia. Me gusta el trabajo simple y honesto; sin relleno ni aparentar. Artista primero, siempre.",based:"Base",basedV:"Zona de Barcelona",looking:"Busco",lookingV:"Prácticas de 150 h, animación primero",center:"Centro",centerV:"Lighting y compositing",also:"También",alsoV:"FX · Modeling · Texturing · Edición de vídeo · Color",aboutPhotoAlt:"Retrato de Alex del Pino",
   contactKicker:"04 · Contacto",contactTitle:"Iluminemos",contactTitleEm:"el próximo plano.",
   contactLead:"Busco unas prácticas de 150 horas en Barcelona, animación primero. Si mi luz encaja con tu mundo, di hola.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting y compositing · Barcelona",
@@ -192,7 +192,7 @@ const T: Record<Lang, Record<string,string>> = {
   ph1:"Placeholder — breakdown / detalle por añadir",ph2:"Placeholder — plano final / comp por añadir",
   reelCap:"Reel · Ver",playReel:"Reproducir la reel",close:"Cerrar el proyecto",prev:"Proyecto anterior",next:"Proyecto siguiente",image:"Imagen",projectImages:"Imágenes del proyecto",open:"Abrir",sections:"Secciones",projects:"Proyectos"},
 };
-const DISC_I18N: Record<Lang,string[]> = {en:DISCIPLINES,ca:["Lighting","Compositing","FX","Modeling","Texturing","Pipeline"],es:["Lighting","Compositing","FX","Modeling","Texturing","Pipeline"]};
+const DISC_I18N: Record<Lang,string[]> = {en:DISCIPLINES,ca:["Lighting","Compositing","FX","Modeling","Texturing","Edició de vídeo","Color"],es:["Lighting","Compositing","FX","Modeling","Texturing","Edición de vídeo","Color"]};
 type ProjI18n={kind:string;year:string;role:string;blurb:string;details:string[];note?:string};
 const P_I18N: Record<string,Partial<Record<Lang,ProjI18n>>> = {
  atic:{ca:{kind:"Lighting i compositing",year:"Juny 2025",role:"Set dressing, lighting, compositing",blurb:"Un àtic reil·luminat com un interior inspirat en Coco: llum lila de TV contra llum càlida d'espelmes, ajustat a referència a Nuke.",details:["Set dressing i lighting d'ambient, inspirat en Coco.","Rebot lila de TV contra llum càlida d'espelmes.","Glow, bloom i color ajustats a Nuke."]},
@@ -201,8 +201,8 @@ const P_I18N: Record<string,Partial<Record<Lang,ProjI18n>>> = {
        es:{kind:"Cortometraje · La Salle",year:"Enero — junio 2025",role:"Lighting y Environment",blurb:"Lighting de entornos y escenas para un corto nocturno: luz de luna contra prácticos cálidos, acabado en Nuke.",details:["Entornos nocturnos interiores y exteriores iluminados.","Luz de luna equilibrada con prácticos cálidos.","Comps finales con niebla y sensación de lente."]}},
  matchMovie:{ca:{kind:"Lighting i compositing",year:"Gener 2025",role:"Character lighting i compositing",blurb:"Lighting de personatge i look development ajustats a un fotograma de pel·lícula, acabat amb gra i halació a Nuke.",details:["Lighting i paleta ajustats a un fotograma de pel·lícula.","SSS de pell i ratios de rim ajustats al plate.","Gra, halació i grade a Nuke."]},
        es:{kind:"Lighting y compositing",year:"Enero 2025",role:"Character lighting y compositing",blurb:"Lighting de personaje y look development ajustados a un fotograma de película, acabado con grano y halación en Nuke.",details:["Lighting y paleta ajustados a un fotograma de película.","SSS de piel y ratios de rim ajustados al plate.","Grano, halación y grade en Nuke."]}},
- afloat:{ca:{kind:"Curtmetratge · La Salle",year:"Setembre 2025 — actualitat",role:"Lead Lighting Artist",blurb:"Lidero el lighting: colorscript, llum de personatges i entorns, i el pipeline des del qual l'equip renderitza i composita.",details:["Colorscript i direcció general de lighting.","Muntatge Solaris/USD i rigs mestres de lighting.","Plantilles de Nuke que unifiquen atmosfera i grade."],note:"En producció a La Salle. Estrena prevista el setembre de 2027 a Phenomena Experience. Encara es mostra: colorscript, en progrés."},
-       es:{kind:"Cortometraje · La Salle",year:"Septiembre 2025 — actualidad",role:"Lead Lighting Artist",blurb:"Lidero el lighting: colorscript, luz de personajes y entornos, y el pipeline desde el que el equipo renderiza y composita.",details:["Colorscript y dirección general de lighting.","Montaje Solaris/USD y rigs maestros de lighting.","Plantillas de Nuke que unifican atmósfera y grade."],note:"En producción en La Salle. Estreno previsto en septiembre de 2027 en Phenomena Experience. Aún se muestra: colorscript, en progreso."}},
+ afloat:{ca:{kind:"Curtmetratge · La Salle",year:"Setembre 2025 — actualitat",role:"Lead Lighting Artist",blurb:"Lidero el lighting: colorscript, llum de personatges i entorns, i el setup de lighting des del qual l'equip renderitza i composita.",details:["Colorscript i direcció general de lighting.","Muntatge Solaris/USD i rigs mestres de lighting.","Plantilles de Nuke que unifiquen atmosfera i grade."],note:"En producció a La Salle. Estrena prevista el setembre de 2027 a Phenomena Experience. Encara es mostra: colorscript, en progrés."},
+       es:{kind:"Cortometraje · La Salle",year:"Septiembre 2025 — actualidad",role:"Lead Lighting Artist",blurb:"Lidero el lighting: colorscript, luz de personajes y entornos, y el setup de lighting desde el que el equipo renderiza y composita.",details:["Colorscript y dirección general de lighting.","Montaje Solaris/USD y rigs maestros de lighting.","Plantillas de Nuke que unifican atmósfera y grade."],note:"En producción en La Salle. Estreno previsto en septiembre de 2027 en Phenomena Experience. Aún se muestra: colorscript, en progreso."}},
  bipBob:{ca:{kind:"Teaser · La Salle",year:"Maig — juny 2024",role:"VFX / FX",blurb:"Simulació de líquids per a un teaser de bar de còctels a Blender, integrada i composada als plans finals.",details:["Simulacions de splash de còctel a Blender.","Shaders de vidre i líquid sota llum de bar.","Passes compostos per a highlights i claredat."]},
        es:{kind:"Teaser · La Salle",year:"Mayo — junio 2024",role:"VFX / FX",blurb:"Simulación de líquidos para un teaser de bar de cócteles en Blender, integrada y compuesta en los planos finales.",details:["Simulaciones de splash de cóctel en Blender.","Shaders de vidrio y líquido bajo luz de bar.","Passes compuestos para highlights y claridad."]}},
  destiFinal:{ca:{kind:"Teaser · La Salle",year:"Setembre 2024 — gener 2025",role:"Generalista 3D / VFX",blurb:"Muntatge d'escenes, lighting i compositing entre departaments, desenvolupant el look pictòric final del teaser.",details:["Assets de diversos departaments muntats en render layers.","Shading pictòric i tractament de comp a Nuke.","FX integrat als plans finals."]},
@@ -391,7 +391,7 @@ export function Portfolio() {
           <span className="corner corner-tl">Lighting</span>
           <span className="corner corner-tr">Compositing</span>
           <span className="corner corner-bl">Barcelona</span>
-          <span className="corner corner-br">FX · Pipeline</span>
+          <span className="corner corner-br">FX · Color</span>
           <div className="hero-inner">
             <p className="hero-headline">{t.headline} <span>{t.headlineSub}</span></p>
             <h1 className="hero-title">Alex<br />Del Pino</h1>
@@ -466,17 +466,18 @@ export function Portfolio() {
         <section id="about" className="section" aria-label="About">
           <div className="wrap about-grid">
             <div className="about-photo reveal">
-              <img src="/images/afloat.png" alt="Afloat colorscript, work in progress" loading="lazy" decoding="async" style={{ objectPosition: "82% 50%" }} />
+              <img src="/images/alex-del-pino.jpg" alt={t.aboutPhotoAlt} width={640} height={640} loading="lazy" decoding="async" style={{ objectPosition: "50% 35%" }} />
             </div>
             <div className="reveal">
               <p className="kicker">{t.aboutKicker}</p>
               <h2>{t.aboutTitle} <em>Alex.</em></h2>
               <p className="lead">{t.aboutLead}</p>
+              <p className="lead">{t.aboutPersonal}</p>
               <div className="fact-grid">
                 <div><small>{t.based}</small><strong>{t.basedV}</strong></div>
                 <div><small>{t.looking}</small><strong>{t.lookingV}</strong></div>
                 <div><small>{t.center}</small><strong>{t.centerV}</strong></div>
-                <div><small>{t.also}</small><strong>FX · Modeling · Texturing · Pipeline</strong></div>
+                <div><small>{t.also}</small><strong>{t.alsoV}</strong></div>
               </div>
             </div>
           </div>
