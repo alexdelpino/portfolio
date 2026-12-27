@@ -9,7 +9,7 @@ const EMAIL = "aldepix.art@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/aldepix/";
 const ARTSTATION = "https://www.artstation.com/alexdelpino";
 const INSTAGRAM = "https://www.instagram.com/aldepix/";
-const X_PROFILE = "https://x.com/aledpix";
+const X_PROFILE = "https://x.com/aldelpix";
 
 type Project = {
   id: string; title: string; kind: string; year: string; role: string;
