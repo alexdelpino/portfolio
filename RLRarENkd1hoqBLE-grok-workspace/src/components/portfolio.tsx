@@ -127,16 +127,16 @@ const projects: Project[] = [
     role: "Lead Lighting Artist",
     blurb:
       "I lead the lighting: colorscript, character and environment light, and the lighting setup the team renders and composites from.",
-    image: "/images/projects/aft/portada.jpg",
-    imageAlt: "Afloat colorscript: Mia sitting on her bed, warm light falling across a violet bedroom",
-    imagePosition: "82% 50%",
+    image: "/images/projects/aft/concept.jpg",
+    imageAlt: "Afloat concept art: Mia underwater among goldfish, bubbles and seaweed",
+    imagePosition: "78% 50%",
     gallery: [
-      { src: "/images/projects/aft/portada.jpg", cap: "Key visual" },
+      { src: "/images/projects/aft/concept.jpg", cap: "Key visual" },
+      { src: "/images/projects/aft/portada.jpg", cap: "Colorscript" },
       { src: "/images/projects/aft/mia.jpg", cap: "Mia" },
       { src: "/images/projects/aft/andre.jpg", cap: "Andre" },
       { src: "/images/projects/aft/guppy.jpg", cap: "Guppy" },
       { src: "/images/projects/aft/props.jpg", cap: "Props" },
-      { src: "/images/projects/aft/concept.jpg", cap: "Concept art" },
     ],
     tools: ["Maya", "Houdini / Solaris", "USD", "Nuke"],
     details: [
