@@ -11,6 +11,30 @@ const ARTSTATION = "https://aldepix.artstation.com";
 const INSTAGRAM = "https://www.instagram.com/aldepix/";
 const X_PROFILE = "https://x.com/aldelpix";
 
+/* Mediterranean prickly-pear cactus: sea blue/green, warm flower, terracotta pot.
+   Same artwork as /public/favicon.svg. */
+function CactusIcon() {
+  return (
+    <svg className="brand-icon" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true" focusable="false" style={{ flex: "none" }}>
+      <rect width="64" height="64" rx="14" fill="#17121f" />
+      <circle cx="47" cy="15" r="6" fill="#f0b35e" />
+      <ellipse cx="20" cy="34" rx="7" ry="11" fill="#1e6d8c" transform="rotate(-24 20 34)" />
+      <ellipse cx="44" cy="32" rx="7" ry="12" fill="#2e9e7b" transform="rotate(24 44 32)" />
+      <ellipse cx="32" cy="30" rx="9" ry="17" fill="#35b58a" />
+      <g fill="#f3ead9">
+        <circle cx="32" cy="20" r="1.4" /><circle cx="28" cy="28" r="1.4" /><circle cx="36" cy="28" r="1.4" />
+        <circle cx="32" cy="36" r="1.4" /><circle cx="19" cy="32" r="1.2" /><circle cx="45" cy="30" r="1.2" />
+      </g>
+      <g fill="#e2703a">
+        <circle cx="32" cy="10" r="3.4" /><circle cx="27.5" cy="12.5" r="3" /><circle cx="36.5" cy="12.5" r="3" />
+      </g>
+      <circle cx="32" cy="12" r="2" fill="#f0b35e" />
+      <path d="M20 46h24l-2.6 12a3 3 0 0 1-2.9 2.4H25.5A3 3 0 0 1 22.6 58Z" fill="#b4552d" />
+      <rect x="17.5" y="43" width="29" height="5" rx="2.5" fill="#d96f3f" />
+    </svg>
+  );
+}
+
 type Project = {
   id: string; title: string; kind: string; year: string; role: string;
   blurb: string; image: string; imageAlt: string; imagePosition: string;
@@ -372,7 +396,7 @@ export function Portfolio() {
         </div>
       ) : null}
       <header className="topbar">
-        <a className="brand" href="#top">Alex del Pino <span className="brand-sub">{t.portfolio}</span></a>
+        <a className="brand" href="#top" style={{ display: "inline-flex", alignItems: "center", gap: 9 }}><CactusIcon />Alex del Pino <span className="brand-sub">{t.portfolio}</span></a>
         <nav aria-label={t.sections} className="menu">
           <a href="#work">{t.work}</a><a href="#reel">{t.reel}</a><a href="#about">{t.about}</a><a href="#contact">{t.contact}</a>
         </nav>
