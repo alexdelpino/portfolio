@@ -404,3 +404,11 @@
 .slide-thumbs::-webkit-scrollbar{height:4px}
 .slide-thumbs::-webkit-scrollbar-thumb{background:rgba(243,234,217,.35);border-radius:4px}
 .thumb.on{box-shadow:0 0 0 2px var(--color-violet),0 6px 16px rgba(0,0,0,.45)}
+
+/* Scroll hint over slideshow */
+.scroll-hint{position:absolute;top:14px;right:14px;z-index:3;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(10,6,20,.55);color:#f5eedd;font-size:.78rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;backdrop-filter:blur(6px);transition:opacity .6s ease,transform .6s ease}
+.scroll-hint.gone{opacity:0;transform:translateY(-6px)}
+.scroll-hint-mouse{width:16px;height:24px;border:2px solid #f5eedd;border-radius:9px;display:flex;justify-content:center;padding-top:4px}
+.scroll-hint-wheel{width:3px;height:6px;border-radius:2px;background:#f5eedd;animation:hintwheel 1.6s ease-in-out infinite}
+@keyframes hintwheel{0%{transform:translateY(0);opacity:1}60%{transform:translateY(7px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@media (prefers-reduced-motion:reduce){.scroll-hint-wheel{animation:none}}

@@ -230,7 +230,7 @@ const T: Record<Lang, Record<string,string>> = {
   contactKicker:"04 · Contact",contactTitle:"Let's light",contactTitleEm:"the next shot.",
   contactLead:"Looking for a 150-hour internship in Barcelona, animation first. If my light fits your world, say hello.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting & Compositing · Barcelona",
-  aboutProject:"About this project",whatIDid:"What I did",viewArt:"View on ArtStation",watchVideo:"Watch the video",placeholder:"Placeholder",
+  aboutProject:"About this project",whatIDid:"What I did",viewArt:"View on ArtStation",watchVideo:"Watch the video",scrollHint:"Scroll",placeholder:"Placeholder",
   ph1:"Placeholder — breakdown / detail frame to add",ph2:"Placeholder — final frame / comp pass to add",
   reelCap:"Reel · Watch",playReel:"Play the reel",close:"Close project",prev:"Previous project",next:"Next project",image:"Image",projectImages:"Project images",open:"Open",sections:"Sections",projects:"Projects"},
  ca:{work:"Projectes",reel:"Reel",about:"Sobre mi",contact:"Contacte",downloadCv:"Descarrega el CV",portfolio:"Portafoli",
@@ -245,7 +245,7 @@ const T: Record<Lang, Record<string,string>> = {
   contactKicker:"04 · Contacte",contactTitle:"Il·luminem",contactTitleEm:"el proper pla.",
   contactLead:"Busco unes pràctiques de 150 hores a Barcelona, animació primer. Si la meva llum encaixa amb el teu món, digues hola.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting i compositing · Barcelona",
-  aboutProject:"Sobre aquest projecte",whatIDid:"Què hi he fet",viewArt:"Veure a ArtStation",watchVideo:"Veure el vídeo",placeholder:"Placeholder",
+  aboutProject:"Sobre aquest projecte",whatIDid:"Què hi he fet",viewArt:"Veure a ArtStation",watchVideo:"Veure el vídeo",scrollHint:"Fes scroll",placeholder:"Placeholder",
   ph1:"Placeholder — breakdown / detall per afegir",ph2:"Placeholder — pla final / comp per afegir",
   reelCap:"Reel · Veure",playReel:"Reprodueix la reel",close:"Tanca el projecte",prev:"Projecte anterior",next:"Projecte següent",image:"Imatge",projectImages:"Imatges del projecte",open:"Obre",sections:"Seccions",projects:"Projectes"},
  es:{work:"Proyectos",reel:"Reel",about:"Sobre mí",contact:"Contacto",downloadCv:"Descargar CV",portfolio:"Portafolio",
@@ -260,7 +260,7 @@ const T: Record<Lang, Record<string,string>> = {
   contactKicker:"04 · Contacto",contactTitle:"Iluminemos",contactTitleEm:"el próximo plano.",
   contactLead:"Busco unas prácticas de 150 horas en Barcelona, animación primero. Si mi luz encaja con tu mundo, di hola.",
   footer:"Alex del Pino · @aldepix · 3D / VFX · Lighting y compositing · Barcelona",
-  aboutProject:"Sobre este proyecto",whatIDid:"Qué hice",viewArt:"Ver en ArtStation",watchVideo:"Ver el vídeo",placeholder:"Placeholder",
+  aboutProject:"Sobre este proyecto",whatIDid:"Qué hice",viewArt:"Ver en ArtStation",watchVideo:"Ver el vídeo",scrollHint:"Haz scroll",placeholder:"Placeholder",
   ph1:"Placeholder — breakdown / detalle por añadir",ph2:"Placeholder — plano final / comp por añadir",
   reelCap:"Reel · Ver",playReel:"Reproducir la reel",close:"Cerrar el proyecto",prev:"Proyecto anterior",next:"Proyecto siguiente",image:"Imagen",projectImages:"Imágenes del proyecto",open:"Abrir",sections:"Secciones",projects:"Proyectos"},
 };
@@ -315,6 +315,7 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
   const next = projects[(index + 1) % projects.length];
   const [slide, setSlide] = useState(0);
   const [playingVideo, setPlayingVideo] = useState(false);
+  const [showHint, setShowHint] = useState(true);
   const slides = project.gallery.map((g, i) => ({
     src: g.src, pos: i === 0 ? project.imagePosition : "50% 50%",
     cap: i === 0 ? project.imageAlt : g.cap, placeholder: false,
@@ -330,7 +331,9 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
   };
   useEffect(() => {
     thumbsRef.current?.children[slide]?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+    if (slide !== 0) setShowHint(false);
   }, [slide]);
+  useEffect(() => { const id = setTimeout(() => setShowHint(false), 4500); return () => clearTimeout(id); }, []);
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={project.title}>
       <button type="button" className="overlay-side overlay-side-l" onClick={() => onOpen(prev.id)} aria-label={`${t.prev}: ${prev.title}`}><span>←</span><small>{prev.title}</small></button>
@@ -368,6 +371,7 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
           )}
           {!playingVideo && cur.placeholder ? <span className="slide-tag">{t.placeholder}</span> : null}
           {playingVideo ? null : <p className="slide-cap">{cur.cap}</p>}
+          {!playingVideo && slides.length > 1 ? <span className={showHint ? "scroll-hint" : "scroll-hint gone"} aria-hidden="true"><span className="scroll-hint-mouse"><span className="scroll-hint-wheel" /></span>{t.scrollHint}</span> : null}
           <div className="slide-thumbs" role="tablist" aria-label={t.projectImages} ref={thumbsRef}
             onWheel={(e) => { e.stopPropagation(); e.currentTarget.scrollLeft += e.deltaY + e.deltaX; }}
             onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}>
