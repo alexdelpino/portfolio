@@ -4,7 +4,7 @@ const REEL_ID = "El22b4yI3Ik";
 const REEL = `https://www.youtube.com/watch?v=${REEL_ID}`;
 /* Drop a .mp4/.mov in /public and set this path to play the reel from GitHub instead of YouTube. */
 const REEL_VIDEO_SRC = "";
-const REEL_POSTER = "/images/aticInteriorLighting.png";
+const REEL_POSTER = "/images/projects/al/render-final-comp.jpg";
 const EMAIL = "aldepix.art@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/aldepix/";
 const ARTSTATION = "https://aldepix.artstation.com";
@@ -24,6 +24,7 @@ type Project = {
   id: string; title: string; kind: string; year: string; role: string;
   blurb: string; image: string; imageAlt: string; imagePosition: string;
   tools: string[]; details: string[]; note?: string; artstationUrl: string; videoId?: string;
+  gallery: { src: string; cap: string }[];
 };
 
 /* Order by image strength; Afloat is one project among equals, still a WIP colorscript. */
@@ -37,9 +38,21 @@ const projects: Project[] = [
     role: "Set dressing, lighting, compositing",
     blurb:
       "An attic relit as a Coco-inspired interior: purple TV light against warm candlelight, matched to reference in Nuke.",
-    image: "/images/aticInteriorLighting.png",
+    image: "/images/projects/al/render-final-comp.jpg",
     imageAlt: "Attic interior lit by candles and purple television light, character with guitar seen from behind",
     imagePosition: "50% 50%",
+    gallery: [
+      { src: "/images/projects/al/render-final-comp.jpg", cap: "Final composite" },
+      { src: "/images/projects/al/render-beauty.jpg", cap: "Beauty render" },
+      { src: "/images/projects/al/lit3b-alex.jpg", cap: "Lighting" },
+      { src: "/images/projects/al/breakdownc.jpg", cap: "Breakdown" },
+      { src: "/images/projects/al/reference.jpg", cap: "Reference" },
+      { src: "/images/projects/al/background.jpg", cap: "Background" },
+      { src: "/images/projects/al/background-adjustments.jpg", cap: "Background adjustments" },
+      { src: "/images/projects/al/character.jpg", cap: "Character" },
+      { src: "/images/projects/al/character-adjustments.jpg", cap: "Character adjustments" },
+      { src: "/images/projects/al/candles.jpg", cap: "Candles" },
+    ],
     tools: ["Maya", "Arnold", "Nuke"],
     details: [
       "Set dressing and mood lighting, inspired by Coco.",
@@ -56,9 +69,20 @@ const projects: Project[] = [
     role: "Lighting & Environment",
     blurb:
       "Environment and scene lighting for a nocturnal short film: moonlight keys against warm practicals, finished in Nuke.",
-    image: "/images/valsNocturn.png",
+    image: "/images/projects/evn/render01.jpg",
     imageAlt: "Close-up of a glossy blue violin under cool moonlight",
     imagePosition: "50% 45%",
+    gallery: [
+      { src: "/images/projects/evn/render01.jpg", cap: "Render01" },
+      { src: "/images/projects/evn/render02.jpg", cap: "Render02" },
+      { src: "/images/projects/evn/render03.jpg", cap: "Render03" },
+      { src: "/images/projects/evn/render04.jpg", cap: "Render04" },
+      { src: "/images/projects/evn/render05.jpg", cap: "Render05" },
+      { src: "/images/projects/evn/render06.jpg", cap: "Render06" },
+      { src: "/images/projects/evn/render07.jpg", cap: "Render07" },
+      { src: "/images/projects/evn/render08.jpg", cap: "Render08" },
+      { src: "/images/projects/evn/render09.jpg", cap: "Render09" },
+    ],
     tools: ["Maya", "Arnold", "Nuke"],
     details: [
       "Lit interior and exterior night environments.",
@@ -75,9 +99,18 @@ const projects: Project[] = [
     role: "Character lighting & compositing",
     blurb:
       "Character lighting and look development matched to a live-action film frame, finished with grain and halation in Nuke.",
-    image: "/images/lightingMatchMovie.png",
+    image: "/images/projects/mmkdh/final.jpg",
     imageAlt: "Character portrait with teal rim light and magenta accents against a dark background",
     imagePosition: "46% 40%",
+    gallery: [
+      { src: "/images/projects/mmkdh/final.jpg", cap: "Final" },
+      { src: "/images/projects/mmkdh/reference.jpg", cap: "Reference" },
+      { src: "/images/projects/mmkdh/key.jpg", cap: "Key" },
+      { src: "/images/projects/mmkdh/fill.jpg", cap: "Fill" },
+      { src: "/images/projects/mmkdh/eyes-key.jpg", cap: "Eyes — key light" },
+      { src: "/images/projects/mmkdh/eyes-indirect-spec.jpg", cap: "Eyes — indirect specular" },
+      { src: "/images/projects/mmkdh/fill-tooth.jpg", cap: "Fill — tooth detail" },
+    ],
     tools: ["Maya", "Arnold", "Nuke"],
     details: [
       "Lighting and palette matched to a film frame.",
@@ -94,9 +127,17 @@ const projects: Project[] = [
     role: "Lead Lighting Artist",
     blurb:
       "I lead the lighting: colorscript, character and environment light, and the lighting setup the team renders and composites from.",
-    image: "/images/afloat.png",
+    image: "/images/projects/aft/portada.jpg",
     imageAlt: "Afloat colorscript: Mia sitting on her bed, warm light falling across a violet bedroom",
     imagePosition: "82% 50%",
+    gallery: [
+      { src: "/images/projects/aft/portada.jpg", cap: "Key visual" },
+      { src: "/images/projects/aft/mia.jpg", cap: "Mia" },
+      { src: "/images/projects/aft/andre.jpg", cap: "Andre" },
+      { src: "/images/projects/aft/guppy.jpg", cap: "Guppy" },
+      { src: "/images/projects/aft/props.jpg", cap: "Props" },
+      { src: "/images/projects/aft/concept.jpg", cap: "Concept art" },
+    ],
     tools: ["Maya", "Houdini / Solaris", "USD", "Nuke"],
     details: [
       "Colorscript and overall lighting direction.",
@@ -115,9 +156,20 @@ const projects: Project[] = [
     role: "VFX / FX",
     blurb:
       "Liquid simulation for a cocktail bar teaser in Blender, integrated and composited into the final shots.",
-    image: "/images/bipBobSplash.png",
+    image: "/images/projects/bbs/final-shot.jpg",
     imageAlt: "Bip Bob, a white robot bartender with a bow tie, hands raised in a bar",
     imagePosition: "50% 78%",
+    gallery: [
+      { src: "/images/projects/bbs/final-shot.jpg", cap: "Final shot" },
+      { src: "/images/projects/bbs/finalshot02.jpg", cap: "Final shot 02" },
+      { src: "/images/projects/bbs/shot.jpg", cap: "Shot" },
+      { src: "/images/projects/bbs/shot02.jpg", cap: "Shot02" },
+      { src: "/images/projects/bbs/shot03.jpg", cap: "Shot03" },
+      { src: "/images/projects/bbs/char.jpg", cap: "Character" },
+      { src: "/images/projects/bbs/bar-test01.jpg", cap: "Bar test 01" },
+      { src: "/images/projects/bbs/bar-test02.jpg", cap: "Bar test 02" },
+      { src: "/images/projects/bbs/bar-test03.jpg", cap: "Bar test 03" },
+    ],
     tools: ["Blender", "Nuke"],
     details: [
       "Cocktail splash fluid simulations in Blender.",
@@ -135,9 +187,18 @@ const projects: Project[] = [
     role: "3D Generalist / VFX",
     blurb:
       "Scene assembly, lighting and compositing across departments, developing the painterly final look of the teaser.",
-    image: "/images/destiFinal.png",
+    image: "/images/projects/edf/portada.jpg",
     imageAlt: "A figure standing before a wall of painterly panels, one of them burning",
     imagePosition: "55% 45%",
+    gallery: [
+      { src: "/images/projects/edf/portada.jpg", cap: "Key visual" },
+      { src: "/images/projects/edf/esglesia.jpg", cap: "Church" },
+      { src: "/images/projects/edf/esglesia-foc.jpg", cap: "Church on fire" },
+      { src: "/images/projects/edf/quadres-habitacio.jpg", cap: "Paintings room" },
+      { src: "/images/projects/edf/pintor-pintant-pantalla.jpg", cap: "Painter at the screen" },
+      { src: "/images/projects/edf/poble-enfadat.jpg", cap: "Angry village" },
+      { src: "/images/projects/edf/poble-enfadat02.jpg", cap: "Angry village 02" },
+    ],
     tools: ["Maya", "Houdini", "Nuke"],
     details: [
       "Multi-department assets assembled into render layers.",
@@ -254,11 +315,10 @@ function ProjectOverlay({ project, index, onClose, onOpen, t }: {
   const next = projects[(index + 1) % projects.length];
   const [slide, setSlide] = useState(0);
   const [playingVideo, setPlayingVideo] = useState(false);
-  const slides = [
-    { src: project.image, pos: project.imagePosition, cap: project.imageAlt, placeholder: false },
-    { src: project.image, pos: "20% 20%", cap: t.ph1, placeholder: true },
-    { src: project.image, pos: "80% 80%", cap: t.ph2, placeholder: true },
-  ];
+  const slides = project.gallery.map((g, i) => ({
+    src: g.src, pos: i === 0 ? project.imagePosition : "50% 50%",
+    cap: i === 0 ? project.imageAlt : g.cap, placeholder: false,
+  }));
   const cur = slides[slide];
   return (
     <div className="overlay" role="dialog" aria-modal="true" aria-label={project.title}>
